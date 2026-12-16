@@ -759,6 +759,228 @@
       box-shadow: 0 0 0 4px rgba(128, 169, 191, 0.13);
     }
 
+    .license-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 18px;
+    }
+
+    .license-calc-controls,
+    .license-calc-results {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-edge);
+      border-left-color: var(--glass-edge);
+      border-radius: var(--radius-md);
+      background: var(--glass-surface);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .license-calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .license-preset-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .license-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .license-preset-btn {
+      appearance: none;
+      border: 1px solid var(--copy-border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: var(--step-btn-bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+    }
+
+    .license-preset-btn:hover {
+      border-color: var(--accent-moss);
+      color: var(--text-main);
+    }
+
+    .license-preset-btn.active {
+      border-color: transparent;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .license-slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border: 1px solid var(--copy-border);
+      border-radius: var(--radius-sm);
+      background: var(--copy-bg);
+    }
+
+    .license-slider-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .license-slider-row label {
+      color: var(--text-main);
+      font-size: 0.89rem;
+      font-weight: 650;
+    }
+
+    .license-slider-value {
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 2px 9px;
+      background: rgba(128, 169, 191, 0.10);
+      color: var(--accent-blue);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .license-slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-moss);
+      cursor: pointer;
+    }
+
+    .license-slider-hint {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .license-calc-results {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .license-result-hero {
+      padding: 19px;
+      border: 1px solid rgba(206, 225, 214, 0.16);
+      border-radius: var(--radius-sm);
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .license-result-label {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    .license-result-number {
+      margin: 3px 0;
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .license-result-sub {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.84rem;
+    }
+
+    .license-result-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 14px;
+      border: 1px solid var(--copy-border);
+      border-radius: var(--radius-sm);
+      background: var(--copy-bg);
+    }
+
+    .license-result-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--divider-color);
+      color: var(--text-muted);
+      font-size: 0.87rem;
+    }
+
+    .license-result-row:last-child {
+      border-bottom: 0;
+    }
+
+    .license-result-row strong {
+      flex-shrink: 0;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .license-result-row.netto {
+      margin-top: 2px;
+      border-top: 1px solid var(--divider-color);
+      border-bottom: 0;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .license-result-row.netto strong {
+      color: var(--accent-moss);
+    }
+
+    .license-tier-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+
+    .license-section-heading {
+      margin-top: 28px;
+    }
+
+    .license-tier-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 9px;
+      border: 1px solid var(--copy-border);
+      border-radius: 999px;
+      background: rgba(128, 169, 191, 0.09);
+      color: var(--accent-blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .license-tier-tag.moss {
+      border-color: rgba(159, 180, 142, 0.22);
+      background: rgba(159, 180, 142, 0.09);
+      color: var(--accent-moss);
+    }
+
+    .license-tier-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -778,6 +1000,13 @@
       }
       .glass-card {
         padding: 20px 18px;
+      }
+      .license-calc-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .license-calc-controls,
+      .license-calc-results {
+        padding: 15px;
       }
       .tab-divider {
         display: none;
@@ -857,6 +1086,139 @@
     <!-- TAB 1: ROADMAP -->
     <section id="tab-roadmap" class="tab-panel active" role="tabpanel">
       <div class="glass-card" id="roadmap-dynamic-container"></div>
+      <section class="glass-card" id="license-calculator" aria-labelledby="license-calculator-heading">
+        <h2 id="license-calculator-heading">Lizenz- &amp; Umsatzrechner für FokusZone</h2>
+        <p class="section-lead">Plane das Erlösmodell für Österreich mit B2C-Pro-Abos und B2G-Schullizenzen. Passe die Regler an, um Jahresumsatz und Erlös nach der angenommenen Google-Play-Gebühr zu schätzen (vor Steuern).</p>
+
+        <h3>1. Interaktiver Umsatzrechner</h3>
+        <p class="section-lead">Wähle ein Szenario oder verändere die Werte. Die Ergebnisse aktualisieren sich unmittelbar.</p>
+        <div class="license-calc-grid">
+          <div class="license-calc-controls">
+            <div>
+              <span class="license-preset-label">Schnell-Szenarien für Österreich</span>
+              <div class="license-preset-row" role="group" aria-label="Szenario-Vorlage">
+                <button type="button" class="license-preset-btn active" data-preset="pilot" aria-pressed="true">Pilotstart (Monat 4)</button>
+                <button type="button" class="license-preset-btn" data-preset="growth" aria-pressed="false">Wachstum (Jahr 1)</button>
+                <button type="button" class="license-preset-btn" data-preset="scale" aria-pressed="false">Österreich-Rollout (Jahr 2)</button>
+              </div>
+            </div>
+
+            <div class="license-slider-group">
+              <div class="license-slider-row">
+                <label for="license-free-users">Aktive kostenlose Nutzer:innen (Free Tier)</label>
+                <span class="license-slider-value" id="license-val-free">1.500</span>
+              </div>
+              <input type="range" id="license-free-users" min="100" max="25000" step="100" value="1500" aria-describedby="license-hint-free" />
+              <span class="license-slider-hint" id="license-hint-free">Eine Fokus-Zone kostenlos; passend für Studierende und Berufstätige.</span>
+            </div>
+
+            <div class="license-slider-group">
+              <div class="license-slider-row">
+                <label for="license-conversion">Conversion-Rate auf FokusZone Pro</label>
+                <span class="license-slider-value" id="license-val-conversion">8 %</span>
+              </div>
+              <input type="range" id="license-conversion" min="1" max="25" step="1" value="8" aria-describedby="license-hint-conversion" />
+              <span class="license-slider-hint" id="license-hint-conversion">Anteil kostenloser Nutzer:innen, die zu Pro wechseln.</span>
+            </div>
+
+            <div class="license-slider-group">
+              <div class="license-slider-row">
+                <label for="license-monthly-price">Monatspreis FokusZone Pro</label>
+                <span class="license-slider-value" id="license-val-monthly-price">2,99 €</span>
+              </div>
+              <input type="range" id="license-monthly-price" min="1.99" max="5.99" step="0.50" value="2.99" aria-describedby="license-hint-monthly-price" />
+              <span class="license-slider-hint" id="license-hint-monthly-price">Unbegrenzte Zonen, Eltern-PIN-Schutz und Zeitpläne.</span>
+            </div>
+
+            <div class="license-slider-group">
+              <div class="license-slider-row">
+                <label for="license-schools">Partnerschulen / Elternvereine</label>
+                <span class="license-slider-value" id="license-val-schools">5 Schulen</span>
+              </div>
+              <input type="range" id="license-schools" min="0" max="150" step="1" value="5" aria-describedby="license-hint-schools" />
+              <span class="license-slider-hint" id="license-hint-schools">Standortlizenzen inklusive Schul-Preset und Lehrer-QR-Funktionen.</span>
+            </div>
+
+            <div class="license-slider-group">
+              <div class="license-slider-row">
+                <label for="license-school-fee">Jahrespauschale pro Schule</label>
+                <span class="license-slider-value" id="license-val-school-fee">290 €</span>
+              </div>
+              <input type="range" id="license-school-fee" min="150" max="790" step="20" value="290" aria-describedby="license-hint-school-fee" />
+              <span class="license-slider-hint" id="license-hint-school-fee">Direktrechnung an Schule oder Elternverein; keine App-Store-Provision im Modell.</span>
+            </div>
+          </div>
+
+          <div class="license-calc-results">
+            <div class="license-result-hero">
+              <div class="license-result-label">Geschätzter Gesamt-Jahresumsatz (brutto)</div>
+              <div class="license-result-number" id="license-result-yearly-gross" role="status" aria-live="polite">5.756 €</div>
+              <div class="license-result-sub" id="license-result-monthly-average">Entspricht Ø 480 € pro Monat (B2C + B2G)</div>
+            </div>
+
+            <div class="license-result-breakdown">
+              <div class="license-result-row">
+                <span>Zahlende Pro-Abonnent:innen (B2C)</span>
+                <strong id="license-result-pro-users">120 Abos</strong>
+              </div>
+              <div class="license-result-row">
+                <span>B2C-Abo-Umsatz pro Jahr (brutto)</span>
+                <strong id="license-result-b2c">4.306 €</strong>
+              </div>
+              <div class="license-result-row">
+                <span>Schul- &amp; Elternvereins-Lizenzen / Jahr</span>
+                <strong id="license-result-b2b">1.450 €</strong>
+              </div>
+              <div class="license-result-row">
+                <span>Google-Play-Gebühr (15 % auf Abos)</span>
+                <strong id="license-result-store-fee">- 646 €</strong>
+              </div>
+              <div class="license-result-row netto">
+                <span>Verbleibender Erlös nach Store-Gebühr</span>
+                <strong id="license-result-net">5.110 € / Jahr</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="license-section-heading">2. Preisstruktur für den österreichischen Markt</h3>
+        <p class="section-lead">Klare Trennung zwischen kostenlosem Einstieg, Pro-Abo und unkomplizierten Schullizenzen.</p>
+        <div class="grid-2 license-tier-grid">
+          <div class="sub-card license-tier-card">
+            <span class="license-tier-tag">Stufe 1 • Free Tier (0 €)</span>
+            <h3>FokusZone Basis</h3>
+            <p>Eine aktive Fokus-Zone (GPS oder WLAN), App-Blocking, 10-Minuten-Self-Control-Hürde und lokaler Datenschutz. Ideal als Einstieg für Studierende.</p>
+          </div>
+          <div class="sub-card license-tier-card">
+            <span class="license-tier-tag">Stufe 2 • B2C-Abo (2,99 € / Monat)</span>
+            <h3>FokusZone Pro &amp; Familie</h3>
+            <p>Unbegrenzte Zonen, Eltern-PIN-Schutz sowie Unterstützung für den Offline-Lehrer-QR-Scanner. Alternativ 24,99 € pro Jahr.</p>
+          </div>
+          <div class="sub-card license-tier-card">
+            <span class="license-tier-tag moss">Stufe 3 • B2G / Elternverein</span>
+            <h3>Schul- &amp; Klassenlizenz</h3>
+            <p>Ab 290 € pro Jahr und Schulstandort, inklusive QR-Generator für Lehrkräfte, Schul-Presets und Freischalt-Codes.</p>
+          </div>
+        </div>
+
+        <h3 class="license-section-heading">3. Kopierbare Prompts für die Lizenzumsetzung</h3>
+        <p class="section-lead">Anregungen für die Umsetzung von Abos und offline nutzbaren Schullizenzen ohne Account-Zwang.</p>
+        <div class="copy-block">
+          <div class="copy-header">
+            <span class="copy-title">Google Play Billing für FokusZone Pro</span>
+            <button type="button" class="copy-btn" data-target="license-prompt-billing">Prompt kopieren</button>
+          </div>
+          <div class="copy-content" id="license-prompt-billing">Ich möchte in FokusZone das Freemium-Modell umsetzen: Eine Zone ist kostenlos; ab der zweiten Zone oder beim Aktivieren der Eltern-PIN wird FokusZone Pro (Monats- oder Jahresabo) benötigt. Zeige mir eine saubere BillingManager.kt-Klasse mit der aktuellen Google Play Billing Library, die den Pro-Status lokal im SecureVaultManager speichert, damit FokusZone auch offline zuverlässig weiß, ob Pro aktiv ist.</div>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-header">
+            <span class="copy-title">Offline-Schullizenz-Code für Elternvereine</span>
+            <button type="button" class="copy-btn" data-target="license-prompt-school">Prompt kopieren</button>
+          </div>
+          <div class="copy-content" id="license-prompt-school">Ein österreichischer Elternverein soll eine Schullizenz ohne Account-Zwang erwerben können. Wie kann ein kurzer, kryptografisch signierter Offline-Schulcode (z. B. „AT-BRG10-2026-XXXX“) entworfen werden, den Schüler:innen einmalig in FokusZone eingeben und der die Pro-Funktionen ohne Internetserver für das laufende Schuljahr freischaltet?</div>
+        </div>
+      </section>
     </section>
 
     <!-- TAB 2: MASTER PROMPT -->
@@ -1592,6 +1954,97 @@ Für Studierende und Berufstätige
         });
       }
 
+      function initializeLicenseCalculator() {
+        const calculator = document.getElementById('license-calculator');
+        const inputs = {
+          freeUsers: calculator.querySelector('#license-free-users'),
+          conversion: calculator.querySelector('#license-conversion'),
+          monthlyPrice: calculator.querySelector('#license-monthly-price'),
+          schools: calculator.querySelector('#license-schools'),
+          schoolFee: calculator.querySelector('#license-school-fee')
+        };
+        const values = {
+          freeUsers: calculator.querySelector('#license-val-free'),
+          conversion: calculator.querySelector('#license-val-conversion'),
+          monthlyPrice: calculator.querySelector('#license-val-monthly-price'),
+          schools: calculator.querySelector('#license-val-schools'),
+          schoolFee: calculator.querySelector('#license-val-school-fee')
+        };
+        const results = {
+          yearlyGross: calculator.querySelector('#license-result-yearly-gross'),
+          monthlyAverage: calculator.querySelector('#license-result-monthly-average'),
+          proUsers: calculator.querySelector('#license-result-pro-users'),
+          b2c: calculator.querySelector('#license-result-b2c'),
+          b2b: calculator.querySelector('#license-result-b2b'),
+          storeFee: calculator.querySelector('#license-result-store-fee'),
+          net: calculator.querySelector('#license-result-net')
+        };
+        const presetButtons = calculator.querySelectorAll('.license-preset-btn');
+        const presets = {
+          pilot: { freeUsers: 1500, conversion: 8, monthlyPrice: 2.99, schools: 5, schoolFee: 290 },
+          growth: { freeUsers: 6500, conversion: 9, monthlyPrice: 2.99, schools: 25, schoolFee: 350 },
+          scale: { freeUsers: 18000, conversion: 10, monthlyPrice: 3.49, schools: 85, schoolFee: 390 }
+        };
+        const formatEur = function (amount) {
+          return Math.round(amount).toLocaleString('de-AT') + ' €';
+        };
+        const setActivePreset = function (presetName) {
+          presetButtons.forEach(function (button) {
+            const active = button.getAttribute('data-preset') === presetName;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        };
+        const updateResults = function () {
+          const freeUsers = Number(inputs.freeUsers.value);
+          const conversionRate = Number(inputs.conversion.value);
+          const monthlyPrice = Number(inputs.monthlyPrice.value);
+          const schools = Number(inputs.schools.value);
+          const schoolFee = Number(inputs.schoolFee.value);
+
+          values.freeUsers.textContent = freeUsers.toLocaleString('de-AT');
+          values.conversion.textContent = conversionRate + ' %';
+          values.monthlyPrice.textContent = monthlyPrice.toFixed(2).replace('.', ',') + ' €';
+          values.schools.textContent = schools + (schools === 1 ? ' Schule' : ' Schulen');
+          values.schoolFee.textContent = schoolFee.toLocaleString('de-AT') + ' €';
+
+          const proUsers = Math.round(freeUsers * conversionRate / 100);
+          const b2cYearly = proUsers * monthlyPrice * 12;
+          const b2bYearly = schools * schoolFee;
+          const grossYearly = b2cYearly + b2bYearly;
+          const storeFee = b2cYearly * 0.15;
+          const netYearly = grossYearly - storeFee;
+
+          results.yearlyGross.textContent = formatEur(grossYearly);
+          results.monthlyAverage.textContent = 'Entspricht Ø ' + formatEur(grossYearly / 12) + ' pro Monat (B2C + B2G)';
+          results.proUsers.textContent = proUsers.toLocaleString('de-AT') + ' Abos';
+          results.b2c.textContent = formatEur(b2cYearly);
+          results.b2b.textContent = formatEur(b2bYearly);
+          results.storeFee.textContent = '- ' + formatEur(storeFee);
+          results.net.textContent = formatEur(netYearly) + ' / Jahr';
+        };
+
+        Object.keys(inputs).forEach(function (key) {
+          inputs[key].addEventListener('input', function () {
+            setActivePreset(null);
+            updateResults();
+          });
+        });
+
+        presetButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            const preset = presets[button.getAttribute('data-preset')];
+            Object.keys(inputs).forEach(function (key) {
+              inputs[key].value = preset[key];
+            });
+            setActivePreset(button.getAttribute('data-preset'));
+            updateResults();
+          });
+        });
+
+        updateResults();
+      }
+
       function renderPhases(data) {
         for (let i = 1; i <= 5; i++) {
           const p = data.phases[i];
@@ -1873,6 +2326,9 @@ Für Studierende und Berufstätige
 
       // Statische Copy-Buttons binden
       bindDynamicCopyButtons(document);
+
+      // Lizenzrechner initialisieren
+      initializeLicenseCalculator();
 
       // Initiale Plattform laden
       applyPlatform(currentPlatform);
