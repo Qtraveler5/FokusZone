@@ -262,6 +262,7 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.2s ease;
+      text-decoration: none;
     }
     .tab-btn:hover {
       background: var(--hover-tint);
@@ -746,37 +747,7 @@
       flex-wrap: wrap;
     }
     .license-calculator-callout {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin: 28px 0 0;
-      padding: 16px 18px;
-      background: linear-gradient(135deg, rgba(82, 107, 69, 0.16), rgba(32, 83, 106, 0.18));
-      border: 1px solid rgba(159, 180, 142, 0.22);
-      border-radius: var(--radius-md);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-    .license-calculator-callout strong {
-      display: block;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-    .license-calculator-callout span {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-    .license-calculator-callout .step-btn {
-      background: var(--brand-gradient);
-      color: #ffffff;
-      border-color: transparent;
-      white-space: nowrap;
-    }
-    @media (max-width: 640px) {
-      .license-calculator-callout {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      display: none;
     }
     .step-btn {
       appearance: none;
@@ -917,6 +888,7 @@
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strukturbaum">Projektstrukturbaum (Basis)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="baucheckliste">Bau-Checkliste &amp; Datei-Prompts</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="appstore">APP-Store</button>
+      <a class="tab-btn" href="Lizenzrechner.html">Lizenzrechner</a>
       <div class="tab-divider" aria-hidden="true"></div>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phase1">Phase 1: Konzept &amp; MVP</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phase2">Phase 2: UI/UX &amp; Flows</button>
@@ -1141,13 +1113,6 @@
           <div class="store-gallery-layout">
             <div class="screenshot-selector-list" id="fz-screenshot-list"></div>
             <div class="screenshot-preview-card" id="fz-screenshot-preview"></div>
-          </div>
-          <div class="license-calculator-callout">
-            <div>
-              <strong>Lizenz- &amp; Umsatzrechner</strong>
-              <span>Monatliche, jährliche und B2G-Szenarien direkt berechnen</span>
-            </div>
-            <a class="step-btn" href="Lizenzrechner.html">Lizenzrechner öffnen &rarr;</a>
           </div>
         `;
       }
