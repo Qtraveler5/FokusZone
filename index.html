@@ -748,6 +748,10 @@
       padding: 9px 16px;
       border-radius: var(--radius-sm);
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .step-btn:hover {
       border-color: var(--accent-moss);
@@ -870,7 +874,7 @@
     <nav class="nav-wrapper" role="tablist" aria-label="Projektbereiche">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="roadmap">Roadmap (Österreich)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="masterprompt">KI-Begleiter Master-Prompt</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strukturbaum">Projektstrukturbaum</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strukturbaum">Projektstrukturbaum (Basis)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="baucheckliste">Bau-Checkliste &amp; Datei-Prompts</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="appstore">APP-Store</button>
       <div class="tab-divider" aria-hidden="true"></div>
@@ -1097,6 +1101,10 @@
           <div class="store-gallery-layout">
             <div class="screenshot-selector-list" id="fz-screenshot-list"></div>
             <div class="screenshot-preview-card" id="fz-screenshot-preview"></div>
+          </div>
+          <div class="phase-nav-footer">
+            <span></span>
+            <a class="step-btn" href="Lizenzrechner.html">Lizenzrechner öffnen &rarr;</a>
           </div>
         `;
       }

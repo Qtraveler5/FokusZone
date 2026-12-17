@@ -1,0 +1,732 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FokusZone – 1. Lizenz- &amp; Umsatzrechner (Österreich)</title>
+  <style>
+    :root {
+      --bg-base: #f5f7fb;
+      --bg-gradient-1: rgba(79, 114, 245, 0.14);
+      --bg-gradient-2: rgba(244, 121, 91, 0.14);
+      --bg-gradient-3: rgba(145, 92, 232, 0.12);
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 18px 42px rgba(24, 34, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --text-main: #1b2234;
+      --text-muted: #525f7a;
+      --accent-blue: #4f72f5;
+      --accent-purple: #8854e6;
+      --accent-coral: #f27358;
+      --accent-green: #16a34a;
+      --brand-gradient: linear-gradient(135deg, #4F72F5 0%, #8854E6 52%, #F27358 100%);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-gradient-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, var(--bg-gradient-2) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, var(--bg-gradient-3) 0%, transparent 48%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 28px 18px 64px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(24, 34, 68, 0.05);
+      transition: all 0.2s ease;
+    }
+    .back-link:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .sub-badge {
+      background: rgba(79, 114, 245, 0.14);
+      border: 1px solid rgba(79, 114, 245, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+    /* Hero */
+    .hero {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 26px;
+    }
+    .logo-tile {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(235,240,250,0.75));
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: 0 14px 28px rgba(79, 114, 245, 0.16), inset 0 2px 4px rgba(255,255,255,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .phase-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .hero-content h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .hero-content p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+    /* Glass Cards */
+    .glass-card {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      padding: 30px 34px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.42rem;
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    .section-lead {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-size: 0.98rem;
+    }
+    /* Interactive Calculator Layout */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .calc-controls {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(79, 114, 245, 0.22);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .preset-btn {
+      border: 1px solid rgba(79, 114, 245, 0.28);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 750;
+      color: var(--accent-blue);
+      background: rgba(79, 114, 245, 0.1);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+    .slider-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    /* Results Panel */
+    .calc-results {
+      background: #1b2234;
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 24px 24px;
+      box-shadow: 0 18px 36px rgba(24, 34, 68, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .res-hero-box {
+      background: linear-gradient(135deg, rgba(79, 114, 245, 0.25), rgba(136, 84, 230, 0.25));
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .res-hero-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+    }
+    .res-hero-number {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+    .res-hero-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .res-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .res-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+    }
+    .res-row span:first-child {
+      color: #cbd5e1;
+    }
+    .res-row strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #ffffff;
+    }
+    .res-row.netto {
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid rgba(134, 239, 172, 0.3);
+    }
+    .res-row.netto strong {
+      color: #86efac;
+    }
+    /* Tiers Table */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(24, 34, 68, 0.04);
+    }
+    .pill-blue {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(79, 114, 245, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pill-purple {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      background: rgba(136, 84, 230, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pill-green {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: rgba(22, 163, 74, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    /* Copyable Prompt Blocks */
+    .copy-block {
+      background: #ffffff;
+      border: 1px solid rgba(79, 114, 245, 0.24);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 26px rgba(24, 34, 68, 0.05);
+      margin-top: 16px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .copy-header {
+      background: linear-gradient(90deg, rgba(79, 114, 245, 0.09), rgba(242, 115, 88, 0.09));
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(79, 114, 245, 0.14);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .copy-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 114, 245, 0.3);
+    }
+    .copy-btn.copied {
+      background: #16a34a;
+    }
+    .prompt-content {
+      padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #242d42;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    /* Footer Nav */
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-pill-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 650;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(79, 114, 245, 0.25);
+      color: var(--text-main);
+    }
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(79, 114, 245, 0.25);
+    }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 36px;
+    }
+    @media (max-width: 820px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="nav-group">
+        <a href="index.html" class="back-link">&larr; Hauptübersicht</a>
+        <a href="phase-1.html" class="back-link">Phase 1: MVP-Scope</a>
+        <a href="zielgruppe-a-schulen.html" class="back-link">Zielgruppe A: Schulen</a>
+      </div>
+      <span class="sub-badge">Nr. 1 &bull; Lizenz- &amp; Umsatzrechner (Österreich)</span>
+    </div>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="logo-tile" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="70" height="70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fzGradMain" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F72F5"/>
+              <stop offset="52%" stop-color="#8854E6"/>
+              <stop offset="100%" stop-color="#F27358"/>
+            </linearGradient>
+            <linearGradient id="fzGradSoft" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F72F5" stop-opacity="0.32"/>
+              <stop offset="50%" stop-color="#8854E6" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#F27358" stop-opacity="0.32"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 58C24 38.1177 40.1177 22 60 22C79.8823 22 96 38.1177 96 58" stroke="url(#fzGradSoft)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M33 60C33 45.0883 45.0883 33 60 33C74.9117 33 87 45.0883 87 60C87 68.5 83.1 76.1 77 81" stroke="url(#fzGradMain)" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M44 82V56C44 47.1634 51.1634 40 60 40H74" stroke="url(#fzGradMain)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 61H68" stroke="url(#fzGradMain)" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M44 82L56 99C58 101.8 62 101.8 64 99L77 81" stroke="url(#fzGradMain)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="61" r="4.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <span class="phase-tag">Geschäftsmodell &bull; Österreich-Kalkulator</span>
+        <h1>Lizenz- &amp; Umsatzrechner für FokusZone</h1>
+        <p>Plane dein Zwei-Säulen-Erlösmodell für Österreich realistisch durch: Kombination aus <strong>B2C-Freemium-Abos</strong> (Studierende, Berufstätige &amp; Familien) und <strong>B2B/B2G-Schullizenzen</strong> für österreichische Schulen und Elternvereine – inklusive Berücksichtigung der reduzierten Google-Play-Servicegebühr (15 % für Abonnements).</p>
+      </div>
+    </header>
+    <!-- 1. Interaktiver Umsatz- & Lizenzrechner -->
+    <section class="glass-card">
+      <h2>1. Interaktiver Umsatzrechner (Monatlich &amp; Jährlich)</h2>
+      <p class="section-lead">Wähle eine Szenario-Vorlage oder verschiebe die Regler – rechts aktualisieren sich Brutto-Umsatz, Google-Play-Gebühr und dein verbleibender Netto-Erlös (vor Steuern) in Echtzeit:</p>
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Schnell-Szenarien für Österreich:</div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-preset="pilot">Pilotstart (Monat 4)</button>
+              <button type="button" class="preset-btn" data-preset="growth">Wachstum (Jahr 1)</button>
+              <button type="button" class="preset-btn" data-preset="scale">Österreich-Rollout (Jahr 2)</button>
+            </div>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Aktive kostenlose Nutzer:innen (Free Tier)</span>
+              <span class="slider-val" id="val-free">1.500</span>
+            </div>
+            <input type="range" id="in-free" min="100" max="25000" step="100" value="1500" />
+            <span class="slider-hint">1 Fokus-Zone kostenlos (perfekt für Studierende an TU Wien, Uni Graz, JKU Linz)</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Conversion-Rate auf FokusZone Pro (%)</span>
+              <span class="slider-val" id="val-conv">8 %</span>
+            </div>
+            <input type="range" id="in-conv" min="1" max="25" step="1" value="8" />
+            <span class="slider-hint">Typischer Wert für spezialisierte Produktivitäts- &amp; Eltern-Apps: 5–12 %</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Monatspreis FokusZone Pro (€)</span>
+              <span class="slider-val" id="val-price">2,99 €</span>
+            </div>
+            <input type="range" id="in-price" min="1.99" max="5.99" step="0.50" value="2.99" />
+            <span class="slider-hint">Unbegrenzte Zonen, Eltern-PIN-Schutz &amp; Zeitpläne</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Partnerschulen / Elternvereine (AT)</span>
+              <span class="slider-val" id="val-schools">5 Schulen</span>
+            </div>
+            <input type="range" id="in-schools" min="0" max="150" step="1" value="5" />
+            <span class="slider-hint">Standortlizenz inkl. Lehrer-QR-Tafelgenerator &amp; Schul-Preset</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span>Jahrespauschale pro Schule (€ / Jahr)</span>
+              <span class="slider-val" id="val-school-fee">290 €</span>
+            </div>
+            <input type="range" id="in-school-fee" min="150" max="790" step="20" value="290" />
+            <span class="slider-hint">Direktrechnung an Schule oder Elternverein (0 % App-Store-Provision!)</span>
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="res-hero-box">
+            <div class="res-hero-label">Geschätzter Gesamt-Jahresumsatz (Brutto)</div>
+            <div class="res-hero-number" id="res-yearly-gross">5.756 €</div>
+            <div class="res-hero-sub" id="res-monthly-avg">Entspricht Ø 480 € pro Monat (B2C + B2G)</div>
+          </div>
+          <div class="res-breakdown">
+            <div class="res-row">
+              <span>Zahlende Pro-Abonnent:innen (B2C)</span>
+              <strong id="res-pro-users">120 Abos</strong>
+            </div>
+            <div class="res-row">
+              <span>B2C-Abo-Umsatz pro Jahr (Brutto)</span>
+              <strong id="res-b2c-yearly">4.306 €</strong>
+            </div>
+            <div class="res-row">
+              <span>Schul- &amp; Elternvereins-Lizenzen / Jahr</span>
+              <strong id="res-b2b-yearly">1.450 €</strong>
+            </div>
+            <div class="res-row">
+              <span>Google Play Gebühr (15 % auf Abos)</span>
+              <strong id="res-store-fee">- 646 €</strong>
+            </div>
+            <div class="res-row netto">
+              <span>Verbleibender Erlös nach Store-Gebühr</span>
+              <strong id="res-net-yearly">5.110 € / Jahr</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 2. Die 3 Preisstufen im Detail -->
+    <section class="glass-card">
+      <h2>2. Preisstruktur für den österreichischen Markt</h2>
+      <p class="section-lead">Klare Trennung zwischen kostenlosem Einstieg, Familien-/Pro-Abo und unkomplizierten Schullizenzen:</p>
+      <div class="grid-3">
+        <div class="sub-card">
+          <span class="pill-blue">Stufe 1 &bull; Free Tier (0 €)</span>
+          <h3>FokusZone Basis</h3>
+          <p style="font-size: 0.94rem; color: var(--text-muted);">1 aktive Fokus-Zone (GPS oder WLAN), unbegrenztes App-Blocking, 10-Minuten-Self-Control-Hürde und voller lokaler Datenschutz. Ideal für Studierende als viraler Wachstumstreiber.</p>
+        </div>
+        <div class="sub-card">
+          <span class="pill-purple">Stufe 2 &bull; B2C Abo (2,99 € / Mon.)</span>
+          <h3>FokusZone Pro &amp; Familie</h3>
+          <p style="font-size: 0.94rem; color: var(--text-muted);">Unbegrenzte Zonen (Schule, Nachhilfe, Zuhause), 4-stellige Eltern-PIN gegen Umgehung und Deinstallation sowie Unterstützung für den Offline-Lehrer-QR-Scanner. Alternativ 24,99 € / Jahr.</p>
+        </div>
+        <div class="sub-card">
+          <span class="pill-green">Stufe 3 &bull; B2G / Elternverein</span>
+          <h3>Schul- &amp; Klassenlizenz</h3>
+          <p style="font-size: 0.94rem; color: var(--text-muted);">Ab 290 € / Jahr pro Schulstandort: Enthält den Web-/PDF-QR-Generator für Lehrkräfte (50-Minuten-App-Freigaben), fertige Schul-Presets und Freischalt-Codes für Schüler-Geräte.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 3. Kopierbare KI-Prompts für Tim -->
+    <section class="glass-card">
+      <h2>3. Kopierbare KI-Prompts für Tim (Google Play Billing &amp; Schullizenz-Codes)</h2>
+      <p class="section-lead">Nutze diese Prompts für deinen KI-Assistenten, um die Bezahl- und Lizenzlogik sauber und ohne Cloud-Tracking umzusetzen:</p>
+      <div class="copy-block">
+        <div class="copy-header">
+          <span class="copy-title">Prompt BIZ-A: Google Play Billing Library (v7) für „FokusZone Pro“ einbauen</span>
+          <button class="copy-btn" data-target="biz-prompt-1">Prompt kopieren</button>
+        </div>
+        <div class="prompt-content" id="biz-prompt-1">Hallo! Hier ist Tim. Ich möchte in FokusZone das Freemium-Modell umsetzen: 1 Zone ist kostenlos, ab der 2. Zone oder beim Aktivieren der Eltern-PIN wird „FokusZone Pro“ (Monats- oder Jahresabo) benötigt. Bitte zeige mir eine saubere BillingManager.kt-Klasse mit der aktuellen Google Play Billing Library, die den Pro-Status lokal im SecureVaultManager cached, damit FokusZone auch im Flugzeugmodus oder im Schul-Funkloch zuverlässig weiß, ob Pro aktiv ist.</div>
+      </div>
+      <div class="copy-block">
+        <div class="copy-header">
+          <span class="copy-title">Prompt BIZ-B: Offline-Schullizenz-Code (signierter Gutschein-Code für Elternvereine)</span>
+          <button class="copy-btn" data-target="biz-prompt-2">Prompt kopieren</button>
+        </div>
+        <div class="prompt-content" id="biz-prompt-2">Wenn ein österreichischer Elternverein eine Schullizenz kauft, möchte ich keinen Account-Zwang einführen. Wie kann ich einen kurzen, kryptografisch signierten Offline-Schulcode (z. B. „AT-BRG10-2026-XXXX“) entwerfen, den Schüler:innen einmalig in FokusZone eintippen und der die Pro-Funktionen ohne Internetserver für das laufende Schuljahr freischaltet?</div>
+      </div>
+    </section>
+    <!-- Footer Nav -->
+    <div class="footer-nav">
+      <a href="index.html" class="nav-pill-btn btn-secondary">&larr; Zurück zur Hauptübersicht</a>
+      <a href="zielgruppe-b-uni-buero.html" class="nav-pill-btn btn-primary">Weiter zu Nr. 2: Zielgruppe B (Uni &amp; Büro) &rarr;</a>
+    </div>
+    <footer>
+      FokusZone Projekt-Hub &bull; Nr. 1: Lizenz- &amp; Umsatzrechner &bull; Österreich-Edition
+    </footer>
+  </div>
+  <script>
+    const inFree = document.getElementById('in-free');
+    const inConv = document.getElementById('in-conv');
+    const inPrice = document.getElementById('in-price');
+    const inSchools = document.getElementById('in-schools');
+    const inSchoolFee = document.getElementById('in-school-fee');
+    const valFree = document.getElementById('val-free');
+    const valConv = document.getElementById('val-conv');
+    const valPrice = document.getElementById('val-price');
+    const valSchools = document.getElementById('val-schools');
+    const valSchoolFee = document.getElementById('val-school-fee');
+    const resYearlyGross = document.getElementById('res-yearly-gross');
+    const resMonthlyAvg = document.getElementById('res-monthly-avg');
+    const resProUsers = document.getElementById('res-pro-users');
+    const resB2cYearly = document.getElementById('res-b2c-yearly');
+    const resB2bYearly = document.getElementById('res-b2b-yearly');
+    const resStoreFee = document.getElementById('res-store-fee');
+    const resNetYearly = document.getElementById('res-net-yearly');
+    function formatEur(num) {
+      return Math.round(num).toLocaleString('de-AT') + ' €';
+    }
+    function updateCalc() {
+      const freeUsers = parseInt(inFree.value, 10);
+      const convPct = parseInt(inConv.value, 10);
+      const priceMonth = parseFloat(inPrice.value);
+      const schools = parseInt(inSchools.value, 10);
+      const schoolFee = parseInt(inSchoolFee.value, 10);
+      valFree.innerText = freeUsers.toLocaleString('de-AT');
+      valConv.innerText = convPct + ' %';
+      valPrice.innerText = priceMonth.toFixed(2).replace('.', ',') + ' €';
+      valSchools.innerText = schools + (schools === 1 ? ' Schule' : ' Schulen');
+      valSchoolFee.innerText = schoolFee + ' €';
+      const proUsers = Math.round(freeUsers * (convPct / 100));
+      const b2cYearly = proUsers * priceMonth * 12;
+      const b2bYearly = schools * schoolFee;
+      const totalGross = b2cYearly + b2bYearly;
+      const storeFee = b2cYearly * 0.15; // 15% Google Play Abo-Gebühr
+      const netYearly = totalGross - storeFee;
+      resYearlyGross.innerText = formatEur(totalGross);
+      resMonthlyAvg.innerText = 'Entspricht Ø ' + formatEur(totalGross / 12) + ' pro Monat (B2C + B2G)';
+      resProUsers.innerText = proUsers.toLocaleString('de-AT') + ' Abos';
+      resB2cYearly.innerText = formatEur(b2cYearly);
+      resB2bYearly.innerText = formatEur(b2bYearly);
+      resStoreFee.innerText = '- ' + formatEur(storeFee);
+      resNetYearly.innerText = formatEur(netYearly) + ' / Jahr';
+    }
+    [inFree, inConv, inPrice, inSchools, inSchoolFee].forEach(el => {
+      el.addEventListener('input', updateCalc);
+    });
+    const presets = {
+      pilot: { free: 1500, conv: 8, price: 2.99, schools: 5, schoolFee: 290 },
+      growth: { free: 6500, conv: 9, price: 2.99, schools: 25, schoolFee: 350 },
+      scale: { free: 18000, conv: 10, price: 3.49, schools: 85, schoolFee: 390 }
+    };
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = presets[btn.getAttribute('data-preset')];
+        inFree.value = p.free;
+        inConv.value = p.conv;
+        inPrice.value = p.price;
+        inSchools.value = p.schools;
+        inSchoolFee.value = p.schoolFee;
+        updateCalc();
+      });
+    });
+    updateCalc();
+    // Copy to clipboard logic
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-target');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        const textToCopy = targetEl.innerText;
+        const originalLabel = btn.innerText;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+          }
+          btn.innerText = 'Kopiert!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.innerText = originalLabel;
+            btn.classList.remove('copied');
+          }, 2000);
+        } catch (err) {
+          btn.innerText = 'Fehler beim Kopieren';
+          setTimeout(() => {
+            btn.innerText = originalLabel;
+          }, 2000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
