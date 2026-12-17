@@ -2446,6 +2446,22 @@ Für Studierende und Berufstätige
     })();
   </script>
   <script>
+    const clickSound = new Audio('./klick.mp3');
+    clickSound.preload = 'auto';
+    document.addEventListener('click', function (event) {
+      const target = event.target;
+      const control = target instanceof Element
+        ? target.closest('button, a[role="button"], a.step-btn, .license-section-nav a, a.ext-link-pill')
+        : null;
+      if (!event.isTrusted || !control || control.matches(':disabled')) return;
+
+      clickSound.currentTime = 0;
+      clickSound.play().catch(function (error) {
+        console.warn('Der Klicksound konnte nicht abgespielt werden.', error);
+      });
+    });
+  </script>
+  <script>
     (function () {
       const loader = document.getElementById('site-loader');
       const startedAt = window.fokusZoneLoaderStartedAt || performance.now();
