@@ -6,21 +6,22 @@
   <title>FokusZone – 1. Lizenz- &amp; Umsatzrechner (Österreich)</title>
   <style>
     :root {
-      --bg-base: #f5f7fb;
-      --bg-gradient-1: rgba(79, 114, 245, 0.14);
-      --bg-gradient-2: rgba(244, 121, 91, 0.14);
-      --bg-gradient-3: rgba(145, 92, 232, 0.12);
-      --glass-bg: rgba(255, 255, 255, 0.74);
-      --glass-bg-strong: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.90);
-      --glass-shadow: 0 18px 42px rgba(24, 34, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --text-main: #1b2234;
-      --text-muted: #525f7a;
-      --accent-blue: #4f72f5;
-      --accent-purple: #8854e6;
-      --accent-coral: #f27358;
-      --accent-green: #16a34a;
-      --brand-gradient: linear-gradient(135deg, #4F72F5 0%, #8854E6 52%, #F27358 100%);
+      color-scheme: dark;
+      --bg-base: #080a09;
+      --bg-gradient-1: rgba(91, 121, 73, 0.16);
+      --bg-gradient-2: rgba(30, 82, 111, 0.18);
+      --bg-gradient-3: rgba(84, 111, 72, 0.08);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(91, 130, 113, 0.018) 48%, rgba(35, 83, 108, 0.025));
+      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(91, 130, 113, 0.018) 48%, rgba(35, 83, 108, 0.025));
+      --glass-border: rgba(196, 216, 205, 0.12);
+      --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --text-main: #e4e9e5;
+      --text-muted: #a4b0a9;
+      --accent-blue: #80a9bf;
+      --accent-purple: #9fb48e;
+      --accent-coral: #80a9bf;
+      --accent-green: #9fb48e;
+      --brand-gradient: linear-gradient(120deg, #526b45 0%, #20536a 100%);
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -74,16 +75,16 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(24, 34, 68, 0.05);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
       transition: all 0.2s ease;
     }
     .back-link:hover {
-      background: #ffffff;
+      background: rgba(159, 180, 142, 0.09);
       transform: translateY(-1px);
     }
     .sub-badge {
-      background: rgba(79, 114, 245, 0.14);
-      border: 1px solid rgba(79, 114, 245, 0.35);
+      background: rgba(128, 169, 191, 0.10);
+      border: 1px solid rgba(128, 169, 191, 0.22);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -108,14 +109,13 @@
       width: 92px;
       height: 92px;
       flex-shrink: 0;
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(235,240,250,0.75));
-      border: 1px solid rgba(255,255,255,0.95);
-      box-shadow: 0 14px 28px rgba(79, 114, 245, 0.16), inset 0 2px 4px rgba(255,255,255,1);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 0;
     }
     .phase-tag {
       display: inline-block;
@@ -177,8 +177,8 @@
       align-items: start;
     }
     .calc-controls {
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(79, 114, 245, 0.22);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(85, 123, 106, 0.018) 58%, rgba(36, 82, 105, 0.025));
+      border: 1px solid rgba(184, 209, 195, 0.12);
       border-radius: var(--radius-md);
       padding: 22px 24px;
       display: flex;
@@ -192,8 +192,8 @@
       margin-bottom: 4px;
     }
     .preset-btn {
-      border: 1px solid rgba(79, 114, 245, 0.28);
-      background: #ffffff;
+      border: 1px solid rgba(128, 169, 191, 0.22);
+      background: rgba(15, 21, 19, 0.76);
       color: var(--text-main);
       font-size: 0.8rem;
       font-weight: 700;
@@ -225,7 +225,7 @@
       font-size: 0.88rem;
       font-weight: 750;
       color: var(--accent-blue);
-      background: rgba(79, 114, 245, 0.1);
+      background: rgba(128, 169, 191, 0.10);
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -240,7 +240,7 @@
     }
     /* Results Panel */
     .calc-results {
-      background: #1b2234;
+      background: #101512;
       color: #e2e8f0;
       border-radius: var(--radius-md);
       padding: 24px 24px;
@@ -250,8 +250,8 @@
       gap: 16px;
     }
     .res-hero-box {
-      background: linear-gradient(135deg, rgba(79, 114, 245, 0.25), rgba(136, 84, 230, 0.25));
-      border: 1px solid rgba(147, 197, 253, 0.3);
+      background: linear-gradient(135deg, rgba(82, 107, 69, 0.28), rgba(32, 83, 106, 0.28));
+      border: 1px solid rgba(128, 169, 191, 0.26);
       border-radius: 14px;
       padding: 16px 18px;
     }
@@ -260,7 +260,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #93c5fd;
+      color: #80a9bf;
     }
     .res-hero-number {
       font-size: 2.05rem;
@@ -308,18 +308,18 @@
       gap: 18px;
     }
     .sub-card {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(85, 123, 106, 0.018) 58%, rgba(36, 82, 105, 0.025));
+      border: 1px solid rgba(184, 209, 195, 0.12);
       border-radius: var(--radius-md);
       padding: 20px 22px;
-      box-shadow: 0 8px 24px rgba(24, 34, 68, 0.04);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     }
     .pill-blue {
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent-blue);
-      background: rgba(79, 114, 245, 0.12);
+      background: rgba(128, 169, 191, 0.12);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -329,7 +329,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent-purple);
-      background: rgba(136, 84, 230, 0.12);
+      background: rgba(159, 180, 142, 0.12);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -346,8 +346,8 @@
     }
     /* Copyable Prompt Blocks */
     .copy-block {
-      background: #ffffff;
-      border: 1px solid rgba(79, 114, 245, 0.24);
+      background: rgba(8, 12, 11, 0.76);
+      border: 1px solid rgba(137, 171, 157, 0.22);
       border-radius: var(--radius-md);
       box-shadow: 0 10px 26px rgba(24, 34, 68, 0.05);
       margin-top: 16px;
@@ -355,12 +355,12 @@
       overflow: hidden;
     }
     .copy-header {
-      background: linear-gradient(90deg, rgba(79, 114, 245, 0.09), rgba(242, 115, 88, 0.09));
+      background: linear-gradient(90deg, rgba(82, 107, 69, 0.12), rgba(32, 83, 106, 0.12));
       padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(79, 114, 245, 0.14);
+      border-bottom: 1px solid rgba(137, 171, 157, 0.18);
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -384,7 +384,7 @@
     }
     .copy-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(79, 114, 245, 0.3);
+      box-shadow: 0 4px 12px rgba(32, 83, 106, 0.30);
     }
     .copy-btn.copied {
       background: #16a34a;
@@ -394,7 +394,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 0.88rem;
       line-height: 1.55;
-      color: #242d42;
+      color: #d3ded7;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -419,14 +419,14 @@
       transition: all 0.2s ease;
     }
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(79, 114, 245, 0.25);
+      background: rgba(15, 21, 19, 0.76);
+      border: 1px solid rgba(137, 171, 157, 0.22);
       color: var(--text-main);
     }
     .btn-primary {
       background: var(--brand-gradient);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(79, 114, 245, 0.25);
+      box-shadow: 0 8px 20px rgba(32, 83, 106, 0.25);
     }
     footer {
       text-align: center;
@@ -463,14 +463,14 @@
         <svg viewBox="0 0 120 120" width="70" height="70" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="fzGradMain" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4F72F5"/>
-              <stop offset="52%" stop-color="#8854E6"/>
-              <stop offset="100%" stop-color="#F27358"/>
+              <stop offset="0%" stop-color="#526b45"/>
+              <stop offset="52%" stop-color="#66805a"/>
+              <stop offset="100%" stop-color="#20536a"/>
             </linearGradient>
             <linearGradient id="fzGradSoft" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4F72F5" stop-opacity="0.32"/>
-              <stop offset="50%" stop-color="#8854E6" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#F27358" stop-opacity="0.32"/>
+              <stop offset="0%" stop-color="#526b45" stop-opacity="0.32"/>
+              <stop offset="50%" stop-color="#66805a" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#20536a" stop-opacity="0.32"/>
             </linearGradient>
           </defs>
           <path d="M24 58C24 38.1177 40.1177 22 60 22C79.8823 22 96 38.1177 96 58" stroke="url(#fzGradSoft)" stroke-width="4.5" stroke-linecap="round"/>
