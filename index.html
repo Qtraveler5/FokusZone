@@ -77,8 +77,59 @@
       padding: 20px 18px 64px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    body.is-loading {
+      overflow: hidden;
+    }
     html {
       scroll-behavior: smooth;
+    }
+    #site-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(91, 121, 73, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(30, 82, 111, 0.20) 0%, transparent 40%),
+        #080a09;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #site-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .loader-logo {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+    }
+    .loader-progress {
+      width: 160px;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(196, 216, 205, 0.14);
+    }
+    .loader-progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(120deg, #9fb48e 0%, #80a9bf 100%);
+      animation: fokuszone-loader-progress 1s linear forwards;
+    }
+    @keyframes fokuszone-loader-progress {
+      to { width: 100%; }
     }
     .tab-panel h2,
     .tab-panel h3[id] {
@@ -826,8 +877,17 @@
       }
     }
   </style>
+  <script>window.fokusZoneLoaderStartedAt = performance.now();</script>
 </head>
-<body>
+<body class="is-loading">
+  <div id="site-loader" role="status" aria-label="FokusZone wird geladen">
+    <div class="loader-content">
+      <img class="loader-logo" src="Logo.png" alt="FokusZone" />
+      <div class="loader-progress" aria-hidden="true">
+        <div class="loader-progress-fill"></div>
+      </div>
+    </div>
+  </div>
   <div class="container">
     <!-- Top Utility-Leiste: Plattform-Umschalter direkt neben dem Darkmode-Button -->
     <div class="utility-bar">
@@ -895,6 +955,9 @@
     <!-- TAB 1: ROADMAP -->
     <section id="tab-roadmap" class="tab-panel active" role="tabpanel">
       <div class="glass-card" id="roadmap-dynamic-container"></div>
+      <div class="phase-nav-footer">
+        <button type="button" class="step-btn" data-goto="roadmap" data-scroll-target="project-navigation">Zurück zu Menü</button>
+      </div>
     </section>
     <!-- TAB 2: MASTER PROMPT -->
     <section id="tab-masterprompt" class="tab-panel" role="tabpanel">
@@ -907,6 +970,9 @@
             <button type="button" class="copy-btn" data-target="master-prompt-text">Master-Prompt kopieren</button>
           </div>
           <div class="copy-content" id="master-prompt-text"></div>
+        </div>
+        <div class="phase-nav-footer">
+          <button type="button" class="step-btn" data-goto="roadmap" data-scroll-target="project-navigation">Zurück zu Menü</button>
         </div>
       </div>
     </section>
@@ -937,6 +1003,9 @@
           </thead>
           <tbody id="tree-layers-tbody"></tbody>
         </table>
+        <div class="phase-nav-footer">
+          <button type="button" class="step-btn" data-goto="roadmap" data-scroll-target="project-navigation">Zurück zu Menü</button>
+        </div>
       </div>
     </section>
     <!-- TAB 3B: CHRONOLOGISCHE BAU-CHECKLISTE & DATEI-PROMPTS -->
@@ -1719,7 +1788,7 @@ Für Studierende und Berufstätige
           const prevTarget = i === 1 ? 'roadmap' : 'phase' + (i - 1);
           const prevLabel = i === 1 ? 'Zurück zu Menü' : 'Zurück zu Phase ' + (i - 1);
           const nextTarget = i === 5 ? 'roadmap' : 'phase' + (i + 1);
-          const nextLabel = i === 5 ? 'Zurück zur Roadmap' : 'Weiter zu Phase ' + (i + 1);
+          const nextLabel = i === 5 ? 'Zurück zu Menü' : 'Weiter zu Phase ' + (i + 1);
           const promptsHtml = p.prompts.map(function (pr, idx) {
             const pid = 'phase-' + currentPlatform + '-' + i + '-p' + idx;
             return `
@@ -1752,7 +1821,7 @@ Für Studierende und Berufstätige
             ${promptsHtml}
             <div class="phase-nav-footer">
               <button type="button" class="step-btn" data-goto="${prevTarget}" data-scroll-target="${i === 1 ? 'project-navigation' : ''}">${prevLabel}</button>
-              <button type="button" class="step-btn" data-goto="${nextTarget}">${nextLabel}</button>
+              <button type="button" class="step-btn" data-goto="${nextTarget}" data-scroll-target="${i === 5 ? 'project-navigation' : ''}">${nextLabel}</button>
             </div>`;
           bindDynamicCopyButtons(container);
           container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
@@ -1954,6 +2023,29 @@ Für Studierende und Berufstätige
         : '';
       if (initialTabId && document.getElementById('tab-' + initialTabId)) {
         activateTab(initialTabId);
+      } else if (window.location.hash === '#project-navigation') {
+        activateTab('roadmap', 'project-navigation');
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const loader = document.getElementById('site-loader');
+      const startedAt = window.fokusZoneLoaderStartedAt || performance.now();
+      function hideLoader() {
+        const remainingTime = Math.max(0, 1000 - (performance.now() - startedAt));
+        window.setTimeout(function () {
+          loader.classList.add('is-hidden');
+          document.body.classList.remove('is-loading');
+          window.setTimeout(function () {
+            loader.remove();
+          }, 300);
+        }, remainingTime);
+      }
+      if (document.readyState === 'complete') {
+        hideLoader();
+      } else {
+        window.addEventListener('load', hideLoader, { once: true });
       }
     })();
   </script>
