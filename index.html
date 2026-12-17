@@ -252,7 +252,6 @@
     .file-checklist-list { display: flex; flex-direction: column; gap: 11px; }
     .file-item { background: var(--copy-bg); border: 1px solid var(--copy-border); border-top-color: var(--glass-edge); border-left-color: var(--glass-edge); border-radius: var(--radius-md); overflow: hidden; backdrop-filter: blur(16px) saturate(120%); -webkit-backdrop-filter: blur(16px) saturate(120%); }
     .file-item.is-done { border-color: rgba(159, 180, 142, 0.38); }
-    .file-item.is-wb-config { border-left: 3px solid var(--accent-moss); }
     .file-item-header { padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .file-item-left { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 240px; }
     .file-checkbox { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent-moss); cursor: pointer; flex-shrink: 0; }
@@ -303,6 +302,12 @@
     }
     .ext-link-pill:hover { color: var(--text-main); border-color: var(--accent-moss); background: var(--hover-tint); }
     .table-scroll { overflow-x: auto; }
+    .wb-config-table-scroll { max-width: 940px; margin: 0 auto; }
+    .wb-config-table { width: 100%; min-width: 720px; table-layout: fixed; }
+    .wb-config-table th:nth-child(1), .wb-config-table td:nth-child(1) { width: 25%; }
+    .wb-config-table th:nth-child(2), .wb-config-table td:nth-child(2) { width: 26%; }
+    .wb-config-table th:nth-child(3), .wb-config-table td:nth-child(3) { width: 49%; }
+    .wb-config-table th, .wb-config-table td { overflow-wrap: anywhere; }
     .phase-nav-footer { display: flex; justify-content: space-between; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--divider-color); gap: 12px; flex-wrap: wrap; }
     .step-btn {
       appearance: none; background: var(--step-btn-bg); border: 1px solid var(--copy-border); color: var(--text-main);
@@ -440,7 +445,7 @@
         <h2 id="checklist-heading">Bau-Checkliste &amp; Einzel-Prompts nach Projektphasen (FokusZone)</h2>
         <p class="section-lead" id="checklist-lead"></p>
         <div class="info-box">
-          <strong>Werkbank-Verknüpfung:</strong> Alle Dateien, die eine besondere Einrichtung in der Arbeitsumgebung, den Berechtigungen oder im Build benötigen, sind mit einem grünen Button <strong>&#9881; Werkbank</strong> markiert. Ein Klick springt direkt zur entsprechenden Zeile in der Werkbank.
+          <strong>Werkbank-Verknüpfung:</strong> Alle Dateien, die eine besondere Einrichtung in der Arbeitsumgebung, den Berechtigungen oder im Build benötigen, sind mit <strong>&#9881; Werkbank</strong> markiert. Ein Klick springt direkt zur entsprechenden Zeile in der Werkbank.
         </div>
         <div class="checklist-toolbar">
           <div class="progress-row">
@@ -929,8 +934,9 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
           const container = document.getElementById('phase' + i + '-container');
           const prevTarget = i === 1 ? 'roadmap' : 'phase' + (i - 1);
           const prevLabel = i === 1 ? 'Zurück zu Menü' : 'Zurück zu Phase ' + (i - 1);
-          const nextTarget = i === 5 ? 'roadmap' : 'phase' + (i + 1);
-          const nextLabel = i === 5 ? 'Zurück zu Menü' : 'Weiter zu Phase ' + (i + 1);
+          const nextButton = i < 5
+            ? `<button type="button" class="step-btn" data-goto="phase${i + 1}">Weiter zu Phase ${i + 1} &rarr;</button>`
+            : '';
           const itemsHtml = p.c2Items.map(function (li) { return '<li>' + escapeHtml(li) + '</li>'; }).join('');
           container.innerHTML = `
             <span class="time-pill">Entwicklungsphase ${i} von 5 • FokusZone</span>
@@ -942,7 +948,7 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
             </div>
             <div class="phase-nav-footer">
               <button type="button" class="step-btn" data-goto="${prevTarget}" data-scroll-target="${i === 1 ? 'project-navigation' : ''}">${prevLabel}</button>
-              <button type="button" class="step-btn" data-goto="${nextTarget}" data-scroll-target="${i === 5 ? 'project-navigation' : ''}">${nextLabel}</button>
+              ${nextButton}
             </div>`;
           container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
             btn.addEventListener('click', function () { activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target')); });
@@ -997,7 +1003,7 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
           phaseFiles.forEach(function (item) {
             const isDone = completedSteps.has(item.step);
             const card = document.createElement('div');
-            card.className = 'file-item' + (isDone ? ' is-done' : '') + (item.wbId ? ' is-wb-config' : '');
+            card.className = 'file-item' + (isDone ? ' is-done' : '');
 
             const header = document.createElement('div');
             header.className = 'file-item-header';
@@ -1092,14 +1098,11 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
         container.innerHTML = `
           <h2>${escapeHtml(wb.heading)}</h2>
           <p class="section-lead">${escapeHtml(wb.lead)}</p>
-          <div class="info-box">
-            <strong>Aktive Plattform-Auswahl:</strong> Diese Werkbank passt sich automatisch an den oben gewählten Button (<strong>Android (Kotlin)</strong> oder <strong>Apple / iPhone (SwiftUI)</strong>) an.
-          </div>
           <div class="workbench-step-list">${stepsHtml}</div>
-          <h3 id="wb-config-table-heading" style="margin-top: 28px;">Code- &amp; Konfigurationsdateien (Werkbank-Übersicht)</h3>
-          <p class="section-lead" style="margin-bottom: 8px;">Alle Dateien, die im Sinne der Werkbank konfiguriert werden müssen. Die grünen <strong>&#9881; Werkbank</strong>-Buttons in der Bau-Checkliste springen direkt in die passende Zeile.</p>
-          <div class="table-scroll">
-            <table class="structure-table">
+          <h3 id="wb-config-table-heading" style="margin-top: 28px;">Code- &amp; Konfigurationsdateien</h3>
+          <p class="section-lead" style="margin-bottom: 8px;">Alle Dateien, die im Sinne der Werkbank konfiguriert werden müssen.</p>
+          <div class="table-scroll wb-config-table-scroll">
+            <table class="structure-table wb-config-table">
               <thead><tr><th>Datei</th><th>Bereich in der Werkbank</th><th>Was konfiguriert werden muss</th></tr></thead>
               <tbody>${configRowsHtml}</tbody>
             </table>
