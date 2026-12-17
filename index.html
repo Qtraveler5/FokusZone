@@ -314,12 +314,13 @@
     }
     .ext-link-pill:hover { color: var(--text-main); border-color: var(--accent-moss); background: var(--hover-tint); }
     .table-scroll { overflow-x: auto; }
-    .wb-config-table-scroll { max-width: 940px; margin: 0 auto; }
-    .wb-config-table { width: 100%; min-width: 720px; table-layout: fixed; }
-    .wb-config-table th:nth-child(1), .wb-config-table td:nth-child(1) { width: 25%; }
-    .wb-config-table th:nth-child(2), .wb-config-table td:nth-child(2) { width: 26%; }
-    .wb-config-table th:nth-child(3), .wb-config-table td:nth-child(3) { width: 49%; }
+    .wb-config-table-scroll { width: calc(100% + 30px); max-width: 1100px; margin: 0 -15px; }
+    .wb-config-table { width: 100%; min-width: 1100px; table-layout: fixed; }
+    .wb-config-table th:nth-child(1), .wb-config-table td:nth-child(1) { width: 50%; }
+    .wb-config-table th:nth-child(2), .wb-config-table td:nth-child(2) { width: 22%; }
+    .wb-config-table th:nth-child(3), .wb-config-table td:nth-child(3) { width: 28%; }
     .wb-config-table th, .wb-config-table td { overflow-wrap: anywhere; }
+    .wb-config-table td:first-child code { white-space: nowrap; }
     .phase-nav-footer { display: flex; justify-content: space-between; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--divider-color); gap: 12px; flex-wrap: wrap; }
     .step-btn {
       appearance: none; background: var(--step-btn-bg); border: 1px solid var(--copy-border); color: var(--text-main);
