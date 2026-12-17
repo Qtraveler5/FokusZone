@@ -1716,8 +1716,8 @@ Für Studierende und Berufstätige
         for (let i = 1; i <= 5; i++) {
           const p = data.phases[i];
           const container = document.getElementById('phase' + i + '-container');
-          const prevTarget = i === 1 ? 'masterprompt' : 'phase' + (i - 1);
-          const prevLabel = i === 1 ? 'Zurück zum Master-Prompt' : 'Zurück zu Phase ' + (i - 1);
+          const prevTarget = i === 1 ? 'roadmap' : 'phase' + (i - 1);
+          const prevLabel = i === 1 ? 'Zurück zu Menü' : 'Zurück zu Phase ' + (i - 1);
           const nextTarget = i === 5 ? 'roadmap' : 'phase' + (i + 1);
           const nextLabel = i === 5 ? 'Zurück zur Roadmap' : 'Weiter zu Phase ' + (i + 1);
           const promptsHtml = p.prompts.map(function (pr, idx) {
