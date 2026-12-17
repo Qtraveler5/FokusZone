@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+      if (window.location.hash.indexOf('#tab-') === 0) {
+        window.fokusZoneInitialTab = window.location.hash.slice(5);
+        const url = new URL(window.location.href);
+        url.hash = '';
+        url.searchParams.set('tab', window.fokusZoneInitialTab);
+        window.history.replaceState(null, '', url.pathname + url.search);
+      }
+    })();
+  </script>
   <title>FokusZone – Projekt-Hub, Werkbank &amp; Entwicklungs-Roadmap (Österreich)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1153,13 +1165,14 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
 
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
-      function activateTab(tabId, scrollTargetId) {
+      function activateTab(tabId, scrollTargetId, shouldScroll) {
         tabButtons.forEach(function (btn) {
           const isTarget = btn.getAttribute('data-tab') === tabId;
           btn.classList.toggle('active', isTarget);
           btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
         });
         tabPanels.forEach(function (panel) { panel.classList.toggle('active', panel.id === 'tab-' + tabId); });
+        if (shouldScroll === false) return;
         window.requestAnimationFrame(function () {
           const panel = document.getElementById('tab-' + tabId);
           const heading = panel ? panel.querySelector('h2, h3') : null;
@@ -1175,9 +1188,9 @@ FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in
       bindDynamicCopyButtons(document);
       applyPlatform(currentPlatform);
 
-      const initialTabId = window.location.hash.indexOf('#tab-') === 0 ? window.location.hash.slice(5) : '';
+      const initialTabId = window.fokusZoneInitialTab || new URLSearchParams(window.location.search).get('tab') || '';
       if (initialTabId && document.getElementById('tab-' + initialTabId)) {
-        activateTab(initialTabId);
+        activateTab(initialTabId, null, false);
       } else if (window.location.hash === '#project-navigation') {
         activateTab('roadmap', 'project-navigation');
       }
