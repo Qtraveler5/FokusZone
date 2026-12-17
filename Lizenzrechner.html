@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FokusZone – 1. Lizenz- &amp; Umsatzrechner (Österreich)</title>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     :root {
       color-scheme: dark;
       --bg-base: #080a09;
@@ -73,6 +76,13 @@
       align-items: center;
       justify-content: center;
       padding: 0;
+    }
+    .logo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
     }
     .phase-tag {
       display: inline-block;
@@ -355,6 +365,33 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .license-section-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 28px 0 8px;
+      padding: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-shadow);
+    }
+    .license-section-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid rgba(137, 171, 157, 0.22);
+      border-radius: 999px;
+      background: rgba(15, 21, 19, 0.76);
+    }
+    .license-section-nav a:hover {
+      border-color: var(--accent-blue);
+      background: rgba(128, 169, 191, 0.10);
+    }
     @media (max-width: 820px) {
       .calc-grid {
         grid-template-columns: 1fr;
@@ -371,27 +408,8 @@
   <div class="container">
     <!-- Hero -->
     <header class="hero">
-      <div class="logo-tile" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="70" height="70" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fzGradMain" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#526b45"/>
-              <stop offset="52%" stop-color="#66805a"/>
-              <stop offset="100%" stop-color="#20536a"/>
-            </linearGradient>
-            <linearGradient id="fzGradSoft" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#526b45" stop-opacity="0.32"/>
-              <stop offset="50%" stop-color="#66805a" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#20536a" stop-opacity="0.32"/>
-            </linearGradient>
-          </defs>
-          <path d="M24 58C24 38.1177 40.1177 22 60 22C79.8823 22 96 38.1177 96 58" stroke="url(#fzGradSoft)" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M33 60C33 45.0883 45.0883 33 60 33C74.9117 33 87 45.0883 87 60C87 68.5 83.1 76.1 77 81" stroke="url(#fzGradMain)" stroke-width="5.5" stroke-linecap="round"/>
-          <path d="M44 82V56C44 47.1634 51.1634 40 60 40H74" stroke="url(#fzGradMain)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M44 61H68" stroke="url(#fzGradMain)" stroke-width="7.5" stroke-linecap="round"/>
-          <path d="M44 82L56 99C58 101.8 62 101.8 64 99L77 81" stroke="url(#fzGradMain)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="60" cy="61" r="4.5" fill="#FFFFFF"/>
-        </svg>
+      <div class="logo-tile">
+        <img src="Logo.png" alt="FokusZone Logo" />
       </div>
       <div class="hero-content">
         <span class="phase-tag">Geschäftsmodell &bull; Österreich-Kalkulator</span>
@@ -400,8 +418,8 @@
       </div>
     </header>
     <!-- 1. Interaktiver Umsatz- & Lizenzrechner -->
-    <section class="glass-card">
-      <h2>1. Interaktiver Umsatzrechner (Monatlich &amp; Jährlich)</h2>
+    <section class="glass-card" id="lizenz-rechner">
+      <h2 id="lizenz-rechner-heading">1. Interaktiver Umsatzrechner (Monatlich &amp; Jährlich)</h2>
       <p class="section-lead">Wähle eine Szenario-Vorlage oder verschiebe die Regler – rechts aktualisieren sich Brutto-Umsatz, Google-Play-Gebühr und dein verbleibender Netto-Erlös (vor Steuern) in Echtzeit:</p>
       <div class="calc-grid">
         <div class="calc-controls">
@@ -486,8 +504,8 @@
       </div>
     </section>
     <!-- 2. Die 3 Preisstufen im Detail -->
-    <section class="glass-card">
-      <h2>2. Preisstruktur für den österreichischen Markt</h2>
+    <section class="glass-card" id="lizenz-preise">
+      <h2 id="lizenz-preise-heading">2. Preisstruktur für den österreichischen Markt</h2>
       <p class="section-lead">Klare Trennung zwischen kostenlosem Einstieg, Familien-/Pro-Abo und unkomplizierten Schullizenzen:</p>
       <div class="grid-3">
         <div class="sub-card">
@@ -507,16 +525,16 @@
         </div>
       </div>
     </section>
-    <!-- 3. Kopierbare KI-Prompts für Tim -->
-    <section class="glass-card">
-      <h2>3. Kopierbare KI-Prompts für Tim (Google Play Billing &amp; Schullizenz-Codes)</h2>
+    <!-- 3. Kopierbare KI-Prompts -->
+    <section class="glass-card" id="lizenz-prompts">
+      <h2 id="lizenz-prompts-heading">3. Kopierbare KI-Prompts (Google Play Billing &amp; Schullizenz-Codes)</h2>
       <p class="section-lead">Nutze diese Prompts für deinen KI-Assistenten, um die Bezahl- und Lizenzlogik sauber und ohne Cloud-Tracking umzusetzen:</p>
       <div class="copy-block">
         <div class="copy-header">
           <span class="copy-title">Prompt BIZ-A: Google Play Billing Library (v7) für „FokusZone Pro“ einbauen</span>
           <button class="copy-btn" data-target="biz-prompt-1">Prompt kopieren</button>
         </div>
-        <div class="prompt-content" id="biz-prompt-1">Hallo! Hier ist Tim. Ich möchte in FokusZone das Freemium-Modell umsetzen: 1 Zone ist kostenlos, ab der 2. Zone oder beim Aktivieren der Eltern-PIN wird „FokusZone Pro“ (Monats- oder Jahresabo) benötigt. Bitte zeige mir eine saubere BillingManager.kt-Klasse mit der aktuellen Google Play Billing Library, die den Pro-Status lokal im SecureVaultManager cached, damit FokusZone auch im Flugzeugmodus oder im Schul-Funkloch zuverlässig weiß, ob Pro aktiv ist.</div>
+        <div class="prompt-content" id="biz-prompt-1">Hallo! Ich möchte in FokusZone das Freemium-Modell umsetzen: 1 Zone ist kostenlos, ab der 2. Zone oder beim Aktivieren der Eltern-PIN wird „FokusZone Pro“ (Monats- oder Jahresabo) benötigt. Bitte zeige mir eine saubere BillingManager.kt-Klasse mit der aktuellen Google Play Billing Library, die den Pro-Status lokal im SecureVaultManager cached, damit FokusZone auch im Flugzeugmodus oder im Schul-Funkloch zuverlässig weiß, ob Pro aktiv ist.</div>
       </div>
       <div class="copy-block">
         <div class="copy-header">
@@ -526,6 +544,12 @@
         <div class="prompt-content" id="biz-prompt-2">Wenn ein österreichischer Elternverein eine Schullizenz kauft, möchte ich keinen Account-Zwang einführen. Wie kann ich einen kurzen, kryptografisch signierten Offline-Schulcode (z. B. „AT-BRG10-2026-XXXX“) entwerfen, den Schüler:innen einmalig in FokusZone eintippen und der die Pro-Funktionen ohne Internetserver für das laufende Schuljahr freischaltet?</div>
       </div>
     </section>
+    <nav class="license-section-nav" aria-label="Lizenzrechner-Navigation">
+      <a href="#lizenz-rechner-heading">Rechner</a>
+      <a href="#lizenz-preise-heading">Preise</a>
+      <a href="#lizenz-prompts-heading">KI-Prompts</a>
+      <a href="#lizenz-rechner-heading">Nach oben</a>
+    </nav>
   </div>
   <script>
     const inFree = document.getElementById('in-free');

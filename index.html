@@ -77,6 +77,13 @@
       padding: 20px 18px 64px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    html {
+      scroll-behavior: smooth;
+    }
+    .tab-panel h2,
+    .tab-panel h3[id] {
+      scroll-margin-top: 24px;
+    }
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -1129,7 +1136,7 @@
       ];
       function buildScreenshotGalleryHtml() {
         return `
-          <h3 style="margin-top: 28px;">Interaktive Vorschau: 6 Store-Screenshots (1080 × 1920 px)</h3>
+          <h3 id="store-screenshots-heading" style="margin-top: 28px;">Interaktive Vorschau: 6 Store-Screenshots (1080 × 1920 px)</h3>
           <p class="section-lead">Wähle links eine der sechs Screenshot-Vorlagen aus, um rechts die fertige Store-Headline, Unterzeile und den zugehörigen App-Screen zu prüfen.</p>
           <div class="store-gallery-layout">
             <div class="screenshot-selector-list" id="fz-screenshot-list"></div>
@@ -1251,7 +1258,7 @@
               </div>
               <div class="sub-card">
                 <span class="time-pill">Ab Woche 17</span>
-                <h3>4. Google Play Marktstart &amp; Monetarisierung</h3>
+                <h3 id="android-market-start-heading">4. Google Play Marktstart &amp; Monetarisierung</h3>
                 <ul class="clean-list">
                   <li><strong>Play Store Release:</strong> Saubere Deklaration von Hintergrundstandort und Bedienungshilfen (AccessibilityService) inkl. Erklärvideo.</li>
                   <li><strong>B2C-Modell (Freemium):</strong> 1 Fokus-Zone dauerhaft kostenlos (ideal für Studierende); Plus-Abo (z. B. 2,99 €/Monat) für Eltern-PIN und unbegrenzte Zonen.</li>
@@ -1380,7 +1387,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
             { step: 35, layer: 'test', layerLabel: 'Unit-Tests (JUnit 4)', path: 'test/java/at/fokuszone/app/*Test.kt', desc: 'Zonen-Validierung, PIN-Cooldown, EXIT-Heimweg & Offline-Manifest-Test', prompt: 'Schreibe die 4 JUnit-4-Tests ValidationTestfall3Test.kt, PinSecurityManagerTest.kt, SchoolExitHauptbahnhofTest.kt und OfflinePrivacyManifestTest.kt im Paket at.fokuszone.app.' }
           ],
           appStoreHtml: `
-            <h2>Google Play Store Texte &amp; Angaben (Android)</h2>
+            <h2 id="google-play-store-heading">Google Play Store Texte &amp; Angaben (Android)</h2>
             <p class="section-lead">Sachlich, vertrauenswürdig und suchmaschinenoptimiert für den Google Play Store – inklusive Transparenzhinweisen zu Standort und Bedienungshilfen.</p>
             <div class="copy-block">
               <div class="copy-header">
@@ -1511,7 +1518,7 @@ Wichtige Hinweise zu Berechtigungen
               </div>
               <div class="sub-card">
                 <span class="time-pill">Ab Woche 17</span>
-                <h3>4. App Store Connect Release</h3>
+                <h3 id="ios-market-start-heading">4. App Store Connect Release</h3>
                 <ul class="clean-list">
                   <li><strong>App Review Vorbereitung:</strong> Demo-Video für Apple App Review, das zeigt, wie Eltern/Studierende Zonen einrichten und <code>FamilyControls</code> aktivieren.</li>
                   <li><strong>App Privacy Labels:</strong> Deklaration „Keine erfassten Daten“ (Data Not Collected) dank 100 % lokaler Verarbeitung.</li>
@@ -1634,7 +1641,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
             { step: 24, layer: 'test', layerLabel: 'XCTest Unit-Tests', path: 'FokusZoneTests/*Tests.swift', desc: 'XCTest-Suite für PIN-Cooldown, Offline-QR-Parser & Zonen-Koordinator', prompt: 'Schreibe die XCTest-Dateien PinSecurityManagerTests.swift, TeacherQrParserTests.swift und ZoneTriggerCoordinatorTests.swift für FokusZone iOS.' }
           ],
           appStoreHtml: `
-            <h2>App Store Connect Texte &amp; Angaben (Apple / iPhone)</h2>
+            <h2 id="app-store-connect-heading">App Store Connect Texte &amp; Angaben (Apple / iPhone)</h2>
             <p class="section-lead">Optimiert für den Apple App Store (iOS) – inklusive klarer Erklärung der Bildschirmzeit-Integration (Screen Time API) und 100 % lokaler Datenhaltung.</p>
             <div class="copy-block">
               <div class="copy-header">
@@ -1956,7 +1963,15 @@ Für Studierende und Berufstätige
         tabPanels.forEach(function (panel) {
           panel.classList.toggle('active', panel.id === 'tab-' + tabId);
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.requestAnimationFrame(function () {
+          const panel = document.getElementById('tab-' + tabId);
+          const heading = panel ? panel.querySelector('h2, h3') : null;
+          if (heading) {
+            heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
       }
       tabButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
