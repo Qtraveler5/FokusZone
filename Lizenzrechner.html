@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FokusZone – 1. Lizenz- &amp; Umsatzrechner (Österreich)</title>
+  <script>
+    let licenseTheme = 'dark';
+    try {
+      licenseTheme = window.localStorage.getItem('fokuszone-theme') === 'light' ? 'light' : 'dark';
+    } catch (error) {
+      console.warn('Die gespeicherte Theme-Auswahl ist nicht verfügbar; der Lizenzrechner startet im Darkmode.', error);
+    }
+    document.documentElement.setAttribute('data-theme', licenseTheme);
+  </script>
   <style>
     html {
       scroll-behavior: smooth;
@@ -28,6 +37,24 @@
       --radius-lg: 24px;
       --radius-md: 16px;
       --radius-sm: 12px;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #e9ede9;
+      --bg-gradient-1: rgba(91, 121, 73, 0.13);
+      --bg-gradient-2: rgba(30, 82, 111, 0.12);
+      --bg-gradient-3: rgba(84, 111, 72, 0.07);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(241, 247, 243, 0.68) 52%, rgba(230, 240, 244, 0.72));
+      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(241, 247, 243, 0.68) 52%, rgba(230, 240, 244, 0.72));
+      --glass-border: rgba(255, 255, 255, 0.76);
+      --glass-shadow: 0 18px 42px rgba(20, 37, 29, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      --text-main: #1d2822;
+      --text-muted: #526259;
+      --accent-blue: #285d78;
+      --accent-purple: #526c45;
+      --accent-coral: #285d78;
+      --accent-green: #526c45;
+      --brand-gradient: linear-gradient(120deg, #526b45 0%, #20536a 100%);
     }
     * {
       box-sizing: border-box;
@@ -392,6 +419,48 @@
       border-color: var(--accent-blue);
       background: rgba(128, 169, 191, 0.10);
     }
+    :root[data-theme="light"] .calc-controls,
+    :root[data-theme="light"] .sub-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.70), rgba(230, 240, 234, 0.66) 58%, rgba(226, 238, 243, 0.72));
+      border-color: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 8px 24px rgba(20, 37, 29, 0.08);
+    }
+    :root[data-theme="light"] .preset-btn,
+    :root[data-theme="light"] .license-section-nav a {
+      background: rgba(243, 248, 244, 0.88);
+      border-color: rgba(65, 103, 83, 0.20);
+    }
+    :root[data-theme="light"] .calc-results {
+      background: var(--glass-bg-strong);
+      color: var(--text-main);
+      box-shadow: 0 18px 36px rgba(20, 37, 29, 0.10);
+    }
+    :root[data-theme="light"] .res-hero-box {
+      background: linear-gradient(135deg, #526b45 0%, #20536a 100%);
+    }
+    :root[data-theme="light"] .res-row {
+      background: rgba(29, 40, 34, 0.06);
+    }
+    :root[data-theme="light"] .res-row span:first-child {
+      color: var(--text-muted);
+    }
+    :root[data-theme="light"] .res-row strong {
+      color: var(--text-main);
+    }
+    :root[data-theme="light"] .res-row.netto {
+      background: rgba(22, 163, 74, 0.10);
+      border-color: rgba(22, 163, 74, 0.24);
+    }
+    :root[data-theme="light"] .res-row.netto strong {
+      color: #26734d;
+    }
+    :root[data-theme="light"] .copy-block {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(65, 103, 83, 0.20);
+    }
+    :root[data-theme="light"] .prompt-content {
+      color: var(--text-main);
+    }
     @media (max-width: 820px) {
       .calc-grid {
         grid-template-columns: 1fr;
@@ -550,6 +619,12 @@
     </nav>
   </div>
   <script>
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'fokuszone-theme') {
+        document.documentElement.setAttribute('data-theme', event.newValue === 'light' ? 'light' : 'dark');
+      }
+    });
+
     const inFree = document.getElementById('in-free');
     const inConv = document.getElementById('in-conv');
     const inPrice = document.getElementById('in-price');
