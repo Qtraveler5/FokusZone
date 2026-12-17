@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FokusZone – Projekt-Hub &amp; Entwicklungs-Roadmap (Österreich)</title>
+  <title>FokusZone+ – Projekt-Hub, Werkbank &amp; Entwicklungs-Roadmap (Österreich)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
+      --font-sans: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --bg-base: #080a09;
       --bg-gradient-1: rgba(91, 121, 73, 0.16);
       --bg-gradient-2: rgba(30, 82, 111, 0.18);
@@ -17,14 +22,14 @@
       --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       --sub-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(85, 123, 106, 0.018) 58%, rgba(36, 82, 105, 0.025));
       --sub-card-border: rgba(184, 209, 195, 0.12);
-      --text-main: #e4e9e5;
-      --text-muted: #a4b0a9;
+      --text-main: #e6ece7;
+      --text-muted: #a6b3ac;
       --accent-moss: #9fb48e;
       --accent-blue: #80a9bf;
       --brand-gradient: linear-gradient(120deg, #526b45 0%, #20536a 100%);
       --copy-bg: rgba(8, 12, 11, 0.76);
       --copy-border: rgba(137, 171, 157, 0.22);
-      --copy-text: #d3ded7;
+      --copy-text: #d5e0d9;
       --step-btn-bg: rgba(15, 21, 19, 0.76);
       --divider-color: rgba(207, 222, 212, 0.12);
       --hover-tint: rgba(159, 180, 142, 0.09);
@@ -45,14 +50,14 @@
       --glass-shadow: 0 18px 42px rgba(20, 37, 29, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.82);
       --sub-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.70), rgba(230, 240, 234, 0.66) 58%, rgba(226, 238, 243, 0.72));
       --sub-card-border: rgba(255, 255, 255, 0.84);
-      --text-main: #202b25;
-      --text-muted: #56665d;
+      --text-main: #1d2822;
+      --text-muted: #526259;
       --accent-moss: #526c45;
       --accent-blue: #285d78;
       --brand-gradient: linear-gradient(120deg, #526b45 0%, #20536a 100%);
       --copy-bg: rgba(245, 249, 246, 0.82);
       --copy-border: rgba(65, 103, 83, 0.20);
-      --copy-text: #26362d;
+      --copy-text: #24342b;
       --step-btn-bg: rgba(243, 248, 244, 0.88);
       --divider-color: rgba(35, 57, 44, 0.14);
       --hover-tint: rgba(82, 108, 69, 0.09);
@@ -63,7 +68,7 @@
       padding: 0;
     }
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       color: var(--text-main);
       background-color: var(--bg-base);
       background-image:
@@ -71,8 +76,9 @@
         radial-gradient(circle at 88% 15%, var(--bg-gradient-2) 0%, transparent 40%),
         radial-gradient(circle at 50% 85%, var(--bg-gradient-3) 0%, transparent 48%);
       background-attachment: fixed;
-      line-height: 1.6;
-      letter-spacing: 0.008em;
+      line-height: 1.62;
+      letter-spacing: -0.005em;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       min-height: 100vh;
       padding: 20px 18px 64px;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -136,7 +142,7 @@
       scroll-margin-top: 24px;
     }
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
     /* Top Utility-Leiste: Plattform-Umschalter + Darkmode-Button */
@@ -167,6 +173,7 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
+      font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 5px 12px;
@@ -195,6 +202,7 @@
       border-left-color: var(--glass-edge);
       box-shadow: var(--glass-shadow);
       color: var(--text-main);
+      font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 7px 14px;
@@ -230,7 +238,6 @@
       gap: 30px;
       margin-bottom: 24px;
     }
-    /* Logo frei & ohne Umrahmung (wie in den Store-Screenshots) */
     .logo-tile {
       width: 108px;
       height: 108px;
@@ -251,8 +258,8 @@
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
     }
     .hero-content h1 {
-      font-size: 2.08rem;
-      font-weight: 750;
+      font-size: 2.15rem;
+      font-weight: 800;
       letter-spacing: -0.035em;
       color: var(--text-main);
       margin-bottom: 6px;
@@ -262,7 +269,7 @@
       flex-wrap: wrap;
     }
     .badge-at {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -274,17 +281,17 @@
     .badge-platform {
       font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.01em;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(128, 169, 191, 0.10);
+      background: rgba(128, 169, 191, 0.11);
       color: var(--accent-blue);
-      border: 1px solid rgba(128, 169, 191, 0.22);
+      border: 1px solid rgba(128, 169, 191, 0.24);
     }
     .hero-content p {
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       color: var(--text-muted);
-      max-width: 740px;
+      max-width: 780px;
     }
     /* Navigation Tabs */
     .nav-wrapper {
@@ -307,9 +314,11 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
       font-weight: 600;
-      padding: 9px 15px;
+      letter-spacing: -0.005em;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -349,16 +358,16 @@
       margin-bottom: 24px;
     }
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.54rem;
       font-weight: 750;
-      letter-spacing: -0.018em;
+      letter-spacing: -0.022em;
       margin-bottom: 10px;
       color: var(--text-main);
     }
     h3 {
-      font-size: 1.12rem;
-      font-weight: 650;
-      letter-spacing: -0.008em;
+      font-size: 1.13rem;
+      font-weight: 700;
+      letter-spacing: -0.012em;
       margin-bottom: 8px;
       color: var(--text-main);
     }
@@ -388,7 +397,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent-blue);
-      background: rgba(128, 169, 191, 0.10);
+      background: rgba(128, 169, 191, 0.11);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 9px;
@@ -440,6 +449,7 @@
       border: 1px solid rgba(206, 225, 214, 0.16);
       background: var(--brand-gradient);
       color: #ffffff;
+      font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 6px 13px;
@@ -454,9 +464,9 @@
     }
     .copy-content {
       padding: 16px 18px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
-      line-height: 1.55;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.58;
       color: var(--copy-text);
       white-space: pre-wrap;
       word-break: break-word;
@@ -464,11 +474,11 @@
       overflow-y: auto;
     }
     .store-text {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.94rem;
       line-height: 1.62;
     }
-    /* APP-Store: Interaktive 6-Screenshot-Vorschau */
+    /* APP-Store: Interaktive 6-Screenshot-Vorschau + Dezenter Download-Button */
     .store-gallery-layout {
       display: grid;
       grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
@@ -494,6 +504,7 @@
       padding: 11px 14px;
       cursor: pointer;
       color: var(--text-main);
+      font-family: var(--font-sans);
       transition: all 0.2s ease;
     }
     .screenshot-thumb-btn:hover {
@@ -554,7 +565,7 @@
       color: var(--text-muted);
     }
     .screenshot-fallback code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       color: var(--text-main);
     }
     .screenshot-caption-box {
@@ -571,6 +582,52 @@
     .screenshot-caption-sub {
       font-size: 0.9rem;
       color: var(--text-muted);
+    }
+    .screenshot-action-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .discreet-download-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 1px solid var(--copy-border);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .discreet-download-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent-moss);
+      background: var(--hover-tint);
+    }
+    .discreet-download-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .screenshot-status-note {
+      font-size: 0.78rem;
+      color: var(--accent-moss);
+      min-height: 1.1em;
+      text-align: center;
     }
     .screenshot-nav-row {
       display: flex;
@@ -597,19 +654,21 @@
       color: var(--text-main);
       font-weight: 700;
     }
+    code,
     .structure-table code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: rgba(128, 169, 191, 0.10);
+      font-family: var(--font-mono);
+      background: rgba(128, 169, 191, 0.11);
       padding: 2px 6px;
       border-radius: 6px;
+      font-size: 0.86em;
     }
-    /* Bau-Checkliste & Datei-Prompts */
+    /* Bau-Checkliste & Datei-Prompts (unterteilt nach Projektphasen) */
     .checklist-toolbar {
       background: var(--sub-card-bg);
       border: 1px solid var(--sub-card-border);
       border-radius: var(--radius-md);
       padding: 16px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -650,6 +709,7 @@
       border: 1px solid var(--copy-border);
       background: var(--copy-bg);
       color: var(--text-muted);
+      font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
       padding: 5px 11px;
@@ -666,11 +726,52 @@
       border: 1px solid var(--divider-color);
       background: transparent;
       color: var(--text-muted);
+      font-family: var(--font-sans);
       font-size: 0.79rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 8px;
       cursor: pointer;
+    }
+    .checklist-phases-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .checklist-phase-group {
+      background: rgba(128, 169, 191, 0.035);
+      border: 1px solid var(--sub-card-border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 20px;
+    }
+    .checklist-phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--divider-color);
+    }
+    .checklist-phase-title {
+      font-size: 1.08rem;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+    .checklist-phase-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .checklist-phase-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(128, 169, 191, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .file-checklist-list {
       display: flex;
@@ -728,7 +829,7 @@
       font-size: 0.73rem;
       font-weight: 800;
       color: var(--accent-blue);
-      background: rgba(128, 169, 191, 0.10);
+      background: rgba(128, 169, 191, 0.11);
       padding: 2px 7px;
       border-radius: 6px;
     }
@@ -741,9 +842,9 @@
       border-radius: 6px;
     }
     .file-path {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--text-main);
       word-break: break-all;
     }
@@ -765,6 +866,7 @@
       border: 1px solid var(--copy-border);
       background: var(--step-btn-bg);
       color: var(--text-main);
+      font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
       padding: 6px 11px;
@@ -781,12 +883,62 @@
       display: block;
     }
     .file-prompt-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.83rem;
-      line-height: 1.52;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.54;
       color: var(--copy-text);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+    /* Werkbank Styles */
+    .workbench-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .workbench-step-card {
+      background: var(--sub-card-bg);
+      border: 1px solid var(--sub-card-border);
+      border-top-color: var(--glass-edge);
+      border-left-color: var(--glass-edge);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+    }
+    .workbench-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .workbench-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .ext-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: rgba(128, 169, 191, 0.11);
+      border: 1px solid rgba(128, 169, 191, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .ext-link-pill:hover {
+      color: var(--text-main);
+      border-color: var(--accent-moss);
+      background: var(--hover-tint);
     }
     .phase-nav-footer {
       display: flex;
@@ -802,6 +954,7 @@
       background: var(--step-btn-bg);
       border: 1px solid var(--copy-border);
       color: var(--text-main);
+      font-family: var(--font-sans);
       font-weight: 600;
       font-size: 0.88rem;
       padding: 9px 16px;
@@ -839,11 +992,13 @@
     .filter-pill:active,
     .platform-btn:active,
     .tab-btn:active,
-    .theme-toggle:active {
+    .theme-toggle:active,
+    .discreet-download-btn:active {
       transform: translateY(1px);
     }
     button:focus-visible,
-    input:focus-visible {
+    input:focus-visible,
+    a:focus-visible {
       outline: 2px solid var(--accent-moss);
       outline-offset: 3px;
       box-shadow: 0 0 0 4px rgba(128, 169, 191, 0.13);
@@ -867,7 +1022,7 @@
       }
       .hero-content h1 {
         justify-content: center;
-        font-size: 1.7rem;
+        font-size: 1.72rem;
       }
       .glass-card {
         padding: 20px 18px;
@@ -880,9 +1035,9 @@
   <script>window.fokusZoneLoaderStartedAt = performance.now();</script>
 </head>
 <body class="is-loading">
-  <div id="site-loader" role="status" aria-label="FokusZone wird geladen">
+  <div id="site-loader" role="status" aria-label="FokusZone+ wird geladen">
     <div class="loader-content">
-      <img class="loader-logo" src="Logo.png" alt="FokusZone" />
+      <img class="loader-logo" src="Logo.png" alt="FokusZone+" />
       <div class="loader-progress" aria-hidden="true">
         <div class="loader-progress-fill"></div>
       </div>
@@ -916,7 +1071,7 @@
     <!-- Hero Header -->
     <header class="hero">
       <div class="logo-tile">
-        <img src="Logo.png" alt="FokusZone Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <img src="Logo.png" alt="FokusZone+ Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
         <svg viewBox="0 0 100 100" style="display:none; width:100%; height:100%;" aria-hidden="true">
           <defs>
             <linearGradient id="fzGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -931,11 +1086,11 @@
       </div>
       <div class="hero-content">
         <h1>
-          FokusZone
+          FokusZone+
           <span class="badge-at">Österreich-Edition</span>
           <span class="badge-platform" id="hero-platform-badge">Android • Kotlin &amp; Jetpack Compose</span>
         </h1>
-        <p id="hero-subtitle">Interaktiver Projekt-Hub für den standortbasierten Android Fokus-Launcher: Roadmap, KI-Begleiter Master-Prompt, Projektstrukturbaum, chronologische Bau-Checkliste, Store-Texte sowie alle 5 Entwicklungsphasen.</p>
+        <p id="hero-subtitle">Interaktiver Projekt-Hub für FokusZone+: Roadmap, KI-Begleiter Master-Prompt, Projektstrukturbaum, nach Phasen gegliederte Bau-Checkliste, Werkbank, Store-Texte inkl. Screenshot-Download sowie alle 5 Entwicklungsphasen.</p>
       </div>
     </header>
     <!-- Navigation Tabs -->
@@ -944,6 +1099,7 @@
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="masterprompt">KI-Begleiter Master-Prompt</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strukturbaum">Projektstrukturbaum (Basis)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="baucheckliste">Bau-Checkliste &amp; Datei-Prompts</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="werkbank">Werkbank</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="appstore">APP-Store</button>
       <div class="tab-divider" aria-hidden="true"></div>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phase1">Phase 1: Konzept &amp; MVP</button>
@@ -962,11 +1118,11 @@
     <!-- TAB 2: MASTER PROMPT -->
     <section id="tab-masterprompt" class="tab-panel" role="tabpanel">
       <div class="glass-card">
-        <h2 id="masterprompt-heading">Master-Prompt für deinen KI-Entwicklungsbegleiter</h2>
-        <p class="section-lead" id="masterprompt-lead">Kopiere diesen vollständigen Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.</p>
+        <h2 id="masterprompt-heading">Master-Prompt für deinen KI-Entwicklungsbegleiter (FokusZone+)</h2>
+        <p class="section-lead" id="masterprompt-lead">Kopiere diesen vollständigen Briefing-Prompt für FokusZone+ in einen neuen Chat mit deinem KI-Assistenten.</p>
         <div class="copy-block">
           <div class="copy-header">
-            <span class="copy-title" id="masterprompt-box-title">Master-Prompt: FokusZone Entwicklungs-Begleiter</span>
+            <span class="copy-title" id="masterprompt-box-title">Master-Prompt: FokusZone+ Entwicklungs-Begleiter</span>
             <button type="button" class="copy-btn" data-target="master-prompt-text">Master-Prompt kopieren</button>
           </div>
           <div class="copy-content" id="master-prompt-text"></div>
@@ -979,7 +1135,7 @@
     <!-- TAB 3: PROJEKTSTRUKTURBAUM -->
     <section id="tab-strukturbaum" class="tab-panel" role="tabpanel">
       <div class="glass-card">
-        <h2 id="tree-heading">Projektstrukturbaum</h2>
+        <h2 id="tree-heading">Projektstrukturbaum (FokusZone+)</h2>
         <p class="section-lead" id="tree-lead"></p>
         <div class="info-box" id="tree-info-box"></div>
         <div style="margin-bottom: 16px;">
@@ -1008,14 +1164,14 @@
         </div>
       </div>
     </section>
-    <!-- TAB 3B: CHRONOLOGISCHE BAU-CHECKLISTE & DATEI-PROMPTS -->
+    <!-- TAB 3B: CHRONOLOGISCHE BAU-CHECKLISTE & DATEI-PROMPTS (NACH PHASEN GEGLIEDERT) -->
     <section id="tab-baucheckliste" class="tab-panel" role="tabpanel">
       <div class="glass-card">
-        <h2 id="checklist-heading">Chronologische Bau-Checkliste &amp; Einzel-Prompts</h2>
+        <h2 id="checklist-heading">Bau-Checkliste &amp; Einzel-Prompts nach Projektphasen (FokusZone+)</h2>
         <p class="section-lead" id="checklist-lead"></p>
         <div class="checklist-toolbar">
           <div class="progress-row">
-            <span class="progress-label" id="checklist-progress-text">Fortschritt: 0 von 0 Dateien erledigt (0 %)</span>
+            <span class="progress-label" id="checklist-progress-text">Fortschritt: 0 von 0 Schritten erledigt (0 %)</span>
             <button type="button" class="reset-check-btn" id="reset-checklist-btn">Haken zurücksetzen</button>
           </div>
           <div class="progress-bar-track">
@@ -1023,25 +1179,29 @@
           </div>
           <div class="filter-pills" id="layer-filter-pills"></div>
         </div>
-        <div class="file-checklist-list" id="file-checklist-container"></div>
+        <div class="checklist-phases-wrapper" id="file-checklist-container"></div>
         <div class="phase-nav-footer">
           <button type="button" class="step-btn" data-goto="strukturbaum">&larr; Zurück zum Projektstrukturbaum</button>
-          <button type="button" class="step-btn" data-goto="appstore">Weiter zu APP-Store &rarr;</button>
+          <button type="button" class="step-btn" data-goto="werkbank">Weiter zur Werkbank &rarr;</button>
         </div>
       </div>
+    </section>
+    <!-- TAB 3C: WERKBANK (PLATTFORMABHÄNGIGE EINRICHTUNG) -->
+    <section id="tab-werkbank" class="tab-panel" role="tabpanel">
+      <div class="glass-card" id="werkbank-dynamic-container"></div>
     </section>
     <!-- TAB 4: APP-STORE -->
     <section id="tab-appstore" class="tab-panel" role="tabpanel">
       <div class="glass-card" id="appstore-dynamic-container"></div>
     </section>
-    <!-- PHASES 1 TO 5 -->
+    <!-- PHASES 1 TO 5 (OHNE KOPIERBARE PROMPTS) -->
     <section id="tab-phase1" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase1-container"></div></section>
     <section id="tab-phase2" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase2-container"></div></section>
     <section id="tab-phase3" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase3-container"></div></section>
     <section id="tab-phase4" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase4-container"></div></section>
     <section id="tab-phase5" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase5-container"></div></section>
     <footer>
-      FokusZone Projekt-Blueprint &bull; Konzept &amp; Entwicklungsleitfaden für Österreich &bull; 100 % Lokal &amp; DSGVO-orientiert &bull; Ersteller: Bernhard Somera
+      FokusZone+ Projekt-Blueprint &bull; Konzept &amp; Entwicklungsleitfaden für Österreich &bull; 100 % Lokal &amp; DSGVO-orientiert &bull; Ersteller: Bernhard Somera
     </footer>
   </div>
   <script>
@@ -1061,6 +1221,7 @@
           memoryStorage[key] = value;
         }
       }
+
       // 1. DARKMODE-STEUERUNG
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeLabel = document.getElementById('theme-label');
@@ -1090,6 +1251,7 @@
         safeSetItem('fokuszone-theme', nextTheme);
         applyTheme(nextTheme);
       });
+
       // 2. COPY-HILFSFUNKTION
       async function copyTextWithFeedback(textToCopy, btn) {
         const original = btn.innerText;
@@ -1119,6 +1281,7 @@
           }, 1800);
         }
       }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1126,61 +1289,70 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
-      // 2B. INTERAKTIVE 6-SCREENSHOT-GALERIE (APP-STORE TAB)
+
+      // 2B. INTERAKTIVE 6-SCREENSHOT-GALERIE + DEZENTER DOWNLOAD-BUTTON
       const STORE_SCREENSHOTS = [
         {
           index: 1,
           tag: 'Hauptnutzen • Hero',
           headline: 'Automatischer Fokus in Schule, Uni & Büro',
-          subtitle: 'Zonen-basierter Launcher ohne Ablenkung',
-          src: 'assets/screenshots/screen-01.jpg'
+          subtitle: 'FokusZone+ als zonenbasierter Fokus-Launcher ohne Ablenkung',
+          src: 'assets/screenshots/screen-01.jpg',
+          filename: 'fokuszone-plus-screen-01.jpg'
         },
         {
           index: 2,
           tag: 'Schul-Modus • Eltern-PIN',
           headline: 'Nur erlaubte Lern-Apps im Unterricht',
           subtitle: 'Blockade von Social Media & Spielen – gesichert für Eltern',
-          src: 'assets/screenshots/screen-02.jpg'
+          src: 'assets/screenshots/screen-02.jpg',
+          filename: 'fokuszone-plus-screen-02.jpg'
         },
         {
           index: 3,
           tag: 'Unterricht • Offline-QR',
           headline: '50 Minuten App-Freigabe per Lehrer-QR',
           subtitle: 'Temporäre Freigabe für Lern-Apps ohne Internetverbindung',
-          src: 'assets/screenshots/screen-03.jpg'
+          src: 'assets/screenshots/screen-03.jpg',
+          filename: 'fokuszone-plus-screen-03.jpg'
         },
         {
           index: 4,
           tag: 'Uni & Büro • WLAN-Trigger',
           headline: 'Sofort aktiv mit eduroam & Campus-WLAN',
           subtitle: 'Automatischer Fokus beim Einwählen ins Uni- oder Firmennetzwerk',
-          src: 'assets/screenshots/screen-04.jpg'
+          src: 'assets/screenshots/screen-04.jpg',
+          filename: 'fokuszone-plus-screen-04.jpg'
         },
         {
           index: 5,
-          tag: 'Self-Control • 10-Min.-Hürde',
+          tag: 'FokusZone+ Self-Control',
           headline: '10 Minuten Bedenkzeit statt Endlos-Scrollen',
           subtitle: 'Innehalten statt Impuls-Nutzung vor dem Entsperren',
-          src: 'assets/screenshots/screen-05.jpg'
+          src: 'assets/screenshots/screen-05.jpg',
+          filename: 'fokuszone-plus-screen-05.jpg'
         },
         {
           index: 6,
           tag: 'Datenschutz • Offline',
           headline: '100 % lokal auf dem Gerät – ohne Konto',
           subtitle: 'Keine Cloud, kein Tracking, keine Server – DSGVO-orientiert',
-          src: 'assets/screenshots/screen-06.jpg'
+          src: 'assets/screenshots/screen-06.jpg',
+          filename: 'fokuszone-plus-screen-06.jpg'
         }
       ];
+
       function buildScreenshotGalleryHtml() {
         return `
           <h3 id="store-screenshots-heading" style="margin-top: 28px;">Interaktive Vorschau: 6 Store-Screenshots (1080 × 1920 px)</h3>
-          <p class="section-lead">Wähle links eine der sechs Screenshot-Vorlagen aus, um rechts die fertige Store-Headline, Unterzeile und den zugehörigen App-Screen zu prüfen.</p>
+          <p class="section-lead">Wähle links eine der sechs Screenshot-Vorlagen aus, um rechts die fertige Store-Headline, Unterzeile, den zugehörigen App-Screen und den dezenten Download-Button zu nutzen.</p>
           <div class="store-gallery-layout">
             <div class="screenshot-selector-list" id="fz-screenshot-list"></div>
             <div class="screenshot-preview-card" id="fz-screenshot-preview"></div>
           </div>
         `;
       }
+
       function initScreenshotGallery(containerEl) {
         const listEl = containerEl.querySelector('#fz-screenshot-list');
         const previewEl = containerEl.querySelector('#fz-screenshot-preview');
@@ -1204,6 +1376,17 @@
               <div class="screenshot-caption-headline">${escapeHtml(item.headline)}</div>
               <div class="screenshot-caption-sub">${escapeHtml(item.subtitle)}</div>
             </div>
+            <div class="screenshot-action-bar">
+              <button type="button" class="discreet-download-btn" id="fz-download-screen-btn" title="Screenshot herunterladen (${escapeHtml(item.filename)})">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Screenshot herunterladen</span>
+              </button>
+            </div>
+            <div class="screenshot-status-note" id="fz-download-status"></div>
             <div class="screenshot-nav-row">
               <button type="button" class="step-btn" id="fz-prev-screen">&larr; Vorheriger</button>
               <button type="button" class="step-btn" id="fz-next-screen">Nächster &rarr;</button>
@@ -1211,10 +1394,41 @@
           `;
 
           const img = previewEl.querySelector('img');
+          const statusNote = previewEl.querySelector('#fz-download-status');
+          const dlBtn = previewEl.querySelector('#fz-download-screen-btn');
+
           img.addEventListener('error', function () {
             const frame = previewEl.querySelector('.screenshot-frame');
             if (frame) {
-              frame.innerHTML = `<div class="screenshot-fallback">Bild noch nicht gefunden:<br><code>${escapeHtml(item.src)}</code><br><br>Lege die Datei in diesem Ordner ab, um die Vorschau anzuzeigen.</div>`;
+              frame.innerHTML = `<div class="screenshot-fallback">Bild noch nicht gefunden:<br><code>${escapeHtml(item.src)}</code><br><br>Lege die Datei in diesem Ordner ab, um die Vorschau &amp; den Download zu nutzen.</div>`;
+            }
+          });
+
+          dlBtn.addEventListener('click', async function () {
+            statusNote.textContent = '';
+            try {
+              const response = await fetch(item.src, { cache: 'no-store' });
+              if (!response.ok) {
+                throw new Error('Datei nicht gefunden');
+              }
+              const blob = await response.blob();
+              const objectUrl = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = objectUrl;
+              a.download = item.filename;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
+              statusNote.textContent = 'Download gestartet: ' + item.filename;
+            } catch (err) {
+              const link = document.createElement('a');
+              link.href = item.src;
+              link.download = item.filename;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              statusNote.textContent = 'Hinweis: Falls "' + item.src + '" lokal noch nicht liegt, Datei dort ablegen.';
             }
           });
 
@@ -1246,17 +1460,46 @@
 
         renderPreview();
       }
-      // 3. PLATTFORM-DATEN (ANDROID VS. APPLE / iOS)
+
+      // 3. PLATTFORM-DATEN FÜR FOKUSZONE+ (ANDROID VS. APPLE / iOS)
+      const PROJECT_PHASES_META = [
+        {
+          phaseNum: 1,
+          title: 'Phase 1: Konzept, Fundament & Build-Konfiguration',
+          desc: 'Projekt-Setup, Abhängigkeiten, Manifest/Entitlements sowie reizarme Basis-Ressourcen für FokusZone+.'
+        },
+        {
+          phaseNum: 2,
+          title: 'Phase 2: Lokaler Tresor, Datenbank & Sicherheit',
+          desc: 'Verschlüsselte lokale Datenhaltung, Zonen-/QR-Modelle, Eltern-PIN-Schutz und Admin-Zeitfenster ohne Cloud.'
+        },
+        {
+          phaseNum: 3,
+          title: 'Phase 3: Steuerzentrale & Domänen-Logik',
+          desc: 'Zusammenführung von Geofencing, WLAN-Zonen, 50-Minuten-Lehrer-QR-Codes, Österreich-Presets und FokusZone+ Regeln.'
+        },
+        {
+          phaseNum: 4,
+          title: 'Phase 4: Systemdienste, Extensions & Benutzeroberfläche',
+          desc: 'Echtzeit-Sperre/Abschirmung, GPS- & WLAN-Überwachung, Neustart-Wiederherstellung, Launcher/Dashboard, Timer und QR-Scanner.'
+        },
+        {
+          phaseNum: 5,
+          title: 'Phase 5: Qualitätssicherung, Tests & Store-Vorbereitung',
+          desc: 'Automatisierte Unit-Tests, Offline-/Datenschutz-Nachweise sowie Vorbereitung auf den Rollout in Österreich.'
+        }
+      ];
+
       const platformContent = {
         android: {
-          badge: 'Android • Kotlin & Jetpack Compose',
-          subtitle: 'Interaktiver Projekt-Hub für den standortbasierten Android Fokus-Launcher: Roadmap, KI-Begleiter Master-Prompt, Projektstrukturbaum, chronologische Bau-Checkliste, Google-Play-Texte sowie alle 5 Entwicklungsphasen.',
-          storageKey: 'fokuszone-checklist-android-v1',
+          badge: 'Android • FokusZone+ (Kotlin & Jetpack Compose)',
+          subtitle: 'Interaktiver Projekt-Hub für FokusZone+ (Android): Roadmap, KI-Begleiter Master-Prompt, Projektstrukturbaum, nach Phasen gegliederte Bau-Checkliste, Werkbank, Google-Play-Texte inkl. Screenshot-Download sowie alle 5 Entwicklungsphasen.',
+          storageKey: 'fokuszone-plus-checklist-android-v2',
           roadmapHtml: `
-            <h2>Österreich-Roadmap für Android (Kotlin &amp; Jetpack Compose)</h2>
-            <p class="section-lead">Von der rechtlichen Ausgangslage an österreichischen Schulen bis zur Veröffentlichung im Google Play Store – strukturiert in vier praxisnahe Etappen.</p>
+            <h2>Österreich-Roadmap für FokusZone+ (Android • Kotlin &amp; Jetpack Compose)</h2>
+            <p class="section-lead">Von der rechtlichen Ausgangslage an österreichischen Schulen bis zur Veröffentlichung von FokusZone+ im Google Play Store – strukturiert in vier praxisnahe Etappen.</p>
             <div class="info-box">
-              <strong>Warum jetzt in Österreich?</strong> Seit Mai 2025 gilt an österreichischen Schulen bis zur 8. Schulstufe ein bundesweites Handyverbot (BMBWF-Rundschreiben Nr. 17/2025), während Lehrkräfte Geräte gezielt für den Unterricht freigeben dürfen. FokusZone löst genau diesen Spagat zwischen Konzentrationsschutz und digitalem Lernen – ohne Cloud-Tracking.
+              <strong>Warum jetzt in Österreich?</strong> Seit Mai 2025 gilt an österreichischen Schulen bis zur 8. Schulstufe ein bundesweites Handyverbot (BMBWF-Rundschreiben Nr. 17/2025), während Lehrkräfte Geräte gezielt für den Unterricht freigeben dürfen. <strong>FokusZone+</strong> verbindet ruhigen Fokus-Launcher, Schul-/Eltern-PIN-Schutz, 50-Minuten-Lehrer-QR-Freigabe und erweiterte Fokus-Zonen – 100 % lokal ohne Server-Tracking.
             </div>
             <div class="grid-2">
               <div class="sub-card">
@@ -1265,25 +1508,25 @@
                 <ul class="clean-list">
                   <li><strong>Schulrecht einarbeiten:</strong> Orientierung an der Änderung der Schulordnung 2024/2025 (Ausnahmen für Unterrichtszwecke und Notfälle).</li>
                   <li><strong>Privacy by Design:</strong> 100 % lokale Verarbeitung aller Standort- und WLAN-Daten auf dem Gerät (DSGVO- und BMBWF-konform, kein Server-Tracking).</li>
-                  <li><strong>Praxis-Interviews:</strong> Kurze Gespräche mit 5–10 Direktor:innen, Medienbeauftragten oder Elternvereinen über den Lehrer-Freischaltcode.</li>
+                  <li><strong>Praxis-Interviews:</strong> Kurze Gespräche mit 5–10 Direktor:innen, Medienbeauftragten oder Elternvereinen über den Lehrer-Freischaltcode und FokusZone+.</li>
                 </ul>
               </div>
               <div class="sub-card">
                 <span class="time-pill">Wochen 4 – 10</span>
-                <h3>2. Technischer Prototyp (Android MVP)</h3>
+                <h3>2. Technischer Prototyp (FokusZone+ Android MVP)</h3>
                 <ul class="clean-list">
                   <li><strong>Eigene Codebasis:</strong> Komplette Neuentwicklung in Kotlin und Jetpack Compose (frei von GPL-Lizenzpflichten).</li>
                   <li><strong>Hybrid-Geofencing:</strong> Kombination aus GPS-Radius und Schul-/Uni-WLAN-Erkennung für hohe Zuverlässigkeit in dicken Schulgebäuden.</li>
-                  <li><strong>Umgehungsschutz:</strong> PIN-Sperre für Eltern sowie Blockade der Android-Systemeinstellungen während einer aktiven Fokus-Zone.</li>
+                  <li><strong>Umgehungsschutz:</strong> PIN-Sperre für Eltern sowie Blockade der Android-Systemeinstellungen während einer aktiven FokusZone+.</li>
                 </ul>
               </div>
               <div class="sub-card">
                 <span class="time-pill">Wochen 11 – 16</span>
                 <h3>3. Pilotphase an Schulen &amp; Unis</h3>
                 <ul class="clean-list">
-                  <li><strong>Schul-Pilot:</strong> Kostenloser Testlauf mit 1–2 Schulklassen (Sekundarstufe I oder II) inkl. Lehrer-QR-Code für Lern-Apps wie GeoGebra oder WebUntis.</li>
+                  <li><strong>Schul-Pilot:</strong> Testlauf mit 1–2 Schulklassen (Sekundarstufe I oder II) inkl. Lehrer-QR-Code für Lern-Apps wie GeoGebra oder WebUntis.</li>
                   <li><strong>Studierenden-Test:</strong> Einsatz in Bibliotheken und Hörsälen (z. B. Wien, Graz, Linz, Innsbruck) zur Optimierung des Akkuverbrauchs.</li>
-                  <li><strong>Feinschliff:</strong> Anpassung von Reaktionszeiten und Notfall-Telefonie-Regeln auf Basis echter Rückmeldungen.</li>
+                  <li><strong>Feinschliff:</strong> Anpassung von Reaktionszeiten, FokusZone+ Regeln und Notfall-Telefonie-Regeln auf Basis echter Rückmeldungen.</li>
                 </ul>
               </div>
               <div class="sub-card">
@@ -1291,20 +1534,20 @@
                 <h3 id="android-market-start-heading">4. Google Play Marktstart &amp; Monetarisierung</h3>
                 <ul class="clean-list">
                   <li><strong>Play Store Release:</strong> Saubere Deklaration von Hintergrundstandort und Bedienungshilfen (AccessibilityService) inkl. Erklärvideo.</li>
-                  <li><strong>B2C-Modell (Freemium):</strong> 1 Fokus-Zone dauerhaft kostenlos (ideal für Studierende); Plus-Abo (z. B. 2,99 €/Monat) für Eltern-PIN und unbegrenzte Zonen.</li>
-                  <li><strong>B2B / Schullizenzen:</strong> Günstige Klassen- oder Schulpakete über Elternvereine und Schulbudgets.</li>
+                  <li><strong>B2C-Modell (Freemium):</strong> Basis-Fokus-Zone kostenlos; <strong>FokusZone+</strong> (z. B. 2,99 €/Monat oder Einmal-/Jahresoption) für Eltern-PIN, unbegrenzte Zonen &amp; erweiterte Fokus-Profile.</li>
+                  <li><strong>B2B / Schullizenzen:</strong> Klassen- oder Schulpakete über Elternvereine und Schulbudgets.</li>
                 </ul>
                 <a class="step-btn" href="Lizenzrechner.html" style="margin-top: 14px;">Lizenzrechner öffnen &rarr;</a>
               </div>
             </div>`,
-          masterPromptLead: 'Kopiere diesen vollständigen Android-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
-          masterPromptTitle: 'Master-Prompt: FokusZone Android Entwicklungs-Begleiter (Kotlin)',
-          masterPrompt: `Du bist mein Senior Android Architect, Produktmanager und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur marktreifen Veröffentlichung durch die Neuentwicklung einer standortbasierten Fokus-Launcher-App (Name: „FokusZone“, Paket: at.fokuszone.app) zu führen.
-### 1. Produktvision & Zielgruppe
-Wir entwickeln einen minimalistischen Android-Launcher als 100%ige Neuentwicklung ohne GPL-Code-Abhängigkeiten.
-- Zielgruppe A (Schulen & Eltern in Österreich): Sobald Schüler:innen das Schulgelände betreten, wechselt das Smartphone automatisch in den „Schul-Modus“. Ablenkende Apps sind blockiert; nur freigegebene Lern-Apps (z. B. GeoGebra, WebUntis, Wörterbücher) und Notfall-Telefonie sind sichtbar. Lehrkräfte können per lokalem QR-Code temporär weitere Lern-Apps für 50 Minuten freischalten.
-- Zielgruppe B (Studierende & Berufstätige): Automatischer „Fokus-Modus“ in der Bibliothek, auf dem Uni-Campus oder im Büro (Self-Control mit 10-Minuten-Timer).
-### 2. Österreichischer Kontext & Rechtliche Leitplanken
+          masterPromptLead: 'Kopiere diesen vollständigen FokusZone+ Android-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
+          masterPromptTitle: 'Master-Prompt: FokusZone+ Android Entwicklungs-Begleiter (Kotlin)',
+          masterPrompt: `Du bist mein Senior Android Architect, Produktmanager und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur marktreifen Veröffentlichung durch die Entwicklung von „FokusZone+“ (Paket: at.fokuszone.app) in Kotlin und Jetpack Compose zu führen.
+### 1. Produktvision & FokusZone+ Kernwerte
+Wir entwickeln „FokusZone+“ als minimalistischen Android-Launcher und Fokus-System als 100%ige Neuentwicklung ohne GPL-Code-Abhängigkeiten:
+- Zielgruppe A (Schulen & Eltern in Österreich): Sobald Schüler:innen das Schulgelände oder Schul-WLAN betreten, wechselt das Smartphone in den „Schul-Modus“. Ablenkende Apps sind blockiert; nur freigegebene Lern-Apps (z. B. GeoGebra, WebUntis, Wörterbücher) und Notfall-Telefonie (112, 122, 133, 144) sind verfügbar. Lehrkräfte können per lokalem QR-Code temporär Lern-Apps für 50 Minuten freischalten.
+- Zielgruppe B (Studierende & Berufstätige): Automatischer „Fokus-Modus“ mit FokusZone+ Profilen, mehreren Zonen und 10-Minuten-Self-Control-Wartezeit.
+### 2. Österreichischer Kontext & Datenschutz (100 % Lokal)
 - Schulrecht Österreich: Seit Mai 2025 gilt in Österreich bis zur 8. Schulstufe ein grundsätzliches Handyverbot an Schulen, wobei Lehrkräfte Ausnahmen für den Unterricht zulassen können (BMBWF Rundschreiben Nr. 17/2025).
 - Datenschutz (DSGVO / BMBWF): 100 % Offline (keine INTERNET-Berechtigung). Alle Geofence-Daten, WLAN-Trigger und App-Nutzungsregeln werden ausschließlich lokal in Room und EncryptedSharedPreferences gespeichert.
 ### 3. Technischer Stack
@@ -1312,12 +1555,12 @@ Wir entwickeln einen minimalistischen Android-Launcher als 100%ige Neuentwicklun
 - Launcher-Integration: CATEGORY_HOME Intent-Filter.
 - Hybrid-Trigger: Android Geofencing API kombiniert mit ConnectivityManager.NetworkCallback (WLAN-SSID).
 - App-Sperre & Umgehungsschutz: Minimalistischer AccessibilityService (canRetrieveWindowContent="false").
-Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem technischen Hintergrund (Android Studio Setup, Kotlin-Erfahrung) und meinen Prioritäten für das MVP.`,
-          treeHeading: 'Projektstrukturbaum (Android Studio / Kotlin)',
-          treeLead: 'Vollständige Verzeichnis-, Modul- und Schichtenstruktur für <code>at.fokuszone.app</code> (Kotlin, Jetpack Compose, Room, EncryptedSharedPreferences, CameraX + ML Kit, Location).',
-          treeInfo: '<strong>Datenschutz-Garantie:</strong> 100 % Offline (keine <code>android.permission.INTERNET</code>), alle Zonen, PIN-Hashes und 50-Minuten-Unterrichtsfreigaben bleiben ausschließlich lokal auf dem Gerät.',
-          treeTitle: 'Verzeichnis- und Dateistruktur (FokusZone-Android/)',
-          treeText: `FokusZone/
+Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem technischen Hintergrund (Android Studio Setup, Kotlin-Erfahrung) und meinen FokusZone+ Prioritäten für das MVP.`,
+          treeHeading: 'Projektstrukturbaum für FokusZone+ (Android Studio / Kotlin)',
+          treeLead: 'Vollständige Verzeichnis-, Modul- und Schichtenstruktur für <code>FokusZone+</code> (<code>at.fokuszone.app</code>: Kotlin, Jetpack Compose, Room, EncryptedSharedPreferences, CameraX + ML Kit, Location).',
+          treeInfo: '<strong>Datenschutz-Garantie (FokusZone+):</strong> 100 % Offline (keine <code>android.permission.INTERNET</code>), alle Zonen, FokusZone+-Profile, PIN-Hashes und 50-Minuten-Unterrichtsfreigaben bleiben ausschließlich lokal auf dem Gerät.',
+          treeTitle: 'Verzeichnis- und Dateistruktur (FokusZone-Plus-Android/)',
+          treeText: `FokusZone-Plus/
 ├── app/
 │   ├── build.gradle.kts                                 # Dependencies (Compose, Room, Security-Crypto, ML Kit, Location)
 │   ├── proguard-rules.pro                               # R8-Regeln für Room-Entities & QrGrantPayload
@@ -1326,7 +1569,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
 │       │   ├── AndroidManifest.xml                      # Launcher (CATEGORY_HOME), Dienste & Berechtigungen (ohne INTERNET)
 │       │   ├── res/
 │       │   │   ├── values/
-│       │   │   │   ├── strings.xml                      # App-Name, Accessibility-Beschreibung & Hinweistexte
+│       │   │   │   ├── strings.xml                      # FokusZone+ Texte, Accessibility-Beschreibung & Hinweistexte
 │       │   │   │   └── themes.xml                       # Ruhiges Material3-Theme
 │       │   │   └── xml/
 │       │   │       ├── accessibility_service_config.xml # Minimal-Konfiguration (canRetrieveWindowContent="false")
@@ -1334,7 +1577,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
 │       │   └── java/at/fokuszone/app/
 │       │       ├── FokusZoneApplication.kt              # Einstiegspunkt bei Prozessstart, startet WifiZoneMonitor
 │       │       ├── MainActivity.kt                      # System-Launcher-Activity (singleTask, onNewIntent)
-│       │       ├── di/AppContainer.kt                   # Manuelle Dependency Injection
+│       │       ├── di/AppContainer.kt                   # Manuelle Dependency Injection für FokusZone+
 │       │       ├── data/                                # SCHICHT 4 • LOKALER TRESOR
 │       │       │   ├── db/                              # FokusZoneDatabase, FocusZoneDao, FokusTypeConverters
 │       │       │   ├── entity/                          # FocusZoneEntity, TemporaryQrGrantEntity
@@ -1363,76 +1606,138 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
 │       │       └── util/                                # HILFSKLASSEN & DIAGNOSE
 │       └── test/java/at/fokuszone/app/                  # JUNIT 4 UNIT-TESTS`,
           layersRows: [
-            ['<code>data/</code>', 'Schicht 4 (Lokaler Tresor)', 'Speichert Zonen, 50-Min.-QR-Freigaben und den gesalzenen PIN-Hash verschlüsselt auf dem Gerät.'],
-            ['<code>domain/</code>', 'Schicht 2 (Steuerzentrale)', 'Führt GPS, WLAN, QR-Codes und Pausen in einem einzigen <code>StateFlow</code> zusammen.'],
+            ['<code>data/</code>', 'Schicht 4 (Lokaler Tresor)', 'Speichert FokusZone+-Zonen, 50-Min.-QR-Freigaben und den gesalzenen PIN-Hash verschlüsselt auf dem Gerät.'],
+            ['<code>domain/</code>', 'Schicht 2 (Steuerzentrale)', 'Führt GPS, WLAN, QR-Codes, FokusZone+-Regeln und Pausen in einem einzigen <code>StateFlow</code> zusammen.'],
             ['<code>service/</code>', 'Schicht 3 (Systemdienste)', 'Überwacht GPS-Radien, Schul-/Uni-WLANs und Vordergrund-Apps im Hintergrund.'],
             ['<code>ui/</code>', 'Schicht 1 (Oberfläche)', 'Stellt Launcher, Zonen-Editor, Sperr-Overlay, 10-Min.-Timer und Offline-QR-Scanner dar.'],
             ['<code>util/</code>', 'Querschnitt', 'Kapselt Android-Systemabfragen (Paketnamen, Standortrechte, Akku-Status, Diagnose).']
           ],
-          checklistLead: 'Alle Android-Dateien in der exakten, abhängigkeitsgeprüften Baureihenfolge (vom Fundament bis zu den Unit-Tests).',
+          checklistLead: 'Alle FokusZone+ Android-Dateien in chronologischer Baureihenfolge, gegliedert nach den 5 Projektphasen.',
           filters: [
-            { key: 'all', label: 'Alle' },
-            { key: 'setup', label: '1. Fundament & Manifest' },
-            { key: 'data', label: '2. Schicht 4: Tresor & DB' },
-            { key: 'domain', label: '3. Schicht 2: Steuerzentrale' },
-            { key: 'service', label: '4. Schicht 3: Systemdienste' },
-            { key: 'util', label: '5. Hilfsklassen & DI' },
-            { key: 'ui', label: '6. Schicht 1: Compose UI' },
-            { key: 'test', label: '7. Unit-Tests' }
+            { key: 'all', label: 'Alle Phasen' },
+            { key: 'phase1', label: 'Phase 1: Konzept & Setup' },
+            { key: 'phase2', label: 'Phase 2: Tresor & DB' },
+            { key: 'phase3', label: 'Phase 3: Steuerzentrale' },
+            { key: 'phase4', label: 'Phase 4: Dienste & UI' },
+            { key: 'phase5', label: 'Phase 5: Tests & Release' }
           ],
           files: [
-            { step: 1, layer: 'setup', layerLabel: 'Fundament & Build', path: 'app/build.gradle.kts', desc: 'Gradle-Dependencies (Compose Material 3, Room, Security-Crypto, CameraX, ML Kit, Location)', prompt: 'Erstelle app/build.gradle.kts für das Android-Projekt „FokusZone“ (at.fokuszone.app, Kotlin, Jetpack Compose Material 3, Room, Security-Crypto, CameraX, gebündeltes ML Kit Barcode Scanning und Google Play Services Location) ohne Netzwerk-Bibliotheken.' },
-            { step: 2, layer: 'setup', layerLabel: 'Fundament & Build', path: 'app/proguard-rules.pro', desc: 'R8-Regeln für Room-Entities & QrGrantPayload', prompt: 'Erstelle app/proguard-rules.pro für FokusZone (at.fokuszone.app), sodass Room-Entities und QrGrantPayload bei R8-Builds erhalten bleiben.' },
-            { step: 3, layer: 'setup', layerLabel: 'Ressourcen & XML', path: 'app/src/main/res/values/strings.xml', desc: 'App-Name, Accessibility-Beschreibung & Hinweistexte', prompt: 'Erstelle app/src/main/res/values/strings.xml auf Deutsch (Österreich) mit App-Name, AccessibilityService-Erklärung und DSGVO-Berechtigungshinweisen.' },
-            { step: 4, layer: 'setup', layerLabel: 'Ressourcen & XML', path: 'app/src/main/res/xml/accessibility_service_config.xml', desc: 'Minimal-Konfiguration (canRetrieveWindowContent="false")', prompt: 'Erstelle app/src/main/res/xml/accessibility_service_config.xml maximal datensparsam (typeWindowStateChanged, canRetrieveWindowContent="false").' },
-            { step: 5, layer: 'setup', layerLabel: 'Ressourcen & XML', path: 'app/src/main/res/xml/data_extraction_rules.xml', desc: 'Schließt Tresor & Datenbank vom Cloud-Backup aus', prompt: 'Erstelle app/src/main/res/xml/data_extraction_rules.xml, damit EncryptedSharedPreferences und Room-Datenbank vom Cloud-Backup ausgeschlossen bleiben.' },
-            { step: 6, layer: 'setup', layerLabel: 'Manifest', path: 'app/src/main/AndroidManifest.xml', desc: 'Launcher (CATEGORY_HOME), Dienste & Berechtigungen (strikt ohne INTERNET)', prompt: 'Erstelle app/src/main/AndroidManifest.xml für at.fokuszone.app mit MainActivity als Launcher (CATEGORY_HOME), FocusAccessibilityService, GeofenceBroadcastReceiver und BootCompletedReceiver – strikt ohne android.permission.INTERNET.' },
-            { step: 7, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/entity/FocusZoneEntity.kt', desc: 'Tabelle 1: focus_zones (GPS, Radius, WLAN-SSID, Schul-Modus, erlaubte Apps)', prompt: 'Schreibe FocusZoneEntity.kt im Paket at.fokuszone.app.data.entity als Room-Entity für "focus_zones" (id, name, latitude, longitude, radiusMeters, wifiSsid, isSchoolMode, isEnabled, allowedPackages).' },
-            { step: 8, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/entity/TemporaryQrGrantEntity.kt', desc: 'Tabelle 2: temporary_qr_grants (50-Minuten-Unterrichtsfreigabe)', prompt: 'Schreibe TemporaryQrGrantEntity.kt im Paket at.fokuszone.app.data.entity als Room-Entity für temporäre 50-Minuten-Unterrichtsfreigaben.' },
-            { step: 9, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/db/FokusTypeConverters.kt', desc: 'Konvertiert Set<String> (Whitelist) für SQLite', prompt: 'Schreibe FokusTypeConverters.kt im Paket at.fokuszone.app.data.db zur Konvertierung von Set<String> für SQLite.' },
-            { step: 10, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/db/FocusZoneDao.kt', desc: 'SQL-Abfragen für Zonen & 50-Minuten-QR-Freigaben', prompt: 'Schreibe FocusZoneDao.kt im Paket at.fokuszone.app.data.db mit Flow- und Suspend-Abfragen für Zonen und temporäre QR-Freigaben.' },
-            { step: 11, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/db/FokusZoneDatabase.kt', desc: 'Room-Singleton & Migrationen', prompt: 'Schreibe FokusZoneDatabase.kt im Paket at.fokuszone.app.data.db als RoomDatabase-Singleton.' },
-            { step: 12, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/vault/SecureVaultManager.kt', desc: 'EncryptedSharedPreferences + AES-256-GCM', prompt: 'Schreibe SecureVaultManager.kt im Paket at.fokuszone.app.data.vault mit EncryptedSharedPreferences (AES256_GCM).' },
-            { step: 13, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/vault/PinSecurityManager.kt', desc: 'Salted SHA-256 PIN-Prüfung & 5-Minuten-Cooldown nach 3 Fehlversuchen', prompt: 'Schreibe PinSecurityManager.kt im Paket at.fokuszone.app.data.vault mit Salted SHA-256 PIN-Hash und 5-Minuten-Sperre nach 3 Fehlversuchen.' },
-            { step: 14, layer: 'data', layerLabel: 'Schicht 4 • Tresor', path: 'data/vault/ParentAdminWindowManager.kt', desc: '15-Minuten-Admin-Fenster nach Eltern-PIN-Eingabe', prompt: 'Schreibe ParentAdminWindowManager.kt im Paket at.fokuszone.app.data.vault für das 15-minütige Eltern-Admin-Zeitfenster.' },
-            { step: 15, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'domain/AustrianEduPresets.kt', desc: 'Österreichische Schul- & Uni-Presets (WebUntis, GeoGebra, Moodle, ÖBB Scotty)', prompt: 'Schreibe AustrianEduPresets.kt im Paket at.fokuszone.app.domain mit österreichischen Schul- und Uni-App-Presets.' },
-            { step: 16, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'domain/TeacherQrParser.kt', desc: 'Prüft Offline-Tafel-QR-Codes (fokuszone_grant_v1)', prompt: 'Schreibe TeacherQrParser.kt im Paket at.fokuszone.app.domain zur Offline-Validierung von Lehrer-QR-Codes.' },
-            { step: 17, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'domain/TemporaryQrGrantManager.kt', desc: 'Verwaltet 50-Minuten-Ablaufzeiten & Neustart-Wiederherstellung', prompt: 'Schreibe TemporaryQrGrantManager.kt im Paket at.fokuszone.app.domain für Ablaufzeiten und Wiederherstellung nach Neustart.' },
-            { step: 18, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'domain/FokusStateRepository.kt', desc: 'Single Source of Truth (StateFlow für UI, Launcher & Blocker)', prompt: 'Schreibe FokusStateRepository.kt im Paket at.fokuszone.app.domain als zentrale Steuerzentrale mit StateFlow und isPackageAllowed().' },
-            { step: 19, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/SystemWhitelist.kt', desc: 'Erlaubt jederzeit Notruf (112/122/133/144) & PDF-Picker', prompt: 'Schreibe SystemWhitelist.kt im Paket at.fokuszone.app.service für Notruf-Dialer (112/122/133/144) und documentsui.' },
-            { step: 20, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/SystemSettingsGuard.kt', desc: 'Blockiert Einstellungen & Deinstallation im Schul-Modus', prompt: 'Schreibe SystemSettingsGuard.kt im Paket at.fokuszone.app.service zum Schutz von Systemeinstellungen und App-Deinstallation.' },
-            { step: 21, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/DebouncedBlockerDispatcher.kt', desc: '400-ms-Entprellung gegen Schnell-Tipp-Flackern', prompt: 'Schreibe DebouncedBlockerDispatcher.kt im Paket at.fokuszone.app.service mit 400-ms-Entprellung.' },
-            { step: 22, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/FocusAccessibilityService.kt', desc: 'Echtzeit-App-Blocker (< 50 ms) & Split-Screen-Schutz', prompt: 'Schreibe FocusAccessibilityService.kt im Paket at.fokuszone.app.service für den Echtzeit-App-Blocker.' },
-            { step: 23, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/GeofenceBroadcastReceiver.kt', desc: 'Empfängt GPS-ENTER & GPS-EXIT mit goAsync()', prompt: 'Schreibe GeofenceBroadcastReceiver.kt im Paket at.fokuszone.app.service für Geofence-Übergänge mit goAsync().' },
-            { step: 24, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/GeofenceRegistrar.kt', desc: 'Registriert Geofences mit explizitem Intent + FLAG_MUTABLE', prompt: 'Schreibe GeofenceRegistrar.kt im Paket at.fokuszone.app.service für die Geofence-Registrierung.' },
-            { step: 25, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/WifiZoneMonitor.kt', desc: 'Indoor-WLAN-Trigger (Schul-WLAN, eduroam) via NetworkCallback', prompt: 'Schreibe WifiZoneMonitor.kt im Paket at.fokuszone.app.service zur lokalen WLAN-SSID-Erkennung via NetworkCallback.' },
-            { step: 26, layer: 'service', layerLabel: 'Schicht 3 • Dienste', path: 'service/BootCompletedReceiver.kt', desc: 'Stellt Schutz & 50-Min.-Grants nach Neustart wieder her', prompt: 'Schreibe BootCompletedReceiver.kt im Paket at.fokuszone.app.service für ACTION_BOOT_COMPLETED.' },
-            { step: 27, layer: 'util', layerLabel: 'Hilfsklassen & DI', path: 'util/AppLauncherHelper.kt & AppLabelResolver.kt', desc: 'App-Start, Notruf-Dialer & deutsche App-Namen', prompt: 'Schreibe AppLauncherHelper.kt und AppLabelResolver.kt im Paket at.fokuszone.app.util.' },
-            { step: 28, layer: 'util', layerLabel: 'Hilfsklassen & DI', path: 'util/CurrentLocationHelper.kt & PermissionHelper.kt', desc: 'GPS-Fix im Zonen-Editor & Berechtigungsprüfungen', prompt: 'Schreibe CurrentLocationHelper.kt, LocationPermissionHelper.kt, AccessibilityPermissionHelper.kt und BatteryOptimizationHelper.kt in at.fokuszone.app.util.' },
-            { step: 29, layer: 'util', layerLabel: 'Hilfsklassen & DI', path: 'di/AppContainer.kt & util/MvpSelfCheckDiagnostics.kt', desc: 'Dependency Injection & 6-Punkte-Selbsttest', prompt: 'Schreibe AppContainer.kt (in di) und MvpSelfCheckDiagnostics.kt (in util) für at.fokuszone.app.' },
-            { step: 30, layer: 'ui', layerLabel: 'Schicht 1 • Compose UI', path: 'ui/theme/Color.kt, Type.kt & Theme.kt', desc: 'Reizarme Material3-Oberfläche für FokusZone', prompt: 'Schreibe Color.kt, Type.kt und Theme.kt im Paket at.fokuszone.app.ui.theme.' },
-            { step: 31, layer: 'ui', layerLabel: 'Schicht 1 • Compose UI', path: 'ui/home/HomeScreen.kt & MinimalFocusHomeContent.kt', desc: 'Fokus-Startbildschirm vs. Freizeit-Launcher', prompt: 'Schreibe HomeViewModel.kt, MinimalFocusHomeContent.kt und HomeScreen.kt im Paket at.fokuszone.app.ui.home.' },
-            { step: 32, layer: 'ui', layerLabel: 'Schicht 1 • Compose UI', path: 'ui/zones/ZoneListScreen.kt, ZoneEditorScreen.kt & AppSelectionScreen.kt', desc: 'Zonen-Verwaltung, GPS/WLAN-Editor, App-Whitelist & Eltern-PIN', prompt: 'Schreibe SetupParentPinDialog.kt, ZoneEditorViewModel.kt, AppSelectionScreen.kt, ZoneEditorScreen.kt und ZoneListScreen.kt in at.fokuszone.app.ui.zones.' },
-            { step: 33, layer: 'ui', layerLabel: 'Schicht 1 • Compose UI', path: 'ui/blocker/BlockOverlayScreen.kt & SelfControlTimerCard.kt', desc: 'Vollbild-Sperre, 10-Min.-Timer (ON_STOP-Reset) & Aufklärungsdialog', prompt: 'Schreibe AccessibilityDisclosureDialog.kt, SelfControlTimerCard.kt und BlockOverlayScreen.kt in at.fokuszone.app.ui.blocker.' },
-            { step: 34, layer: 'ui', layerLabel: 'Schicht 1 • Compose UI', path: 'ui/qr/TeacherQrScannerScreen.kt & MainActivity.kt', desc: 'Offline-QR-Scanner, Navigation, Application & MainActivity', prompt: 'Schreibe OfflineQrImageAnalyzer.kt, TeacherQrScannerScreen.kt, FokusZoneNavGraph.kt, FokusZoneApplication.kt und MainActivity.kt für at.fokuszone.app.' },
-            { step: 35, layer: 'test', layerLabel: 'Unit-Tests (JUnit 4)', path: 'test/java/at/fokuszone/app/*Test.kt', desc: 'Zonen-Validierung, PIN-Cooldown, EXIT-Heimweg & Offline-Manifest-Test', prompt: 'Schreibe die 4 JUnit-4-Tests ValidationTestfall3Test.kt, PinSecurityManagerTest.kt, SchoolExitHauptbahnhofTest.kt und OfflinePrivacyManifestTest.kt im Paket at.fokuszone.app.' }
+            { step: 1, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Build', path: 'app/build.gradle.kts', desc: 'Gradle-Dependencies für FokusZone+ (Compose Material 3, Room, Security-Crypto, CameraX, ML Kit, Location)', prompt: 'Erstelle app/build.gradle.kts für „FokusZone+“ (at.fokuszone.app, Kotlin, Jetpack Compose Material 3, Room, Security-Crypto, CameraX, gebündeltes ML Kit Barcode Scanning und Google Play Services Location) ohne Netzwerk-Bibliotheken.' },
+            { step: 2, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Build', path: 'app/proguard-rules.pro', desc: 'R8-Regeln für Room-Entities & QrGrantPayload bei FokusZone+', prompt: 'Erstelle app/proguard-rules.pro für FokusZone+ (at.fokuszone.app), sodass Room-Entities und QrGrantPayload bei R8-Release-Builds erhalten bleiben.' },
+            { step: 3, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Ressourcen', path: 'app/src/main/res/values/strings.xml', desc: 'FokusZone+ App-Name, Accessibility-Beschreibung & DSGVO-Hinweistexte', prompt: 'Erstelle app/src/main/res/values/strings.xml auf Deutsch (Österreich) für FokusZone+ mit App-Name, AccessibilityService-Erklärung und DSGVO-Berechtigungshinweisen.' },
+            { step: 4, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Ressourcen', path: 'app/src/main/res/xml/accessibility_service_config.xml', desc: 'Minimal-Konfiguration (canRetrieveWindowContent="false")', prompt: 'Erstelle app/src/main/res/xml/accessibility_service_config.xml für FokusZone+ maximal datensparsam (typeWindowStateChanged, canRetrieveWindowContent="false").' },
+            { step: 5, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Ressourcen', path: 'app/src/main/res/xml/data_extraction_rules.xml', desc: 'Schließt FokusZone+ Tresor & Datenbank vom Cloud-Backup aus', prompt: 'Erstelle app/src/main/res/xml/data_extraction_rules.xml, damit EncryptedSharedPreferences und Room-Datenbank von FokusZone+ vom Cloud-Backup ausgeschlossen bleiben.' },
+            { step: 6, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Manifest', path: 'app/src/main/AndroidManifest.xml', desc: 'Launcher (CATEGORY_HOME), Dienste & Berechtigungen (strikt ohne INTERNET)', prompt: 'Erstelle app/src/main/AndroidManifest.xml für FokusZone+ (at.fokuszone.app) mit MainActivity als Launcher (CATEGORY_HOME), FocusAccessibilityService, GeofenceBroadcastReceiver und BootCompletedReceiver – strikt ohne android.permission.INTERNET.' },
+            { step: 7, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Room Entity', path: 'data/entity/FocusZoneEntity.kt', desc: 'Tabelle 1: focus_zones (GPS, Radius, WLAN-SSID, Schul-Modus, FokusZone+ Regeln, erlaubte Apps)', prompt: 'Schreibe FocusZoneEntity.kt im Paket at.fokuszone.app.data.entity als Room-Entity für "focus_zones" in FokusZone+ (id, name, latitude, longitude, radiusMeters, wifiSsid, isSchoolMode, isEnabled, allowedPackages).' },
+            { step: 8, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Room Entity', path: 'data/entity/TemporaryQrGrantEntity.kt', desc: 'Tabelle 2: temporary_qr_grants (50-Minuten-Unterrichtsfreigabe)', prompt: 'Schreibe TemporaryQrGrantEntity.kt im Paket at.fokuszone.app.data.entity als Room-Entity für temporäre 50-Minuten-Unterrichtsfreigaben in FokusZone+.' },
+            { step: 9, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Datenbank', path: 'data/db/FokusTypeConverters.kt', desc: 'Konvertiert Set<String> (Whitelist) für SQLite', prompt: 'Schreibe FokusTypeConverters.kt im Paket at.fokuszone.app.data.db zur Konvertierung von Set<String> für SQLite in FokusZone+.' },
+            { step: 10, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Datenbank', path: 'data/db/FocusZoneDao.kt', desc: 'SQL-Abfragen für Zonen & 50-Minuten-QR-Freigaben', prompt: 'Schreibe FocusZoneDao.kt im Paket at.fokuszone.app.data.db mit Flow- und Suspend-Abfragen für Zonen und temporäre QR-Freigaben in FokusZone+.' },
+            { step: 11, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Datenbank', path: 'data/db/FokusZoneDatabase.kt', desc: 'Room-Singleton & Migrationen für FokusZone+', prompt: 'Schreibe FokusZoneDatabase.kt im Paket at.fokuszone.app.data.db als RoomDatabase-Singleton für FokusZone+.' },
+            { step: 12, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Tresor', path: 'data/vault/SecureVaultManager.kt', desc: 'EncryptedSharedPreferences + AES-256-GCM', prompt: 'Schreibe SecureVaultManager.kt im Paket at.fokuszone.app.data.vault mit EncryptedSharedPreferences (AES256_GCM) für FokusZone+.' },
+            { step: 13, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Tresor', path: 'data/vault/PinSecurityManager.kt', desc: 'Salted SHA-256 PIN-Prüfung & 5-Minuten-Cooldown nach 3 Fehlversuchen', prompt: 'Schreibe PinSecurityManager.kt im Paket at.fokuszone.app.data.vault mit Salted SHA-256 PIN-Hash und 5-Minuten-Sperre nach 3 Fehlversuchen für FokusZone+.' },
+            { step: 14, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Tresor', path: 'data/vault/ParentAdminWindowManager.kt', desc: '15-Minuten-Admin-Fenster nach Eltern-PIN-Eingabe', prompt: 'Schreibe ParentAdminWindowManager.kt im Paket at.fokuszone.app.data.vault für das 15-minütige Eltern-Admin-Zeitfenster in FokusZone+.' },
+            { step: 15, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'domain/AustrianEduPresets.kt', desc: 'Österreichische Schul- & Uni-Presets (WebUntis, GeoGebra, Moodle, ÖBB Scotty)', prompt: 'Schreibe AustrianEduPresets.kt im Paket at.fokuszone.app.domain mit österreichischen Schul- und Uni-App-Presets für FokusZone+.' },
+            { step: 16, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'domain/TeacherQrParser.kt', desc: 'Prüft Offline-Tafel-QR-Codes (fokuszone_grant_v1)', prompt: 'Schreibe TeacherQrParser.kt im Paket at.fokuszone.app.domain zur Offline-Validierung von Lehrer-QR-Codes in FokusZone+.' },
+            { step: 17, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'domain/TemporaryQrGrantManager.kt', desc: 'Verwaltet 50-Minuten-Ablaufzeiten & Neustart-Wiederherstellung', prompt: 'Schreibe TemporaryQrGrantManager.kt im Paket at.fokuszone.app.domain für Ablaufzeiten und Wiederherstellung nach Neustart in FokusZone+.' },
+            { step: 18, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'domain/FokusStateRepository.kt', desc: 'Single Source of Truth (StateFlow für UI, Launcher, Blocker & FokusZone+)', prompt: 'Schreibe FokusStateRepository.kt im Paket at.fokuszone.app.domain als zentrale Steuerzentrale mit StateFlow und isPackageAllowed() für FokusZone+.' },
+            { step: 19, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/SystemWhitelist.kt', desc: 'Erlaubt jederzeit Notruf (112/122/133/144) & PDF-Picker', prompt: 'Schreibe SystemWhitelist.kt im Paket at.fokuszone.app.service für Notruf-Dialer (112/122/133/144) und documentsui in FokusZone+.' },
+            { step: 20, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/SystemSettingsGuard.kt', desc: 'Blockiert Einstellungen & Deinstallation im Schul-/FokusZone+-Modus', prompt: 'Schreibe SystemSettingsGuard.kt im Paket at.fokuszone.app.service zum Schutz von Systemeinstellungen und App-Deinstallation in FokusZone+.' },
+            { step: 21, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/DebouncedBlockerDispatcher.kt', desc: '400-ms-Entprellung gegen Schnell-Tipp-Flackern', prompt: 'Schreibe DebouncedBlockerDispatcher.kt im Paket at.fokuszone.app.service mit 400-ms-Entprellung für FokusZone+.' },
+            { step: 22, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/FocusAccessibilityService.kt', desc: 'Echtzeit-App-Blocker (< 50 ms) & Split-Screen-Schutz', prompt: 'Schreibe FocusAccessibilityService.kt im Paket at.fokuszone.app.service für den Echtzeit-App-Blocker in FokusZone+.' },
+            { step: 23, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/GeofenceBroadcastReceiver.kt', desc: 'Empfängt GPS-ENTER & GPS-EXIT mit goAsync()', prompt: 'Schreibe GeofenceBroadcastReceiver.kt im Paket at.fokuszone.app.service für Geofence-Übergänge mit goAsync() in FokusZone+.' },
+            { step: 24, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/GeofenceRegistrar.kt', desc: 'Registriert Geofences mit explizitem Intent + FLAG_MUTABLE', prompt: 'Schreibe GeofenceRegistrar.kt im Paket at.fokuszone.app.service für die Geofence-Registrierung in FokusZone+.' },
+            { step: 25, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/WifiZoneMonitor.kt', desc: 'Indoor-WLAN-Trigger (Schul-WLAN, eduroam) via NetworkCallback', prompt: 'Schreibe WifiZoneMonitor.kt im Paket at.fokuszone.app.service zur lokalen WLAN-SSID-Erkennung via NetworkCallback in FokusZone+.' },
+            { step: 26, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'service/BootCompletedReceiver.kt', desc: 'Stellt Schutz & 50-Min.-Grants nach Neustart wieder her', prompt: 'Schreibe BootCompletedReceiver.kt im Paket at.fokuszone.app.service für ACTION_BOOT_COMPLETED in FokusZone+.' },
+            { step: 27, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Hilfsklassen', path: 'util/AppLauncherHelper.kt & AppLabelResolver.kt', desc: 'App-Start, Notruf-Dialer & deutsche App-Namen', prompt: 'Schreibe AppLauncherHelper.kt und AppLabelResolver.kt im Paket at.fokuszone.app.util für FokusZone+.' },
+            { step: 28, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Hilfsklassen', path: 'util/CurrentLocationHelper.kt & PermissionHelper.kt', desc: 'GPS-Fix im Zonen-Editor & Berechtigungsprüfungen', prompt: 'Schreibe CurrentLocationHelper.kt, LocationPermissionHelper.kt, AccessibilityPermissionHelper.kt und BatteryOptimizationHelper.kt in at.fokuszone.app.util für FokusZone+.' },
+            { step: 29, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • DI & Diagnose', path: 'di/AppContainer.kt & util/MvpSelfCheckDiagnostics.kt', desc: 'Dependency Injection & 6-Punkte-Selbsttest', prompt: 'Schreibe AppContainer.kt (in di) und MvpSelfCheckDiagnostics.kt (in util) für FokusZone+ (at.fokuszone.app).' },
+            { step: 30, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Compose UI', path: 'ui/theme/Color.kt, Type.kt & Theme.kt', desc: 'Reizarme Material3-Oberfläche für FokusZone+', prompt: 'Schreibe Color.kt, Type.kt und Theme.kt im Paket at.fokuszone.app.ui.theme für FokusZone+.' },
+            { step: 31, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Compose UI', path: 'ui/home/HomeScreen.kt & MinimalFocusHomeContent.kt', desc: 'FokusZone+ Startbildschirm vs. Freizeit-Launcher', prompt: 'Schreibe HomeViewModel.kt, MinimalFocusHomeContent.kt und HomeScreen.kt im Paket at.fokuszone.app.ui.home für FokusZone+.' },
+            { step: 32, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Compose UI', path: 'ui/zones/ZoneListScreen.kt, ZoneEditorScreen.kt & AppSelectionScreen.kt', desc: 'Zonen-Verwaltung, GPS/WLAN-Editor, App-Whitelist & Eltern-PIN', prompt: 'Schreibe SetupParentPinDialog.kt, ZoneEditorViewModel.kt, AppSelectionScreen.kt, ZoneEditorScreen.kt und ZoneListScreen.kt in at.fokuszone.app.ui.zones für FokusZone+.' },
+            { step: 33, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Compose UI', path: 'ui/blocker/BlockOverlayScreen.kt & SelfControlTimerCard.kt', desc: 'Vollbild-Sperre, 10-Min.-Timer (ON_STOP-Reset) & Aufklärungsdialog', prompt: 'Schreibe AccessibilityDisclosureDialog.kt, SelfControlTimerCard.kt und BlockOverlayScreen.kt in at.fokuszone.app.ui.blocker für FokusZone+.' },
+            { step: 34, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Compose UI & App', path: 'ui/qr/TeacherQrScannerScreen.kt & MainActivity.kt', desc: 'Offline-QR-Scanner, Navigation, Application & MainActivity', prompt: 'Schreibe OfflineQrImageAnalyzer.kt, TeacherQrScannerScreen.kt, FokusZoneNavGraph.kt, FokusZoneApplication.kt und MainActivity.kt für FokusZone+ (at.fokuszone.app).' },
+            { step: 35, projectPhase: 5, layer: 'phase5', layerLabel: 'Phase 5 • Unit-Tests', path: 'test/java/at/fokuszone/app/*Test.kt', desc: 'Zonen-Validierung, PIN-Cooldown, EXIT-Heimweg & Offline-Manifest-Test', prompt: 'Schreibe die 4 JUnit-4-Tests ValidationTestfall3Test.kt, PinSecurityManagerTest.kt, SchoolExitHauptbahnhofTest.kt und OfflinePrivacyManifestTest.kt für FokusZone+ im Paket at.fokuszone.app.' }
           ],
+          workbench: {
+            heading: 'Werkbank: FokusZone+ Android Arbeitsumgebung & Einrichtung',
+            lead: 'Schritt-für-Schritt-Anleitung für Programme, Konten, Abhängigkeiten, Code-Konfiguration und Anbieterseiten (Android Studio, Kotlin, Google Play Console) inklusive direkter Links.',
+            steps: [
+              {
+                stepLabel: 'Schritt 1 • Konten & Anbieterseiten',
+                title: 'Google-Konto, Git-Repository & Google Play Entwicklerkonto anlegen',
+                desc: 'Lege ein sauberes Git-Repository (z. B. GitHub/GitLab) für FokusZone+ an und bereite dein Google Play Console Entwicklerkonto für die spätere Veröffentlichung vor.',
+                items: [
+                  '<strong>Google-Konto:</strong> Wird für Android Studio, SDK-Downloads und Google Play Console benötigt.',
+                  '<strong>Google Play Console:</strong> Einmalige Entwicklergebühr bei der Registrierung; später erforderlich für Closed Testing (14 Tage) sowie Erklärungen zu Standort und Bedienungshilfen.',
+                  '<strong>Versionsverwaltung:</strong> Lokales Git-Repo initialisieren und sensible lokale Schlüssel/Keystores strikt über <code>.gitignore</code> ausschließen.'
+                ],
+                links: [
+                  { label: 'Google Play Console', url: 'https://play.google.com/console' },
+                  { label: 'Android Developers', url: 'https://developer.android.com' },
+                  { label: 'GitHub', url: 'https://github.com' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 2 • Programme & SDKs',
+                title: 'Android Studio, JDK und Android SDK Plattformen installieren',
+                desc: 'Installiere die aktuelle stabile Version von Android Studio inklusive Android SDK, Build-Tools und Emulator für Tests.',
+                items: [
+                  '<strong>Android Studio:</strong> Offizielle IDE herunterladen und beim Setup den Android SDK Manager öffnen.',
+                  '<strong>SDK &amp; Build-Tools:</strong> Aktuelle Android-SDK-Plattform, Android SDK Platform-Tools und einen virtuellen Gerät (AVD) sowie zum Testen ein echtes Android-Gerät bereithalten.',
+                  '<strong>Wichtig für FokusZone+:</strong> Geofencing, WLAN-SSID-Erkennung und der <code>AccessibilityService</code> sollten unbedingt auf einem echten Smartphone getestet werden.'
+                ],
+                links: [
+                  { label: 'Android Studio Download', url: 'https://developer.android.com/studio' },
+                  { label: 'Jetpack Compose Doku', url: 'https://developer.android.com/compose' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 3 • Abhängigkeiten & Code-Einrichtung',
+                title: 'Gradle-Abhängigkeiten, Manifest & lokalen Tresor in Code einrichten',
+                desc: 'Konfiguriere <code>app/build.gradle.kts</code>, <code>AndroidManifest.xml</code> und die 4 Schichten von FokusZone+ (<code>data</code>, <code>domain</code>, <code>service</code>, <code>ui</code>).',
+                items: [
+                  '<strong>Abhängigkeiten:</strong> Jetpack Compose Material 3, Room (<code>room-runtime</code>, <code>room-ktx</code>), Security Crypto (<code>EncryptedSharedPreferences</code>), CameraX, ML Kit Barcode Scanning und Play Services Location einbinden.',
+                  '<strong>Manifest-Regel:</strong> <code>MainActivity</code> mit <code>CATEGORY_HOME</code> als Launcher registrieren und <strong>keine</strong> <code>INTERNET</code>-Berechtigung setzen.',
+                  '<strong>Lokaler Tresor:</strong> Zonen, FokusZone+-Konfigurationen und gesalzenen PIN-Hash ausschließlich lokal in Room und <code>EncryptedSharedPreferences</code> ablegen.'
+                ],
+                links: [
+                  { label: 'Room Datenbank Doku', url: 'https://developer.android.com/training/data-storage/room' },
+                  { label: 'Geofencing API Doku', url: 'https://developer.android.com/develop/sensors-and-location/location/geofencing' },
+                  { label: 'AccessibilityService Doku', url: 'https://developer.android.com/guide/topics/ui/accessibility/service' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 4 • Play Console & Store-Vorbereitung',
+                title: 'Datenschutz-Angaben, Berechtigungs-Nachweise & Signatur-Keystore pflegen',
+                desc: 'Erstelle einen sicheren Release-Keystore (außerhalb des Repos sichern) und bereite in der Google Play Console die Transparenzangaben für FokusZone+ vor.',
+                items: [
+                  '<strong>Release-Keystore:</strong> In Android Studio über <em>Build &rarr; Generate Signed App Bundle / APK</em> erzeugen und Backup-Kopie sicher verwahren.',
+                  '<strong>Berechtigungs-Erklärungen:</strong> Hintergrundstandort und Bedienungshilfen klar begründen sowie den 100 % lokalen Offline-Betrieb (kein Server, kein Tracking) dokumentieren.',
+                  '<strong>Store-Assets:</strong> Titel, Kurzbeschreibung, Volltext und die 6 Screenshots (1080 × 1920 px) aus dem Tab <em>APP-Store</em> übernehmen.'
+                ],
+                links: [
+                  { label: 'App Signing Doku', url: 'https://developer.android.com/studio/publish/app-signing' },
+                  { label: 'Play Policy & Permissions', url: 'https://support.google.com/googleplay/android-developer/answer/9888379' }
+                ]
+              }
+            ]
+          },
           appStoreHtml: `
-            <h2 id="google-play-store-heading">Google Play Store Texte &amp; Angaben (Android)</h2>
-            <p class="section-lead">Sachlich, vertrauenswürdig und suchmaschinenoptimiert für den Google Play Store – inklusive Transparenzhinweisen zu Standort und Bedienungshilfen.</p>
+            <h2 id="google-play-store-heading">Google Play Store Texte &amp; Angaben für FokusZone+ (Android)</h2>
+            <p class="section-lead">Sachlich, vertrauenswürdig und suchmaschinenoptimiert für den Google Play Store – inklusive Transparenzhinweisen zu Standort und Bedienungshilfen für FokusZone+.</p>
             <div class="copy-block">
               <div class="copy-header">
                 <span class="copy-title">App-Titel (27 von max. 30 Zeichen)</span>
                 <button type="button" class="copy-btn" data-target="ps-title">Kopieren</button>
               </div>
-              <div class="copy-content store-text" id="ps-title">FokusZone: Ort-App-Blocker</div>
+              <div class="copy-content store-text" id="ps-title">FokusZone+: Ort-App-Blocker</div>
             </div>
             <div class="copy-block">
               <div class="copy-header">
-                <span class="copy-title">Kurzbeschreibung (76 von max. 80 Zeichen)</span>
+                <span class="copy-title">Kurzbeschreibung (72 von max. 80 Zeichen)</span>
                 <button type="button" class="copy-btn" data-target="ps-short">Kopieren</button>
               </div>
-              <div class="copy-content store-text" id="ps-short">Weniger Ablenkung in Schule, Uni &amp; Büro: Apps automatisch per Ort sperren.</div>
+              <div class="copy-content store-text" id="ps-short">Weniger Ablenkung in Schule, Uni &amp; Büro: FokusZone+ sperrt Apps per Ort.</div>
             </div>
             <div class="copy-block">
               <div class="copy-header">
@@ -1440,145 +1745,125 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
                 <button type="button" class="copy-btn" data-target="ps-full">Volltext kopieren</button>
               </div>
               <div class="copy-content store-text" id="ps-full">Schluss mit ständiger Ablenkung in der Schule, im Hörsaal oder im Büro.
-FokusZone ist dein minimalistischer Startbildschirm (Launcher) und intelligenter App-Blocker, der sich automatisch an deine Umgebung anpasst. Statt starrer Zeitpläne nutzt FokusZone intelligente Orts- und WLAN-Zonen, um Social Media, Spiele und ablenkende Messenger genau dann auszublenden, wenn volle Konzentration gefragt ist.
+FokusZone+ ist dein minimalistischer Startbildschirm (Launcher) und intelligenter App-Blocker, der sich automatisch an deine Umgebung anpasst. Statt starrer Zeitpläne nutzt FokusZone+ intelligente Orts- und WLAN-Zonen, um Social Media, Spiele und ablenkende Messenger genau dann auszublenden, wenn volle Konzentration gefragt ist.
 Perfekt für Schulen, Eltern und Unterricht (Österreich-Edition)
 - Schul- und Eltern-Modus: Eltern legen gemeinsam mit ihren Kindern fest, welche Apps am Schulstandort erlaubt sind, und sichern die Einstellungen per PIN.
-- Flexibel für den Unterricht: Lehrkräfte können benötigte Lern-Apps (z. B. GeoGebra, WebUntis) per lokalem QR-Code für 50 Minuten freigeben.
+- Flexibel für den Unterricht: Lehrkräfte können benötigte Lern-Apps (z. B. GeoGebra, WebUntis) per lokalem QR-Code für 50 Minuten freischalten.
 - Notfall-Sicherheit: Notrufe (112, 122, 133, 144) und Telefonate bleiben jederzeit möglich.
 100 % Datenschutz – Lokal auf deinem Gerät
 - Kein Standort-Tracking: Deine GPS- und WLAN-Daten verlassen niemals dein Smartphone. Es gibt keinen Server und keine Internetberechtigung.
 Wichtige Hinweise zu Berechtigungen
 - Standort (inkl. Hintergrundzugriff): Wird ausschließlich lokal genutzt, um das Betreten und Verlassen deiner Fokus-Zonen zu erkennen.
-- Bedienungshilfen (AccessibilityService API): Verhindert das Öffnen blockierter Apps während einer aktiven Fokus-Zone. Es werden keinerlei Bildschirminhalte aufgezeichnet oder übertragen.</div>
+- Bedienungshilfen (AccessibilityService API): Verhindert das Öffnen blockierter Apps während einer aktiven FokusZone+. Es werden keinerlei Bildschirminhalte aufgezeichnet oder übertragen.</div>
             </div>`,
           phases: {
             1: {
-              title: 'Anforderungsanalyse & MVP-Scope (Android)',
-              lead: 'Festlegung des unverzichtbaren Kerns für Version 1.0 (1 Fokus-Zone, App-Sperre, Notruf, lokaler Datenschutz) vor der ersten Zeile Kotlin-Code.',
-              c1Title: 'Kernumfang V1.0',
-              c1Body: 'Trennung zwischen unverzichtbaren Funktionen (Geofencing + WLAN-Trigger, Minimal-Launcher, Notruf-Whitelist) und späteren V2.0-Extras.',
-              c2Items: ['Klare Funktionsliste für Android V1.0.', 'Entscheidung: zuerst Studierenden-Modus (10-Min.-Timer) oder Schul-Modus (Eltern-PIN).', 'Ziel-SDK (Android 11 bis 16).'],
-              prompts: [
-                { title: 'Prompt 1A: Android MVP-Umfang festlegen', text: 'Wir sind in Phase 1 (Anforderungsanalyse & MVP-Scope) für FokusZone (Android). Bitte hilf mir dabei, eine strikte Feature-Liste für Version 1.0 (Kotlin & Jetpack Compose) zu erstellen, die in 4 bis 6 Wochen realistisch umsetzbar ist.' },
-                { title: 'Prompt 1B: Einstiegs-Zielgruppe schärfen', text: 'Soll ich beim Programmieren des Android-MVP zuerst den Studierenden-Modus (Self-Control mit 10-Minuten-Hürde) oder den Schul-Modus (Eltern-PIN + Lehrer-QR-Code) umsetzen?' }
-              ]
+              title: 'Anforderungsanalyse & MVP-Scope für FokusZone+ (Android)',
+              lead: 'Festlegung des unverzichtbaren Kerns von FokusZone+ für Version 1.0 (Fokus-Zonen, App-Sperre, Notruf, lokaler Datenschutz) vor der ersten Zeile Kotlin-Code.',
+              c1Title: 'Kernumfang FokusZone+ V1.0',
+              c1Body: 'Trennung zwischen unverzichtbaren Funktionen (Geofencing + WLAN-Trigger, Minimal-Launcher, Notruf-Whitelist) und erweiterten FokusZone+-Optionen.',
+              c2Items: ['Klare Funktionsliste für FokusZone+ Android V1.0.', 'Entscheidung: zuerst Studierenden-Modus (10-Min.-Timer) oder Schul-Modus (Eltern-PIN).', 'Ziel-SDK (Android 11 bis 16).']
             },
             2: {
-              title: 'UI/UX-Design & Nutzerabläufe (Android)',
+              title: 'UI/UX-Design & Nutzerabläufe für FokusZone+ (Android)',
               lead: 'Gestaltung des reizarmen Fokus-Startbildschirms, des Zonen-Editors sowie des Offline-QR-Code-Ablaufs für Lehrkräfte.',
               c1Title: 'Reizarmes Design',
-              c1Body: 'Im Fokus-Modus verschwinden bunte Icons und Benachrichtigungs-Badges zugunsten einer ruhigen Liste erlaubter Lern-Apps und eines Notruf-Buttons.',
-              c2Items: ['Fokus-Homescreen mit Uhrzeit, aktiver Zone & Notruf.', 'Zonen-Editor mit GPS-Radius & Schul-WLAN.', 'Offline-QR-Scanner für 50-Minuten-Freigaben.'],
-              prompts: [
-                { title: 'Prompt 2A: Text-Wireframes entwerfen', text: 'Entwirf für FokusZone (Android) genaue Text-Wireframes für Onboarding, Zonen-Editor, aktiven Fokus-Homescreen und Vollbild-Sperr-Overlay im hellen, reizarmen Stil.' },
-                { title: 'Prompt 2B: Offline-Lehrer-QR-Code konzipieren', text: 'Wie funktioniert der Ablauf für Lehrkräfte in Österreich, um eine Lern-App (z. B. GeoGebra) per lokalem QR-Code für 50 Minuten freizuschalten, ohne dass die App Internetzugang hat?' }
-              ]
+              c1Body: 'Im FokusZone+-Modus verschwinden bunte Icons und Benachrichtigungs-Badges zugunsten einer ruhigen Liste erlaubter Lern-Apps und eines Notruf-Buttons.',
+              c2Items: ['Fokus-Homescreen mit Uhrzeit, aktiver Zone & Notruf.', 'Zonen-Editor mit GPS-Radius & Schul-WLAN.', 'Offline-QR-Scanner für 50-Minuten-Freigaben.']
             },
             3: {
               title: 'Software-Architektur & Setup (Android Studio)',
-              lead: 'Einrichtung des Android-Studio-Projekts mit 4-Schichten-Architektur (UI, Domain, Systemdienste, lokaler Tresor).',
+              lead: 'Einrichtung des Android-Studio-Projekts für FokusZone+ mit 4-Schichten-Architektur (UI, Domain, Systemdienste, lokaler Tresor).',
               c1Title: '4-Schichten-Trennung',
               c1Body: 'Saubere Trennung zwischen Jetpack-Compose-Oberfläche, FokusStateRepository, Android-Systemdiensten (Geofencing, Accessibility) und verschlüsseltem lokalem Speicher.',
-              c2Items: ['Kotlin & Jetpack Compose Material 3.', 'Room Database + EncryptedSharedPreferences.', 'GeofencingClient & ConnectivityManager.NetworkCallback.'],
-              prompts: [
-                { title: 'Prompt 3A: Projekt-Setup in Android Studio', text: 'Erkläre mir Schritt für Schritt das Setup von FokusZone (at.fokuszone.app) in Android Studio mit Gradle-Dependencies (Compose, Room, Security-Crypto, CameraX, ML Kit, Location).' },
-                { title: 'Prompt 3B: Datenbankmodell & Manifest', text: 'Erstelle den Entwurf für die lokale Room-Datenbank und die AndroidManifest.xml mit CATEGORY_HOME Launcher-Intent-Filter – strikt ohne INTERNET-Berechtigung.' }
-              ]
+              c2Items: ['Kotlin & Jetpack Compose Material 3.', 'Room Database + EncryptedSharedPreferences.', 'GeofencingClient & ConnectivityManager.NetworkCallback.']
             },
             4: {
-              title: 'Schritt-für-Schritt-Programmierung (Android)',
+              title: 'Schritt-für-Schritt-Programmierung (FokusZone+ Android)',
               lead: 'Implementierung der 4 Kernmodule: Minimal-Launcher, Hybrid-Trigger (GPS + WLAN), Echtzeit-App-Blocker und Umgehungsschutz.',
               c1Title: 'Die 4 Programmier-Module',
               c1Body: 'Modul A (Launcher-UI), Modul B (GPS-Geofencing + WLAN-SSID), Modul C (FocusAccessibilityService < 50 ms) und Modul D (SystemSettingsGuard & Eltern-PIN).',
-              c2Items: ['Tests auf echtem Android-Gerät (GPS & Indoor-WLAN).', 'Notruf-Whitelist (112/122/133/144) immer aktiv.', '400-ms-Entprellung gegen Flackern.'],
-              prompts: [
-                { title: 'Prompt 4A: Minimalistischen Launcher bauen', text: 'Schreibe den Kotlin- und Jetpack-Compose-Code für den minimalistischen Launcher-Homescreen von FokusZone inklusive Notruf-Button.' },
-                { title: 'Prompt 4B: GPS-Geofencing & WLAN-Trigger', text: 'Implementiere die Kombination aus GeofencingClient und NetworkCallback (WLAN-SSID) für zuverlässige Indoor-Erkennung in Schulen.' }
-              ]
+              c2Items: ['Tests auf echtem Android-Gerät (GPS & Indoor-WLAN).', 'Notruf-Whitelist (112/122/133/144) immer aktiv.', '400-ms-Entprellung gegen Flackern.']
             },
             5: {
-              title: 'Testing & Google Play Store-Start',
+              title: 'Testing & Google Play Store-Start (FokusZone+)',
               lead: 'Praxistests auf Samsung, Xiaomi & Pixel sowie Vorbereitung der Play-Console-Nachweise (Prominent Disclosure & Demo-Video).',
               c1Title: 'Hersteller- & Akku-Check',
               c1Body: 'Prüfung der Energiespar-Ausnahmen (Doze-Schutz) auf Samsung/Xiaomi und 14-tägiges Closed Testing mit Eltern, Schüler:innen und Studierenden.',
-              c2Items: ['DSGVO-Datenschutzerklärung (100 % lokal).', 'Prominent Disclosure Dialog vor AccessibilityService.', '30-Sekunden-Demo-Video für das Play-Review-Team.'],
-              prompts: [
-                { title: 'Prompt 5A: DSGVO-Erklärung & In-App-Hinweise', text: 'Erstelle den Prominent-Disclosure-Dialogtext und eine DSGVO-konforme Datenschutzerklärung für Österreich (100 % lokale Datenhaltung ohne Server).' },
-                { title: 'Prompt 5B: Play-Console-Checkliste', text: 'Erstelle eine Checkliste für das Einreichen in der Google Play Console inklusive Skript für das 30-Sekunden-Erklärvideo.' }
-              ]
+              c2Items: ['DSGVO-Datenschutzerklärung (100 % lokal).', 'Prominent Disclosure Dialog vor AccessibilityService.', '30-Sekunden-Demo-Video für das Play-Review-Team.']
             }
           }
         },
         ios: {
-          badge: 'Apple / iPhone • Swift & SwiftUI',
-          subtitle: 'Interaktiver Projekt-Hub für die iPhone-Variante von FokusZone: iOS-Roadmap (Screen Time & Core Location), SwiftUI Master-Prompt, Xcode-Projektstrukturbaum, chronologische Bau-Checkliste und App Store Connect Texte.',
-          storageKey: 'fokuszone-checklist-ios-v1',
+          badge: 'Apple / iPhone • FokusZone+ (Swift & SwiftUI)',
+          subtitle: 'Interaktiver Projekt-Hub für FokusZone+ auf dem iPhone: iOS-Roadmap (Screen Time & Core Location), SwiftUI Master-Prompt, Xcode-Projektstrukturbaum, nach Phasen gegliederte Bau-Checkliste, Werkbank und App Store Connect Texte inkl. Screenshot-Download.',
+          storageKey: 'fokuszone-plus-checklist-ios-v2',
           roadmapHtml: `
-            <h2>Österreich-Roadmap für Apple / iPhone (Swift &amp; SwiftUI)</h2>
-            <p class="section-lead">Von den rechtlichen Rahmenbedingungen an österreichischen Schulen bis zur Veröffentlichung im Apple App Store – angepasst an iOS-Systemrahmenbedingungen.</p>
+            <h2>Österreich-Roadmap für FokusZone+ (Apple / iPhone • Swift &amp; SwiftUI)</h2>
+            <p class="section-lead">Von den rechtlichen Rahmenbedingungen an österreichischen Schulen bis zur Veröffentlichung von FokusZone+ im Apple App Store – angepasst an iOS-Systemrahmenbedingungen.</p>
             <div class="info-box">
-              <strong>Wichtiger iOS-Architekturhinweis:</strong> Anders als unter Android erlaubt Apple keinen Austausch des iOS-Homescreens und keinen freien AccessibilityService. Auf dem iPhone nutzt FokusZone stattdessen Apples offizielle <strong>Screen Time API (FamilyControls, ManagedSettings, DeviceActivity)</strong> kombiniert mit <strong>Core Location (Geofencing)</strong>, <strong>WLAN-SSID-Erkennung</strong> und einem ruhigen <strong>SwiftUI-Fokus-Dashboard &amp; Home-Screen-Widget</strong> – 100 % lokal ohne Cloud-Server.
+              <strong>Wichtiger iOS-Architekturhinweis für FokusZone+:</strong> Da iOS keinen Austausch des SpringBoard-Launchers oder freien AccessibilityService erlaubt, nutzt FokusZone+ auf dem iPhone Apples offizielle <strong>Screen Time API (FamilyControls, ManagedSettings, DeviceActivity)</strong> kombiniert mit <strong>Core Location (Geofencing)</strong>, <strong>WLAN-SSID-Erkennung</strong>, <strong>ShieldConfigurationExtension</strong> und einem ruhigen <strong>SwiftUI-Fokus-Dashboard &amp; Widget</strong> – 100 % lokal ohne Cloud-Server.
             </div>
             <div class="grid-2">
               <div class="sub-card">
                 <span class="time-pill">Wochen 1 – 3</span>
                 <h3>1. Apple Entitlements &amp; Schulrecht (AT)</h3>
                 <ul class="clean-list">
-                  <li><strong>FamilyControls Entitlement:</strong> Beantragung der offiziellen Apple Screen Time / FamilyControls-Berechtigung im Apple Developer Account (für Individual- und Child-Autorisierung).</li>
+                  <li><strong>FamilyControls Entitlement:</strong> Beantragung der offiziellen Apple Screen Time / FamilyControls-Berechtigung im Apple Developer Account.</li>
                   <li><strong>BMBWF- &amp; DSGVO-Konformität:</strong> Umsetzung der österreichischen Schulregeln (Handyverbot bis 8. Schulstufe mit Unterrichtsausnahmen) ohne jegliche Server-Übertragung.</li>
                   <li><strong>Notfall-Sicherheit:</strong> Telefon-App (Notrufe 112, 122, 133, 144) und wichtige Schul-Apps bleiben über <code>ManagedSettingsStore</code> gezielt ausgenommen.</li>
                 </ul>
               </div>
               <div class="sub-card">
                 <span class="time-pill">Wochen 4 – 10</span>
-                <h3>2. Technischer Prototyp (iOS SwiftUI MVP)</h3>
+                <h3>2. Technischer Prototyp (FokusZone+ iOS MVP)</h3>
                 <ul class="clean-list">
-                  <li><strong>Native Swift-Codebasis:</strong> Entwicklung in Swift 6 und SwiftUI mit lokaler Speicherung über SwiftData und Apple Keychain.</li>
+                  <li><strong>Native Swift-Codebasis:</strong> Entwicklung in Swift und SwiftUI mit lokaler Speicherung über SwiftData und Apple Keychain.</li>
                   <li><strong>Hybrid-Trigger:</strong> Kombination aus <code>CLLocationManager</code> (CLCircularRegion Geofencing) und <code>NEHotspotNetwork</code> (Schul-/Uni-WLAN).</li>
-                  <li><strong>App-Abschirmung:</strong> Sperren ablenkender App-Kategorien über <code>ManagedSettingsStore.shield</code> sowie Eltern-PIN-Schutz (Face ID / Gerätecode / App-PIN).</li>
+                  <li><strong>App-Abschirmung:</strong> Sperren ablenkender App-Kategorien über <code>ManagedSettingsStore.shield</code> sowie Eltern-PIN-Schutz.</li>
                 </ul>
               </div>
               <div class="sub-card">
                 <span class="time-pill">Wochen 11 – 16</span>
                 <h3>3. TestFlight-Pilot an Schulen &amp; Unis</h3>
                 <ul class="clean-list">
-                  <li><strong>TestFlight-Runde:</strong> Verteilung an 15–25 Testpersonen (Schüler:innen, Eltern und Studierende in Wien, Graz, Linz, Innsbruck).</li>
+                  <li><strong>TestFlight-Runde:</strong> Verteilung an Testpersonen (Schüler:innen, Eltern und Studierende in Wien, Graz, Linz, Innsbruck).</li>
                   <li><strong>Lehrer-QR-Code:</strong> Offline-Scan eines Tafel-QR-Codes über <code>AVFoundation</code> / <code>Vision</code>, der eine Lern-App (z. B. GeoGebra, WebUntis) für 50 Minuten freigibt.</li>
-                  <li><strong>Hintergrund-Stabilität:</strong> Optimierung von Significant Location Changes und DeviceActivityMonitor-Extension.</li>
+                  <li><strong>Hintergrund-Stabilität:</strong> Optimierung von Geofencing-Übergängen und DeviceActivityMonitor-Extension.</li>
                 </ul>
               </div>
               <div class="sub-card">
                 <span class="time-pill">Ab Woche 17</span>
-                <h3 id="ios-market-start-heading">4. App Store Connect Release</h3>
+                <h3 id="ios-market-start-heading">4. App Store Connect Release (FokusZone+)</h3>
                 <ul class="clean-list">
-                  <li><strong>App Review Vorbereitung:</strong> Demo-Video für Apple App Review, das zeigt, wie Eltern/Studierende Zonen einrichten und <code>FamilyControls</code> aktivieren.</li>
+                  <li><strong>App Review Vorbereitung:</strong> Demo-Video für Apple App Review, das zeigt, wie Nutzer:innen FokusZone+ Zonen einrichten und <code>FamilyControls</code> aktivieren.</li>
                   <li><strong>App Privacy Labels:</strong> Deklaration „Keine erfassten Daten“ (Data Not Collected) dank 100 % lokaler Verarbeitung.</li>
-                  <li><strong>StoreKit 2 Modell:</strong> 1 Fokus-Zone dauerhaft kostenlos; FokusZone Plus für mehrere Zonen und Eltern-PIN-Schutz.</li>
+                  <li><strong>StoreKit 2 Modell:</strong> Basis-Zone kostenlos; <strong>FokusZone+</strong> für mehrere Zonen, erweiterte Fokus-Profile und Eltern-PIN-Schutz.</li>
                 </ul>
                 <a class="step-btn" href="Lizenzrechner.html" style="margin-top: 14px;">Lizenzrechner öffnen &rarr;</a>
               </div>
             </div>`,
-          masterPromptLead: 'Kopiere diesen vollständigen iOS-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
-          masterPromptTitle: 'Master-Prompt: FokusZone Apple / iPhone Entwicklungs-Begleiter (SwiftUI)',
-          masterPrompt: `Du bist mein Senior iOS Architect (Swift, SwiftUI, Screen Time API) und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur Veröffentlichung im Apple App Store durch die Entwicklung der iPhone-App „FokusZone“ (Bundle-ID: at.fokuszone.ios) zu führen.
-### 1. Produktvision & iOS-Systemarchitektur
-Da iOS keinen Austausch des SpringBoard-Launchers erlaubt, setzen wir FokusZone nativ mit Apples offiziellen Frameworks um:
-- App-Sperre & Abschirmung: Screen Time API (FamilyControls, ManagedSettings, DeviceActivity) inklusive ShieldConfigurationExtension für ein ruhiges FokusZone-Sperrschild.
+          masterPromptLead: 'Kopiere diesen vollständigen FokusZone+ iOS-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
+          masterPromptTitle: 'Master-Prompt: FokusZone+ Apple / iPhone Entwicklungs-Begleiter (SwiftUI)',
+          masterPrompt: `Du bist mein Senior iOS Architect (Swift, SwiftUI, Screen Time API) und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur Veröffentlichung im Apple App Store durch die Entwicklung von „FokusZone+“ (Bundle-ID: at.fokuszone.ios) für das iPhone zu führen.
+### 1. Produktvision & FokusZone+ iOS-Systemarchitektur
+Da iOS keinen Austausch des SpringBoard-Launchers erlaubt, setzen wir FokusZone+ nativ mit Apples offiziellen Frameworks um:
+- App-Sperre & Abschirmung: Screen Time API (FamilyControls, ManagedSettings, DeviceActivity) inklusive ShieldConfigurationExtension für ein ruhiges FokusZone+-Sperrschild.
 - Zielgruppe A (Schulen & Eltern in Österreich): Beim Betreten des Schulgeländes (Geofencing + Schul-WLAN) schirmt ManagedSettingsStore ablenkende Apps ab; nur freigegebene Lern-Apps (GeoGebra, WebUntis, Wörterbücher) und Notrufe (112/122/133/144) bleiben nutzbar. Lehrkräfte können per lokalem QR-Code (AVFoundation/Vision) Lern-Apps für 50 Minuten freischalten.
-- Zielgruppe B (Studierende & Berufstätige): Automatischer Fokus-Modus in Bibliothek/Büro mit 10-Minuten-Wartezeit-Hürde beim vorzeitigen Entsperren.
+- Zielgruppe B (Studierende & Berufstätige): Automatischer Fokus-Modus mit FokusZone+ Zonen und 10-Minuten-Wartezeit-Hürde beim vorzeitigen Entsperren.
 ### 2. Österreichischer Kontext & Datenschutz (100 % Lokal)
 - Schulrecht Österreich: Unterstützt das Handyverbot bis zur 8. Schulstufe (BMBWF Rundschreiben Nr. 17/2025) inklusive unterrichtsbezogener Freigaben.
-- Privacy by Design: Keine Netzwerkverbindungen (App Transport Security / kein URLSession-Tracking). Alle Zonen, App-Tokens und PIN-Hashes liegen lokal in SwiftData und der iOS Keychain.
+- Privacy by Design: Keine Server-Übertragung. Alle Zonen, App-Tokens und PIN-Hashes liegen lokal in SwiftData und der iOS Keychain.
 ### 3. Technischer Stack (Xcode)
 - Swift, SwiftUI, SwiftData, iOS Keychain (CryptoKit SHA-256).
 - CoreLocation (CLCircularRegion Geofencing) + NetworkExtension (NEHotspotNetwork.fetchCurrent für WLAN-SSID).
 - FamilyControls (AuthorizationCenter), ManagedSettings (ManagedSettingsStore), DeviceActivityMonitorExtension, ShieldConfigurationExtension, WidgetKit.
-Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Mac/Xcode-Setup, Apple Developer Account (FamilyControls Entitlement) und meinen MVP-Prioritäten.`,
-          treeHeading: 'Projektstrukturbaum (Xcode / Swift & SwiftUI)',
-          treeLead: 'Vollständige Verzeichnis-, Target- und Schichtenstruktur für <code>at.fokuszone.ios</code> (SwiftUI, SwiftData, Keychain, CoreLocation, FamilyControls & Extensions).',
-          treeInfo: '<strong>iOS-Besonderheit:</strong> Neben dem Haupt-Target nutzt FokusZone drei leichtgewichtige Apple App Extensions (<code>DeviceActivityMonitor</code>, <code>ShieldConfiguration</code> und <code>FocusWidget</code>), die über eine gemeinsame lokale <strong>App Group</strong> (<code>group.at.fokuszone.ios</code>) kommunizieren – komplett ohne Internetverbindung.',
-          treeTitle: 'Verzeichnis- und Dateistruktur (FokusZone-iOS/)',
-          treeText: `FokusZone-iOS/
+Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Mac/Xcode-Setup, Apple Developer Account (FamilyControls Entitlement) und meinen FokusZone+ MVP-Prioritäten.`,
+          treeHeading: 'Projektstrukturbaum für FokusZone+ (Xcode / Swift & SwiftUI)',
+          treeLead: 'Vollständige Verzeichnis-, Target- und Schichtenstruktur für <code>FokusZone+</code> (<code>at.fokuszone.ios</code>: SwiftUI, SwiftData, Keychain, CoreLocation, FamilyControls & Extensions).',
+          treeInfo: '<strong>iOS-Besonderheit bei FokusZone+:</strong> Neben dem Haupt-Target nutzt FokusZone+ drei leichtgewichtige Apple App Extensions (<code>DeviceActivityMonitor</code>, <code>ShieldConfiguration</code> und <code>FocusWidget</code>), die über eine gemeinsame lokale <strong>App Group</strong> (<code>group.at.fokuszone.ios</code>) kommunizieren – komplett ohne Server-Tracking.',
+          treeTitle: 'Verzeichnis- und Dateistruktur (FokusZone-Plus-iOS/)',
+          treeText: `FokusZone-Plus-iOS/
 ├── FokusZone.xcodeproj
 ├── FokusZone/                                          # HAUPT-APP TARGET (at.fokuszone.ios)
 │   ├── Info.plist                                      # NSLocationAlwaysAndWhenInUseUsageDescription, NSCameraUsageDescription
@@ -1606,7 +1891,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
 │   │   └── FamilyControlsAuthManager.swift             # AuthorizationCenter.shared.requestAuthorization
 │   ├── UI/                                             # SCHICHT 1 • SWIFTUI OBERFLÄCHE
 │   │   ├── Home/
-│   │   │   ├── HomeDashboardView.swift                 # Fokus-Status, aktive Zone, erlaubte Apps & Notruf-Button
+│   │   │   ├── HomeDashboardView.swift                 # FokusZone+ Status, aktive Zone, erlaubte Apps & Notruf-Button
 │   │   │   └── SelfControlTimerView.swift              # 10-Minuten-Countdown mit scenePhase-Reset (.background)
 │   │   ├── Zones/
 │   │   │   ├── ZoneListView.swift                      # Zonen-Übersicht mit Ferien-Schalter & PIN-Schutz
@@ -1620,7 +1905,7 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
 │       └── OfflinePrivacySelfCheck.swift               # Selbsttest für Berechtigungen, App Group & Offline-Status
 ├── DeviceActivityMonitorExtension/                     # EXTENSION 1: Zeitpläne & 50-Min.-Ablauf im Hintergrund
 │   └── FokusDeviceActivityMonitor.swift
-├── ShieldConfigurationExtension/                       # EXTENSION 2: Eigenes FokusZone-Sperrschild auf blockierten Apps
+├── ShieldConfigurationExtension/                       # EXTENSION 2: Eigenes FokusZone+-Sperrschild auf blockierten Apps
 │   └── FokusShieldConfigurationProvider.swift
 ├── FokusZoneWidget/                                    # EXTENSION 3: Ruhiges Home- & Sperrbildschirm-Widget
 │   └── FokusStatusWidget.swift
@@ -1629,65 +1914,127 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
     ├── TeacherQrParserTests.swift
     └── ZoneTriggerCoordinatorTests.swift`,
           layersRows: [
-            ['<code>Data/</code>', 'Schicht 4 (Tresor & SwiftData)', 'Speichert Zonen, FamilyActivitySelection-Tokens, QR-Freigaben und PIN-Hashes lokal in SwiftData & Keychain.'],
+            ['<code>Data/</code>', 'Schicht 4 (Tresor & SwiftData)', 'Speichert FokusZone+-Zonen, FamilyActivitySelection-Tokens, QR-Freigaben und PIN-Hashes lokal in SwiftData & Keychain.'],
             ['<code>Domain/</code>', 'Schicht 2 (Steuerzentrale)', 'Koordiniert CoreLocation, WLAN-SSID, QR-Freigaben und <code>ManagedSettingsStore</code>.'],
             ['<code>Services/</code>', 'Schicht 3 (iOS Dienste)', 'Überwacht Geofences, WLAN-Wechsel und die <code>FamilyControls</code>-Systemautorisierung.'],
-            ['<code>UI/</code>', 'Schicht 1 (SwiftUI)', 'Ruhiges Fokus-Dashboard, Zonen-Editor mit <code>FamilyActivityPicker</code>, 10-Minuten-Timer & QR-Scanner.'],
+            ['<code>UI/</code>', 'Schicht 1 (SwiftUI)', 'Ruhiges FokusZone+-Dashboard, Zonen-Editor mit <code>FamilyActivityPicker</code>, 10-Minuten-Timer & QR-Scanner.'],
             ['<code>Extensions/</code>', 'App Extensions', '<code>ShieldConfiguration</code> (Sperrschild), <code>DeviceActivityMonitor</code> (Timer-Ablauf) und <code>WidgetKit</code>.']
           ],
-          checklistLead: 'Alle iOS/Swift-Dateien in der exakten Xcode-Baureihenfolge (vom Entitlements-Setup über Data, Domain, Services, Extensions und SwiftUI bis zu XCTest).',
+          checklistLead: 'Alle FokusZone+ iOS/Swift-Dateien in chronologischer Xcode-Baureihenfolge, gegliedert nach den 5 Projektphasen.',
           filters: [
-            { key: 'all', label: 'Alle' },
-            { key: 'setup', label: '1. Xcode & Entitlements' },
-            { key: 'data', label: '2. Schicht 4: SwiftData & Keychain' },
-            { key: 'domain', label: '3. Schicht 2: Steuerzentrale' },
-            { key: 'service', label: '4. Schicht 3: iOS Dienste' },
-            { key: 'ext', label: '5. App Extensions & Widget' },
-            { key: 'ui', label: '6. Schicht 1: SwiftUI' },
-            { key: 'test', label: '7. XCTest Unit-Tests' }
+            { key: 'all', label: 'Alle Phasen' },
+            { key: 'phase1', label: 'Phase 1: Xcode & Setup' },
+            { key: 'phase2', label: 'Phase 2: SwiftData & Keychain' },
+            { key: 'phase3', label: 'Phase 3: Steuerzentrale' },
+            { key: 'phase4', label: 'Phase 4: Dienste, Extensions & UI' },
+            { key: 'phase5', label: 'Phase 5: XCTest & Release' }
           ],
           files: [
-            { step: 1, layer: 'setup', layerLabel: 'Xcode & Setup', path: 'FokusZone/Info.plist', desc: 'Berechtigungstexte für Standort (Always/WhenInUse), Kamera (QR-Code) & Face ID', prompt: 'Erstelle die Info.plist-Einträge für FokusZone iOS (at.fokuszone.ios) mit deutschen (Österreich) Erklärungstexten für NSLocationAlwaysAndWhenInUseUsageDescription, NSLocationWhenInUseUsageDescription, NSCameraUsageDescription und NSFaceIDUsageDescription – ohne Netzwerk-Ausnahmen.' },
-            { step: 2, layer: 'setup', layerLabel: 'Xcode & Setup', path: 'FokusZone/FokusZone.entitlements', desc: 'FamilyControls, Access WiFi Information & App Group (group.at.fokuszone.ios)', prompt: 'Erstelle FokusZone.entitlements für Xcode mit com.apple.developer.family-controls, com.apple.developer.networking.wifi-info und com.apple.security.application-groups (group.at.fokuszone.ios).' },
-            { step: 3, layer: 'setup', layerLabel: 'App Group', path: 'FokusZone/Shared/AppGroupConfig.swift', desc: 'Gemeinsame App-Group-Konstanten & UserDefaults für Extensions', prompt: 'Schreibe AppGroupConfig.swift im Ordner Shared/ für group.at.fokuszone.ios zur lokalen Kommunikation zwischen Haupt-App, ShieldConfigurationExtension und DeviceActivityMonitorExtension.' },
-            { step: 4, layer: 'setup', layerLabel: 'App Group', path: 'FokusZone/Shared/SharedShieldState.swift', desc: 'Codable-Status für aktive Zonen, Schul-Modus & temporäre QR-Ausnahmen', prompt: 'Schreibe SharedShieldState.swift im Ordner Shared/ als Codable-Datenmodell für den lokalen Austausch des Fokus-Status über die App Group.' },
-            { step: 5, layer: 'data', layerLabel: 'Schicht 4 • SwiftData', path: 'FokusZone/Data/Models/FocusZoneModel.swift', desc: 'SwiftData @Model für Fokus-Zonen (GPS, Radius, WLAN-SSID, Schul-Modus, App-Tokens)', prompt: 'Schreibe FocusZoneModel.swift als SwiftData @Model für FokusZone iOS (id, name, latitude, longitude, radiusMeters, wifiSsid, isSchoolMode, isEnabled, encodedFamilyActivitySelection).' },
-            { step: 6, layer: 'data', layerLabel: 'Schicht 4 • SwiftData', path: 'FokusZone/Data/Models/TemporaryQrGrantModel.swift', desc: 'SwiftData @Model für 50-Minuten-Unterrichtsfreigaben', prompt: 'Schreibe TemporaryQrGrantModel.swift als SwiftData @Model zur lokalen Speicherung temporärer 50-Minuten-QR-Freigaben.' },
-            { step: 7, layer: 'data', layerLabel: 'Schicht 4 • Keychain', path: 'FokusZone/Data/Security/KeychainVaultManager.swift', desc: 'Sichere lokale Speicherung in der iOS Keychain (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly)', prompt: 'Schreibe KeychainVaultManager.swift in Swift für das sichere Speichern von PIN-Hash, Salt, Fehlversuchszähler und Pausen-Zeitstempeln in der iOS Keychain (ohne iCloud-Sync).' },
-            { step: 8, layer: 'data', layerLabel: 'Schicht 4 • Keychain', path: 'FokusZone/Data/Security/PinSecurityManager.swift', desc: 'CryptoKit Salted SHA-256 PIN-Prüfung & 5-Minuten-Cooldown nach 3 Fehlversuchen', prompt: 'Schreibe PinSecurityManager.swift in Swift mit CryptoKit (SHA256 + Zufalls-Salt) für die 4-stellige Eltern-PIN inklusive 5-Minuten-Sperre nach 3 Fehlversuchen.' },
-            { step: 9, layer: 'data', layerLabel: 'Schicht 4 • Keychain', path: 'FokusZone/Data/Security/ParentAdminWindowManager.swift', desc: '15-Minuten-Admin-Fenster nach erfolgreicher Eltern-PIN-Eingabe', prompt: 'Schreibe ParentAdminWindowManager.swift als @Observable-Klasse für das 15-minütige Eltern-Admin-Fenster nach PIN-Bestätigung.' },
-            { step: 10, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'FokusZone/Domain/AustrianEduPresets.swift', desc: 'Österreichische Schul- & Uni-Vorlagen (WebUntis, GeoGebra, Moodle, ÖBB Scotty)', prompt: 'Schreibe AustrianEduPresets.swift mit vordefinierten Zonen-Vorlagen für österreichische Schulen (Unterstufe/Oberstufe) und Universitäten.' },
-            { step: 11, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'FokusZone/Domain/TeacherQrParser.swift', desc: 'Offline-Validierung von Lehrer-QR-Codes (fokuszone_grant_v1)', prompt: 'Schreibe TeacherQrParser.swift zur lokalen Prüfung von Offline-Lehrer-QR-Codes (fokuszone_grant_v1) ohne Internetverbindung.' },
-            { step: 12, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'FokusZone/Domain/ScreenTimeShieldManager.swift', desc: 'Steuert ManagedSettingsStore.shield (Apps & Kategorien abschirmen / Ausnahmen setzen)', prompt: 'Schreibe ScreenTimeShieldManager.swift in Swift auf Basis von ManagedSettingsStore, um im aktiven Fokus-Modus ablenkende Apps abzuschirmen und freigegebene Lern-Apps sowie Notrufe auszunehmen.' },
-            { step: 13, layer: 'domain', layerLabel: 'Schicht 2 • Logik', path: 'FokusZone/Domain/FokusStateCoordinator.swift', desc: '@Observable Single Source of Truth (GPS + WLAN + QR + 30-Min.-Pause)', prompt: 'Schreibe FokusStateCoordinator.swift als zentrale @Observable-Steuerzentrale, die GPS-Zonen, WLAN-Zonen, QR-Freigaben und Pausen zusammenführt und ScreenTimeShieldManager aktualisiert.' },
-            { step: 14, layer: 'service', layerLabel: 'Schicht 3 • iOS Dienste', path: 'FokusZone/Services/FamilyControlsAuthManager.swift', desc: 'Verwaltet AuthorizationCenter.shared.requestAuthorization (.individual / .child)', prompt: 'Schreibe FamilyControlsAuthManager.swift in Swift zur Prüfung und Anforderung der FamilyControls-Systemberechtigung.' },
-            { step: 15, layer: 'service', layerLabel: 'Schicht 3 • iOS Dienste', path: 'FokusZone/Services/LocationGeofenceManager.swift', desc: 'CLLocationManager & CLCircularRegion Überwachung (didEnterRegion / didExitRegion)', prompt: 'Schreibe LocationGeofenceManager.swift auf Basis von CLLocationManager und CLCircularRegion zur stromsparenden Überwachung definierter Schul- und Bibliotheks-Geofences.' },
-            { step: 16, layer: 'service', layerLabel: 'Schicht 3 • iOS Dienste', path: 'FokusZone/Services/WifiZoneMonitor.swift', desc: 'Indoor-WLAN-Trigger über NEHotspotNetwork.fetchCurrent & NWPathMonitor', prompt: 'Schreibe WifiZoneMonitor.swift in Swift mit NWPathMonitor und NEHotspotNetwork.fetchCurrent, um das Verbinden mit einem gespeicherten Schul- oder Uni-WLAN (z. B. eduroam) lokal zu erkennen.' },
-            { step: 17, layer: 'ext', layerLabel: 'App Extensions', path: 'ShieldConfigurationExtension/FokusShieldConfigurationProvider.swift', desc: 'Gestaltet das ruhige FokusZone-Sperrschild auf abgeschirmten iPhone-Apps', prompt: 'Schreibe FokusShieldConfigurationProvider.swift (ShieldConfigurationDataSource) für iOS, damit blockierte Apps ein ruhiges, erklärendes FokusZone-Sperrschild anzeigen.' },
-            { step: 18, layer: 'ext', layerLabel: 'App Extensions', path: 'DeviceActivityMonitorExtension/FokusDeviceActivityMonitor.swift', desc: 'Überwacht Zeitintervalle & 50-Minuten-QR-Ablauf im Hintergrund', prompt: 'Schreibe FokusDeviceActivityMonitor.swift (DeviceActivityMonitor) zur Hintergrund-Überwachung von Zeitplänen und Ablaufzeiten.' },
-            { step: 19, layer: 'ext', layerLabel: 'App Extensions', path: 'FokusZoneWidget/FokusStatusWidget.swift', desc: 'Ruhiges Home- & Sperrbildschirm-Widget mit aktivem Zonen-Status & Notruf-Link', prompt: 'Schreibe FokusStatusWidget.swift mit WidgetKit für ein reizarmes Home- und Sperrbildschirm-Widget, das die aktive Fokus-Zone anzeigt.' },
-            { step: 20, layer: 'ui', layerLabel: 'Schicht 1 • SwiftUI', path: 'FokusZone/UI/Theme/FokusTheme.swift', desc: 'Ruhiges Glassmorphism-Designsystem für Hell- und Dunkelmodus in SwiftUI', prompt: 'Schreibe FokusTheme.swift in SwiftUI mit ruhigen Farb-Tokens, Typografie und Karten-Modifiers für FokusZone iOS.' },
-            { step: 21, layer: 'ui', layerLabel: 'Schicht 1 • SwiftUI', path: 'FokusZone/UI/Home/HomeDashboardView.swift & SelfControlTimerView.swift', desc: 'Fokus-Dashboard, Notruf-Schnellwahl (tel://112) & 10-Minuten-Self-Control-Timer', prompt: 'Schreibe HomeDashboardView.swift und SelfControlTimerView.swift in SwiftUI inklusive Notruf-Button und 10-Minuten-Countdown mit scenePhase-Reset bei .background.' },
-            { step: 22, layer: 'ui', layerLabel: 'Schicht 1 • SwiftUI', path: 'FokusZone/UI/Zones/ZoneListView.swift, ZoneEditorView.swift & SetupParentPinSheet.swift', desc: 'Zonen-Editor mit GPS-Fix, WLAN-SSID, Eltern-PIN & Apple FamilyActivityPicker', prompt: 'Schreibe SetupParentPinSheet.swift, ZoneEditorView.swift (inklusive FamilyActivityPicker zur Auswahl der zu sperrenden/erlaubten Apps) und ZoneListView.swift in SwiftUI.' },
-            { step: 23, layer: 'ui', layerLabel: 'Schicht 1 • SwiftUI', path: 'FokusZone/UI/QR/TeacherQrScannerView.swift & FokusZoneApp.swift', desc: 'Offline-QR-Scanner (AVFoundation), Selbsttest & @main FokusZoneApp Einstiegspunkt', prompt: 'Schreibe TeacherQrScannerView.swift (AVFoundation Kamera-Scanner), OfflinePrivacySelfCheck.swift und FokusZoneApp.swift (@main) für at.fokuszone.ios.' },
-            { step: 24, layer: 'test', layerLabel: 'XCTest Unit-Tests', path: 'FokusZoneTests/*Tests.swift', desc: 'XCTest-Suite für PIN-Cooldown, Offline-QR-Parser & Zonen-Koordinator', prompt: 'Schreibe die XCTest-Dateien PinSecurityManagerTests.swift, TeacherQrParserTests.swift und ZoneTriggerCoordinatorTests.swift für FokusZone iOS.' }
+            { step: 1, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Info.plist', path: 'FokusZone/Info.plist', desc: 'Berechtigungstexte für FokusZone+ (Standort Always/WhenInUse, Kamera QR-Code & Face ID)', prompt: 'Erstelle die Info.plist-Einträge für FokusZone+ iOS (at.fokuszone.ios) mit deutschen (Österreich) Erklärungstexten für NSLocationAlwaysAndWhenInUseUsageDescription, NSLocationWhenInUseUsageDescription, NSCameraUsageDescription und NSFaceIDUsageDescription.' },
+            { step: 2, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • Entitlements', path: 'FokusZone/FokusZone.entitlements', desc: 'FamilyControls, Access WiFi Information & App Group (group.at.fokuszone.ios)', prompt: 'Erstelle FokusZone.entitlements für FokusZone+ in Xcode mit com.apple.developer.family-controls, com.apple.developer.networking.wifi-info und com.apple.security.application-groups (group.at.fokuszone.ios).' },
+            { step: 3, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • App Group', path: 'FokusZone/Shared/AppGroupConfig.swift', desc: 'Gemeinsame App-Group-Konstanten & UserDefaults für Extensions', prompt: 'Schreibe AppGroupConfig.swift im Ordner Shared/ für FokusZone+ (group.at.fokuszone.ios) zur lokalen Kommunikation zwischen Haupt-App, ShieldConfigurationExtension und DeviceActivityMonitorExtension.' },
+            { step: 4, projectPhase: 1, layer: 'phase1', layerLabel: 'Phase 1 • App Group', path: 'FokusZone/Shared/SharedShieldState.swift', desc: 'Codable-Status für aktive Zonen, Schul-Modus & temporäre QR-Ausnahmen', prompt: 'Schreibe SharedShieldState.swift im Ordner Shared/ als Codable-Datenmodell für den lokalen Austausch des FokusZone+-Status über die App Group.' },
+            { step: 5, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • SwiftData', path: 'FokusZone/Data/Models/FocusZoneModel.swift', desc: 'SwiftData @Model für FokusZone+-Zonen (GPS, Radius, WLAN-SSID, Schul-Modus, App-Tokens)', prompt: 'Schreibe FocusZoneModel.swift als SwiftData @Model für FokusZone+ iOS (id, name, latitude, longitude, radiusMeters, wifiSsid, isSchoolMode, isEnabled, encodedFamilyActivitySelection).' },
+            { step: 6, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • SwiftData', path: 'FokusZone/Data/Models/TemporaryQrGrantModel.swift', desc: 'SwiftData @Model für 50-Minuten-Unterrichtsfreigaben', prompt: 'Schreibe TemporaryQrGrantModel.swift als SwiftData @Model zur lokalen Speicherung temporärer 50-Minuten-QR-Freigaben in FokusZone+.' },
+            { step: 7, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Keychain', path: 'FokusZone/Data/Security/KeychainVaultManager.swift', desc: 'Sichere lokale Speicherung in der iOS Keychain (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly)', prompt: 'Schreibe KeychainVaultManager.swift in Swift für das sichere Speichern von PIN-Hash, Salt, Fehlversuchszähler und Pausen-Zeitstempeln in der iOS Keychain für FokusZone+.' },
+            { step: 8, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Keychain', path: 'FokusZone/Data/Security/PinSecurityManager.swift', desc: 'CryptoKit Salted SHA-256 PIN-Prüfung & 5-Minuten-Cooldown nach 3 Fehlversuchen', prompt: 'Schreibe PinSecurityManager.swift in Swift mit CryptoKit (SHA256 + Zufalls-Salt) für die 4-stellige Eltern-PIN inklusive 5-Minuten-Sperre nach 3 Fehlversuchen in FokusZone+.' },
+            { step: 9, projectPhase: 2, layer: 'phase2', layerLabel: 'Phase 2 • Keychain', path: 'FokusZone/Data/Security/ParentAdminWindowManager.swift', desc: '15-Minuten-Admin-Fenster nach erfolgreicher Eltern-PIN-Eingabe', prompt: 'Schreibe ParentAdminWindowManager.swift als @Observable-Klasse für das 15-minütige Eltern-Admin-Fenster nach PIN-Bestätigung in FokusZone+.' },
+            { step: 10, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'FokusZone/Domain/AustrianEduPresets.swift', desc: 'Österreichische Schul- & Uni-Vorlagen (WebUntis, GeoGebra, Moodle, ÖBB Scotty)', prompt: 'Schreibe AustrianEduPresets.swift mit vordefinierten Zonen-Vorlagen für österreichische Schulen (Unterstufe/Oberstufe) und Universitäten für FokusZone+.' },
+            { step: 11, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'FokusZone/Domain/TeacherQrParser.swift', desc: 'Offline-Validierung von Lehrer-QR-Codes (fokuszone_grant_v1)', prompt: 'Schreibe TeacherQrParser.swift zur lokalen Prüfung von Offline-Lehrer-QR-Codes (fokuszone_grant_v1) in FokusZone+.' },
+            { step: 12, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'FokusZone/Domain/ScreenTimeShieldManager.swift', desc: 'Steuert ManagedSettingsStore.shield (Apps & Kategorien abschirmen / Ausnahmen setzen)', prompt: 'Schreibe ScreenTimeShieldManager.swift in Swift auf Basis von ManagedSettingsStore, um in FokusZone+ ablenkende Apps abzuschirmen und Lern-Apps sowie Notrufe auszunehmen.' },
+            { step: 13, projectPhase: 3, layer: 'phase3', layerLabel: 'Phase 3 • Domäne', path: 'FokusZone/Domain/FokusStateCoordinator.swift', desc: '@Observable Single Source of Truth (GPS + WLAN + QR + Pause + FokusZone+)', prompt: 'Schreibe FokusStateCoordinator.swift als zentrale @Observable-Steuerzentrale für FokusZone+, die GPS-Zonen, WLAN-Zonen, QR-Freigaben und Pausen zusammenführt.' },
+            { step: 14, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'FokusZone/Services/FamilyControlsAuthManager.swift', desc: 'Verwaltet AuthorizationCenter.shared.requestAuthorization (.individual / .child)', prompt: 'Schreibe FamilyControlsAuthManager.swift in Swift zur Prüfung und Anforderung der FamilyControls-Systemberechtigung für FokusZone+.' },
+            { step: 15, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'FokusZone/Services/LocationGeofenceManager.swift', desc: 'CLLocationManager & CLCircularRegion Überwachung (didEnterRegion / didExitRegion)', prompt: 'Schreibe LocationGeofenceManager.swift auf Basis von CLLocationManager und CLCircularRegion zur stromsparenden Überwachung definierter FokusZone+-Geofences.' },
+            { step: 16, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Systemdienste', path: 'FokusZone/Services/WifiZoneMonitor.swift', desc: 'Indoor-WLAN-Trigger über NEHotspotNetwork.fetchCurrent & NWPathMonitor', prompt: 'Schreibe WifiZoneMonitor.swift in Swift mit NWPathMonitor und NEHotspotNetwork.fetchCurrent, um das Verbinden mit einem gespeicherten Schul- oder Uni-WLAN lokal zu erkennen.' },
+            { step: 17, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Extension', path: 'ShieldConfigurationExtension/FokusShieldConfigurationProvider.swift', desc: 'Gestaltet das ruhige FokusZone+-Sperrschild auf abgeschirmten iPhone-Apps', prompt: 'Schreibe FokusShieldConfigurationProvider.swift (ShieldConfigurationDataSource) für FokusZone+, damit blockierte Apps ein ruhiges Sperrschild anzeigen.' },
+            { step: 18, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Extension', path: 'DeviceActivityMonitorExtension/FokusDeviceActivityMonitor.swift', desc: 'Überwacht Zeitintervalle & 50-Minuten-QR-Ablauf im Hintergrund', prompt: 'Schreibe FokusDeviceActivityMonitor.swift (DeviceActivityMonitor) zur Hintergrund-Überwachung von Zeitplänen und Ablaufzeiten in FokusZone+.' },
+            { step: 19, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • Extension', path: 'FokusZoneWidget/FokusStatusWidget.swift', desc: 'Ruhiges Home- & Sperrbildschirm-Widget mit aktivem FokusZone+-Status', prompt: 'Schreibe FokusStatusWidget.swift mit WidgetKit für ein reizarmes Home- und Sperrbildschirm-Widget für FokusZone+.' },
+            { step: 20, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • SwiftUI', path: 'FokusZone/UI/Theme/FokusTheme.swift', desc: 'Ruhiges Glassmorphism-Designsystem für Hell- und Dunkelmodus in SwiftUI', prompt: 'Schreibe FokusTheme.swift in SwiftUI mit ruhigen Farb-Tokens, Typografie und Karten-Modifiers für FokusZone+ iOS.' },
+            { step: 21, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • SwiftUI', path: 'FokusZone/UI/Home/HomeDashboardView.swift & SelfControlTimerView.swift', desc: 'FokusZone+-Dashboard, Notruf-Schnellwahl (tel://112) & 10-Minuten-Self-Control-Timer', prompt: 'Schreibe HomeDashboardView.swift und SelfControlTimerView.swift in SwiftUI für FokusZone+ inklusive Notruf-Button und 10-Minuten-Countdown mit scenePhase-Reset bei .background.' },
+            { step: 22, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • SwiftUI', path: 'FokusZone/UI/Zones/ZoneListView.swift, ZoneEditorView.swift & SetupParentPinSheet.swift', desc: 'Zonen-Editor mit GPS-Fix, WLAN-SSID, Eltern-PIN & Apple FamilyActivityPicker', prompt: 'Schreibe SetupParentPinSheet.swift, ZoneEditorView.swift (inklusive FamilyActivityPicker zur Auswahl der zu sperrenden/erlaubten Apps) und ZoneListView.swift in SwiftUI für FokusZone+.' },
+            { step: 23, projectPhase: 4, layer: 'phase4', layerLabel: 'Phase 4 • SwiftUI & App', path: 'FokusZone/UI/QR/TeacherQrScannerView.swift & FokusZoneApp.swift', desc: 'Offline-QR-Scanner (AVFoundation), Selbsttest & @main FokusZoneApp Einstiegspunkt', prompt: 'Schreibe TeacherQrScannerView.swift (AVFoundation Kamera-Scanner), OfflinePrivacySelfCheck.swift und FokusZoneApp.swift (@main) für FokusZone+ (at.fokuszone.ios).' },
+            { step: 24, projectPhase: 5, layer: 'phase5', layerLabel: 'Phase 5 • XCTest', path: 'FokusZoneTests/*Tests.swift', desc: 'XCTest-Suite für PIN-Cooldown, Offline-QR-Parser & Zonen-Koordinator', prompt: 'Schreibe die XCTest-Dateien PinSecurityManagerTests.swift, TeacherQrParserTests.swift und ZoneTriggerCoordinatorTests.swift für FokusZone+ iOS.' }
           ],
+          workbench: {
+            heading: 'Werkbank: FokusZone+ iOS / iPhone Arbeitsumgebung & Einrichtung',
+            lead: 'Schritt-für-Schritt-Anleitung für Programme, Apple-Konten, Entitlements, App Groups, Code-Einrichtung und App Store Connect inklusive direkter Links.',
+            steps: [
+              {
+                stepLabel: 'Schritt 1 • Konten & Apple Developer Portal',
+                title: 'Apple ID, Apple Developer Program & FamilyControls Entitlement beantragen',
+                desc: 'Richte deinen Apple Developer Account ein und beantrage die notwendigen Berechtigungen für die Screen Time API (<code>FamilyControls</code>) sowie Wi-Fi-Informationen.',
+                items: [
+                  '<strong>Apple Developer Program:</strong> Voraussetzung für echte iPhone-Tests mit <code>FamilyControls</code>, TestFlight und Veröffentlichungen in App Store Connect.',
+                  '<strong>FamilyControls Entitlement:</strong> Im Developer Portal beantragen und nach Freigabe das Signing-Profil in Xcode aktualisieren.',
+                  '<strong>App ID &amp; App Group:</strong> Haupt-App (<code>at.fokuszone.ios</code>), Extensions und die gemeinsame App Group (<code>group.at.fokuszone.ios</code>) anlegen.'
+                ],
+                links: [
+                  { label: 'Apple Developer Portal', url: 'https://developer.apple.com' },
+                  { label: 'App Store Connect', url: 'https://appstoreconnect.apple.com' },
+                  { label: 'FamilyControls Doku', url: 'https://developer.apple.com/documentation/familycontrols' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 2 • Programme & Mac/Xcode-Setup',
+                title: 'Xcode auf dem Mac installieren & echtes iPhone für Tests verbinden',
+                desc: 'Installiere die aktuelle Xcode-Version über den Mac App Store und aktiviere den Entwicklermodus auf deinem Test-iPhone.',
+                items: [
+                  '<strong>Xcode &amp; iOS SDK:</strong> Aktuelles Xcode installieren und den iOS-Simulator sowie dein physisches iPhone (iOS 17+) einrichten.',
+                  '<strong>Wichtiger Praxis-Hinweis:</strong> <code>FamilyControls</code> und <code>ManagedSettings</code> lassen sich zuverlässig nur auf einem echten iPhone testen, nicht allein im Simulator.',
+                  '<strong>Entwicklermodus (iPhone):</strong> Unter <em>Einstellungen &rarr; Datenschutz &amp; Sicherheit &rarr; Entwicklermodus</em> aktivieren und das iPhone neu starten.'
+                ],
+                links: [
+                  { label: 'Xcode Übersicht', url: 'https://developer.apple.com/xcode/' },
+                  { label: 'ManagedSettings Doku', url: 'https://developer.apple.com/documentation/managedsettings' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 3 • Targets, Entitlements & Code-Einrichtung',
+                title: 'Haupt-Target, Extensions, SwiftData & Keychain in Code einrichten',
+                desc: 'Lege in Xcode neben dem Haupt-Target die drei Extensions (<code>ShieldConfigurationExtension</code>, <code>DeviceActivityMonitorExtension</code>, <code>FokusZoneWidget</code>) an.',
+                items: [
+                  '<strong>Entitlements &amp; Info.plist:</strong> <code>com.apple.developer.family-controls</code>, <code>com.apple.developer.networking.wifi-info</code> und die App Group setzen; deutsche Berechtigungstexte in <code>Info.plist</code> pflegen.',
+                  '<strong>Geteilter Zustand:</strong> Über <code>AppGroupConfig</code> und <code>SharedShieldState</code> tauschen Haupt-App und Extensions lokale FokusZone+-Zustände aus.',
+                  '<strong>Lokaler Tresor:</strong> Zonen und QR-Freigaben in SwiftData speichern; PIN-Hash und Salt mit <code>CryptoKit</code> in der iOS Keychain absichern.'
+                ],
+                links: [
+                  { label: 'SwiftData Doku', url: 'https://developer.apple.com/documentation/swiftdata' },
+                  { label: 'Core Location Doku', url: 'https://developer.apple.com/documentation/corelocation' },
+                  { label: 'WidgetKit Doku', url: 'https://developer.apple.com/documentation/widgetkit' }
+                ]
+              },
+              {
+                stepLabel: 'Schritt 4 • TestFlight & App Store Connect',
+                title: 'TestFlight-Beta starten, Datenschutz-Label ausfüllen & App Review vorbereiten',
+                desc: 'Verteile FokusZone+ zunächst über TestFlight an Testpersonen und bereite die App-Store-Einreichung in App Store Connect vor.',
+                items: [
+                  '<strong>App Privacy:</strong> Im App Store Connect angeben, dass keine Daten an externe Server übertragen werden (100 % lokale Verarbeitung).',
+                  '<strong>App Review Video:</strong> Kurzes Video aufnehmen, das Autorisierung, Zonen-/WLAN-Auslösung, Sperrschild und Notruf-/Lern-App-Ausnahmen zeigt.',
+                  '<strong>Store-Assets:</strong> Titel, Untertitel, Beschreibung und die 6 Screenshots (1080 × 1920 px) aus dem Tab <em>APP-Store</em> nutzen.'
+                ],
+                links: [
+                  { label: 'TestFlight Hilfe', url: 'https://developer.apple.com/testflight/' },
+                  { label: 'App Privacy Doku', url: 'https://developer.apple.com/app-store/app-privacy-details/' }
+                ]
+              }
+            ]
+          },
           appStoreHtml: `
-            <h2 id="app-store-connect-heading">App Store Connect Texte &amp; Angaben (Apple / iPhone)</h2>
-            <p class="section-lead">Optimiert für den Apple App Store (iOS) – inklusive klarer Erklärung der Bildschirmzeit-Integration (Screen Time API) und 100 % lokaler Datenhaltung.</p>
+            <h2 id="app-store-connect-heading">App Store Connect Texte &amp; Angaben für FokusZone+ (Apple / iPhone)</h2>
+            <p class="section-lead">Optimiert für den Apple App Store (iOS) – inklusive klarer Erklärung der Bildschirmzeit-Integration (Screen Time API) und 100 % lokaler Datenhaltung für FokusZone+.</p>
             <div class="copy-block">
               <div class="copy-header">
-                <span class="copy-title">App-Name (25 von max. 30 Zeichen)</span>
+                <span class="copy-title">App-Name (28 von max. 30 Zeichen)</span>
                 <button type="button" class="copy-btn" data-target="ios-title">Kopieren</button>
               </div>
-              <div class="copy-content store-text" id="ios-title">FokusZone: Ort-Fokus-Planer</div>
+              <div class="copy-content store-text" id="ios-title">FokusZone+: Ort-Fokus-Planer</div>
             </div>
             <div class="copy-block">
               <div class="copy-header">
-                <span class="copy-title">Untertitel (29 von max. 30 Zeichen)</span>
+                <span class="copy-title">Untertitel (28 von max. 30 Zeichen)</span>
                 <button type="button" class="copy-btn" data-target="ios-short">Kopieren</button>
               </div>
-              <div class="copy-content store-text" id="ios-short">Schule, Uni &amp; Büro ablenkungsfrei</div>
+              <div class="copy-content store-text" id="ios-short">Fokus für Schule, Uni &amp; Büro</div>
             </div>
             <div class="copy-block">
               <div class="copy-header">
@@ -1695,75 +2042,56 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
                 <button type="button" class="copy-btn" data-target="ios-full">Volltext kopieren</button>
               </div>
               <div class="copy-content store-text" id="ios-full">Konzentration auf Knopfdruck – automatisch gesteuert durch deinen Aufenthaltsort.
-FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in Kombination mit intelligenten Orts- und WLAN-Zonen, um ablenkende Apps in der Schule, im Hörsaal oder im Büro zuverlässig auszublenden.
+FokusZone+ nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in Kombination mit intelligenten Orts- und WLAN-Zonen, um ablenkende Apps in der Schule, im Hörsaal oder im Büro zuverlässig auszublenden.
 Ideal für Schulen, Eltern und Unterricht (Österreich-Edition)
 - Automatischer Schul-Modus: Sobald das iPhone das Schulgelände oder Schul-WLAN erkennt, werden ablenkende Social-Media- und Spiele-Apps abgeschirmt. Lern-Apps (z. B. GeoGebra, WebUntis, Wörterbücher) und Notrufe (112, 122, 133, 144) bleiben jederzeit verfügbar.
 - Eltern-PIN-Schutz: Einstellungen lassen sich per 4-stelliger Eltern-PIN vor vorzeitigem Abschalten schützen.
 - Unterrichtsfreigabe ohne Internet: Lehrkräfte können per lokalem QR-Code benötigte Lern-Apps für eine Unterrichtsstunde (50 Minuten) freischalten.
 Für Studierende und Berufstätige
-- Fokus-Zonen für Bibliothek & Büro: Stoppe Reflex-Scrollen mit einer bewussten 10-Minuten-Wartezeit-Hürde.
+- FokusZone+-Zonen für Bibliothek & Büro: Stoppe Reflex-Scrollen mit einer bewussten 10-Minuten-Wartezeit-Hürde.
 100 % Datenschutz – Lokal auf deinem iPhone
-- Keine Server, keine Cloud-Profile, kein Tracking: Alle Standort- und WLAN-Regeln bleiben ausschließlich lokal auf deinem iPhone gespeichert.</div>
+- Keine Server, kein Tracking: Alle Standort- und WLAN-Regeln bleiben ausschließlich lokal auf deinem iPhone gespeichert.</div>
             </div>`,
           phases: {
             1: {
-              title: 'Anforderungsanalyse & MVP-Scope (Apple / iPhone)',
-              lead: 'Klärung der Apple-spezifischen Rahmenbedingungen (Screen Time API / FamilyControls) und Festlegung des V1.0-Funktionsumfangs.',
+              title: 'Anforderungsanalyse & MVP-Scope für FokusZone+ (Apple / iPhone)',
+              lead: 'Klärung der Apple-spezifischen Rahmenbedingungen (Screen Time API / FamilyControls) und Festlegung des FokusZone+ V1.0-Funktionsumfangs.',
               c1Title: 'iOS MVP-Fokus',
-              c1Body: 'Auf dem iPhone bildet die Kombination aus CoreLocation-Geofencing, WLAN-SSID und ManagedSettingsStore.shield das Fundament von Version 1.0.',
-              c2Items: ['Apple Developer Account & FamilyControls-Freigabe.', 'Entscheidung: zuerst Individual-Modus (Studierende) oder Child/Eltern-PIN-Modus.', 'Ziel-iOS: iOS 17.0 bis iOS 20.'],
-              prompts: [
-                { title: 'Prompt 1A: iOS MVP-Scope festlegen', text: 'Wir sind in Phase 1 für FokusZone iOS (Swift & SwiftUI). Hilf mir bitte, den MVP-Umfang für Version 1.0 auf Basis von FamilyControls, ManagedSettings und CoreLocation klar abzugrenzen.' },
-                { title: 'Prompt 1B: FamilyControls Antrag vorbereiten', text: 'Welche Angaben benötigt Apple beim Beantragen des com.apple.developer.family-controls Entitlements für eine Bildungs- und Fokus-App in Österreich?' }
-              ]
+              c1Body: 'Auf dem iPhone bildet die Kombination aus CoreLocation-Geofencing, WLAN-SSID und ManagedSettingsStore.shield das Fundament von FokusZone+ Version 1.0.',
+              c2Items: ['Apple Developer Account & FamilyControls-Freigabe.', 'Entscheidung: zuerst Individual-Modus (Studierende) oder Child/Eltern-PIN-Modus.', 'Ziel-iOS: iOS 17.0 und neuer.']
             },
             2: {
-              title: 'UI/UX-Design & Nutzerabläufe (SwiftUI)',
-              lead: 'Gestaltung des ruhigen SwiftUI-Dashboards, des Apple FamilyActivityPickers und des eigenen FokusZone-Sperrschilds.',
+              title: 'UI/UX-Design & Nutzerabläufe für FokusZone+ (SwiftUI)',
+              lead: 'Gestaltung des ruhigen SwiftUI-Dashboards, des Apple FamilyActivityPickers und des eigenen FokusZone+-Sperrschilds.',
               c1Title: 'iOS Nutzerführung',
-              c1Body: 'Da iOS den Homescreen nicht ersetzt, führen ein klares Fokus-Dashboard, ein Home-Screen-Widget und ein ruhiges Shield-Overlay durch den Schultag.',
-              c2Items: ['SwiftUI Dashboard mit aktiver Zone & Notruf-Link.', 'Apple FamilyActivityPicker für App-Auswahl.', 'Eigenes ShieldConfiguration-Sperrschild.'],
-              prompts: [
-                { title: 'Prompt 2A: SwiftUI Screens & Widget entwerfen', text: 'Entwirf die Struktur der SwiftUI-Views (HomeDashboardView, ZoneEditorView mit FamilyActivityPicker, TeacherQrScannerView) sowie des FokusStatusWidgets.' },
-                { title: 'Prompt 2B: Offline-QR-Flow auf dem iPhone', text: 'Wie gestalten wir den Offline-Scan eines Lehrer-QR-Codes (50-Minuten-Freigabe) in SwiftUI, sodass die entsprechende App sofort über ManagedSettingsStore freigegeben wird?' }
-              ]
+              c1Body: 'Da iOS den Homescreen nicht ersetzt, führen ein klares FokusZone+-Dashboard, ein Home-Screen-Widget und ein ruhiges Shield-Overlay durch den Schultag.',
+              c2Items: ['SwiftUI Dashboard mit aktiver Zone & Notruf-Link.', 'Apple FamilyActivityPicker für App-Auswahl.', 'Eigenes ShieldConfiguration-Sperrschild.']
             },
             3: {
-              title: 'Software-Architektur & Xcode-Setup',
+              title: 'Software-Architektur & Xcode-Setup (FokusZone+)',
               lead: 'Anlegen des Xcode-Projekts inklusive App Group und den drei Extensions (ShieldConfiguration, DeviceActivityMonitor, WidgetKit).',
               c1Title: 'App Group & Extensions',
-              c1Body: 'Über group.at.fokuszone.ios teilen Haupt-App und Extensions den lokalen Fokus-Status in Echtzeit – komplett ohne Netzwerkzugriff.',
-              c2Items: ['SwiftData & iOS Keychain (CryptoKit SHA-256).', 'App Group für Haupt-App & Extensions.', 'CoreLocation & NEHotspotNetwork.'],
-              prompts: [
-                { title: 'Prompt 3A: Xcode Targets & Entitlements einrichten', text: 'Erkläre mir Schritt für Schritt, wie ich das Xcode-Projekt FokusZone-iOS mit den Targets Haupt-App, ShieldConfigurationExtension, DeviceActivityMonitorExtension und WidgetKit sowie der App Group einrichte.' },
-                { title: 'Prompt 3B: SwiftData & Keychain planen', text: 'Erstelle die Datenmodelle FocusZoneModel und TemporaryQrGrantModel in SwiftData sowie den KeychainVaultManager für die Eltern-PIN.' }
-              ]
+              c1Body: 'Über group.at.fokuszone.ios teilen Haupt-App und Extensions den lokalen FokusZone+-Status in Echtzeit – komplett ohne Server-Übertragung.',
+              c2Items: ['SwiftData & iOS Keychain (CryptoKit SHA-256).', 'App Group für Haupt-App & Extensions.', 'CoreLocation & NEHotspotNetwork.']
             },
             4: {
-              title: 'Schritt-für-Schritt-Programmierung (Swift & SwiftUI)',
+              title: 'Schritt-für-Schritt-Programmierung (FokusZone+ Swift & SwiftUI)',
               lead: 'Implementierung von CoreLocation-Geofencing, WLAN-Erkennung, ManagedSettingsStore-Abschirmung und SwiftUI-Oberfläche.',
               c1Title: 'Die 4 Swift-Module',
               c1Body: 'Modul A (Keychain & SwiftData), Modul B (Geofencing + WLAN-SSID), Modul C (ScreenTimeShieldManager & Shield-Extension) und Modul D (SwiftUI Dashboard & QR-Scanner).',
-              c2Items: ['Tests auf echtem iPhone (FamilyControls läuft nicht im Simulator).', 'Notruf-Ausnahme immer aktiv.', 'scenePhase-Reset beim 10-Minuten-Timer.'],
-              prompts: [
-                { title: 'Prompt 4A: ScreenTimeShieldManager schreiben', text: 'Schreibe ScreenTimeShieldManager.swift in Swift, der auf Basis von FamilyActivitySelection ablenkende Apps über ManagedSettingsStore.shield sperrt.' },
-                { title: 'Prompt 4B: CoreLocation & WLAN-Trigger kombinieren', text: 'Implementiere LocationGeofenceManager.swift und WifiZoneMonitor.swift (NEHotspotNetwork) für zuverlässige Schul- und Bibliotheks-Erkennung.' }
-              ]
+              c2Items: ['Tests auf echtem iPhone (FamilyControls läuft nicht im Simulator).', 'Notruf-Ausnahme immer aktiv.', 'scenePhase-Reset beim 10-Minuten-Timer.']
             },
             5: {
-              title: 'TestFlight & App Store Connect Release',
-              lead: 'Praxistests über TestFlight auf echten iPhones und Vorbereitung der App-Store-Prüfung.',
+              title: 'TestFlight & App Store Connect Release (FokusZone+)',
+              lead: 'Praxistests über TestFlight auf echten iPhones und Vorbereitung der App-Store-Prüfung für FokusZone+.',
               c1Title: 'App Review & Privacy',
               c1Body: 'Nachweis gegenüber Apple App Review, dass alle Standort- und Bildschirmzeit-Daten ausschließlich lokal auf dem iPhone verarbeitet werden.',
-              c2Items: ['TestFlight-Test mit Eltern & Studierenden.', 'App Privacy Label: „Data Not Collected“.', 'Kurzes Review-Video für FamilyControls & Location.'],
-              prompts: [
-                { title: 'Prompt 5A: DSGVO & App Privacy Angaben', text: 'Erstelle die DSGVO-Datenschutzerklärung für FokusZone iOS sowie die exakten Antworten für das App Store Connect Privacy-Formular (100 % lokal).' },
-                { title: 'Prompt 5B: App Store Review-Leitfaden', text: 'Erstelle eine Checkliste für das Einreichen in App Store Connect inklusive Skript für das Demo-Video der Screen Time API und Geofencing-Funktion.' }
-              ]
+              c2Items: ['TestFlight-Test mit Eltern & Studierenden.', 'App Privacy Label: „Data Not Collected“.', 'Kurzes Review-Video für FamilyControls & Location.']
             }
           }
         }
       };
+
       // 4. RENDERING DER AKTIVEN PLATTFORM
       let currentPlatform = safeGetItem('fokuszone-platform') === 'ios' ? 'ios' : 'android';
       let activeLayerFilter = 'all';
@@ -1771,6 +2099,7 @@ Für Studierende und Berufstätige
       const btnIos = document.getElementById('btn-platform-ios');
       const heroBadge = document.getElementById('hero-platform-badge');
       const heroSubtitle = document.getElementById('hero-subtitle');
+
       function bindDynamicCopyButtons(rootEl) {
         rootEl.querySelectorAll('.copy-btn[data-target]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1781,6 +2110,8 @@ Für Studierende und Berufstätige
           });
         });
       }
+
+      // 5. PHASEN 1-5 OHNE KOPIERBARE PROMPTS RENDERN
       function renderPhases(data) {
         for (let i = 1; i <= 5; i++) {
           const p = data.phases[i];
@@ -1789,22 +2120,11 @@ Für Studierende und Berufstätige
           const prevLabel = i === 1 ? 'Zurück zu Menü' : 'Zurück zu Phase ' + (i - 1);
           const nextTarget = i === 5 ? 'roadmap' : 'phase' + (i + 1);
           const nextLabel = i === 5 ? 'Zurück zu Menü' : 'Weiter zu Phase ' + (i + 1);
-          const promptsHtml = p.prompts.map(function (pr, idx) {
-            const pid = 'phase-' + currentPlatform + '-' + i + '-p' + idx;
-            return `
-              <div class="copy-block">
-                <div class="copy-header">
-                  <span class="copy-title">${escapeHtml(pr.title)}</span>
-                  <button type="button" class="copy-btn" data-target="${pid}">Prompt kopieren</button>
-                </div>
-                <div class="copy-content" id="${pid}">${escapeHtml(pr.text)}</div>
-              </div>`;
-          }).join('');
           const itemsHtml = p.c2Items.map(function (li) {
             return '<li>' + escapeHtml(li) + '</li>';
           }).join('');
           container.innerHTML = `
-            <span class="time-pill">Entwicklungsphase ${i} von 5</span>
+            <span class="time-pill">Entwicklungsphase ${i} von 5 • FokusZone+</span>
             <h2>${escapeHtml(p.title)}</h2>
             <p class="section-lead">${escapeHtml(p.lead)}</p>
             <div class="grid-2">
@@ -1817,13 +2137,10 @@ Für Studierende und Berufstätige
                 <ul class="clean-list">${itemsHtml}</ul>
               </div>
             </div>
-            <h3 style="margin-top: 22px;">Kopierbare Prompts für deinen KI-Assistenten</h3>
-            ${promptsHtml}
             <div class="phase-nav-footer">
               <button type="button" class="step-btn" data-goto="${prevTarget}" data-scroll-target="${i === 1 ? 'project-navigation' : ''}">${prevLabel}</button>
               <button type="button" class="step-btn" data-goto="${nextTarget}" data-scroll-target="${i === 5 ? 'project-navigation' : ''}">${nextLabel}</button>
             </div>`;
-          bindDynamicCopyButtons(container);
           container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
             btn.addEventListener('click', function () {
               activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target'));
@@ -1831,12 +2148,15 @@ Für Studierende und Berufstätige
           });
         }
       }
+
+      // 6. BAU-CHECKLISTE NACH PROJEKTPHASEN UNTERTEILT RENDERN
       function renderChecklist(data) {
         const completedSteps = new Set(JSON.parse(safeGetItem(data.storageKey) || '[]'));
         const filterContainer = document.getElementById('layer-filter-pills');
         const listContainer = document.getElementById('file-checklist-container');
         const progressText = document.getElementById('checklist-progress-text');
         const progressFill = document.getElementById('checklist-progress-fill');
+
         function saveSteps() {
           safeSetItem(data.storageKey, JSON.stringify(Array.from(completedSteps)));
         }
@@ -1847,6 +2167,7 @@ Für Studierende und Berufstätige
           progressText.textContent = 'Fortschritt: ' + done + ' von ' + total + ' Schritten erledigt (' + pct + ' %)';
           progressFill.style.width = pct + '%';
         }
+
         filterContainer.innerHTML = '';
         data.filters.forEach(function (f) {
           const count = f.key === 'all'
@@ -1862,79 +2183,124 @@ Für Studierende und Berufstätige
           });
           filterContainer.appendChild(pill);
         });
+
         listContainer.innerHTML = '';
-        const visibleFiles = activeLayerFilter === 'all'
-          ? data.files
-          : data.files.filter(function (item) { return item.layer === activeLayerFilter; });
-        visibleFiles.forEach(function (item) {
-          const isDone = completedSteps.has(item.step);
-          const card = document.createElement('div');
-          card.className = 'file-item' + (isDone ? ' is-done' : '');
-          const header = document.createElement('div');
-          header.className = 'file-item-header';
-          const left = document.createElement('div');
-          left.className = 'file-item-left';
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.className = 'file-checkbox';
-          cb.checked = isDone;
-          cb.addEventListener('change', function () {
-            if (cb.checked) {
-              completedSteps.add(item.step);
-              card.classList.add('is-done');
-            } else {
-              completedSteps.delete(item.step);
-              card.classList.remove('is-done');
-            }
-            saveSteps();
-            updateProgress();
+        const visiblePhases = activeLayerFilter === 'all'
+          ? PROJECT_PHASES_META
+          : PROJECT_PHASES_META.filter(function (pm) { return 'phase' + pm.phaseNum === activeLayerFilter; });
+
+        visiblePhases.forEach(function (pm) {
+          const phaseFiles = data.files.filter(function (item) { return item.projectPhase === pm.phaseNum; });
+          if (phaseFiles.length === 0) return;
+
+          const doneInPhase = phaseFiles.filter(function (item) { return completedSteps.has(item.step); }).length;
+          const groupEl = document.createElement('div');
+          groupEl.className = 'checklist-phase-group';
+
+          const groupHeader = document.createElement('div');
+          groupHeader.className = 'checklist-phase-header';
+          groupHeader.innerHTML = `
+            <div>
+              <div class="checklist-phase-title">${escapeHtml(pm.title)}</div>
+              <div class="checklist-phase-desc">${escapeHtml(pm.desc)}</div>
+            </div>
+            <span class="checklist-phase-count">${doneInPhase} / ${phaseFiles.length} erledigt</span>
+          `;
+
+          const phaseListEl = document.createElement('div');
+          phaseListEl.className = 'file-checklist-list';
+
+          phaseFiles.forEach(function (item) {
+            const isDone = completedSteps.has(item.step);
+            const card = document.createElement('div');
+            card.className = 'file-item' + (isDone ? ' is-done' : '');
+
+            const header = document.createElement('div');
+            header.className = 'file-item-header';
+
+            const left = document.createElement('div');
+            left.className = 'file-item-left';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = 'file-checkbox';
+            cb.checked = isDone;
+            cb.addEventListener('change', function () {
+              if (cb.checked) {
+                completedSteps.add(item.step);
+                card.classList.add('is-done');
+              } else {
+                completedSteps.delete(item.step);
+                card.classList.remove('is-done');
+              }
+              saveSteps();
+              updateProgress();
+              const updatedDone = phaseFiles.filter(function (fItem) { return completedSteps.has(fItem.step); }).length;
+              groupHeader.querySelector('.checklist-phase-count').textContent = updatedDone + ' / ' + phaseFiles.length + ' erledigt';
+            });
+
+            const meta = document.createElement('div');
+            meta.className = 'file-meta';
+
+            const titleLine = document.createElement('div');
+            titleLine.className = 'file-title-line';
+            titleLine.innerHTML =
+              '<span class="step-badge">Schritt ' + item.step + '</span>' +
+              '<span class="layer-tag">' + escapeHtml(item.layerLabel) + '</span>' +
+              '<span class="file-path">' + escapeHtml(item.path) + '</span>';
+
+            const descDiv = document.createElement('div');
+            descDiv.className = 'file-desc';
+            descDiv.textContent = item.desc;
+
+            meta.appendChild(titleLine);
+            meta.appendChild(descDiv);
+            left.appendChild(cb);
+            left.appendChild(meta);
+
+            const actions = document.createElement('div');
+            actions.className = 'file-actions';
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'prompt-toggle-btn';
+            toggleBtn.textContent = 'Prompt anzeigen';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'copy-btn';
+            copyBtn.textContent = 'Prompt kopieren';
+            copyBtn.addEventListener('click', function () {
+              copyTextWithFeedback(item.prompt, copyBtn);
+            });
+
+            actions.appendChild(toggleBtn);
+            actions.appendChild(copyBtn);
+            header.appendChild(left);
+            header.appendChild(actions);
+
+            const drawer = document.createElement('div');
+            drawer.className = 'file-prompt-drawer';
+            const pText = document.createElement('div');
+            pText.className = 'file-prompt-text';
+            pText.textContent = item.prompt;
+            drawer.appendChild(pText);
+
+            toggleBtn.addEventListener('click', function () {
+              const open = drawer.classList.toggle('open');
+              toggleBtn.textContent = open ? 'Prompt ausblenden' : 'Prompt anzeigen';
+            });
+
+            card.appendChild(header);
+            card.appendChild(drawer);
+            phaseListEl.appendChild(card);
           });
-          const meta = document.createElement('div');
-          meta.className = 'file-meta';
-          const titleLine = document.createElement('div');
-          titleLine.className = 'file-title-line';
-          titleLine.innerHTML =
-            '<span class="step-badge">Schritt ' + item.step + '</span>' +
-            '<span class="layer-tag">' + escapeHtml(item.layerLabel) + '</span>' +
-            '<span class="file-path">' + escapeHtml(item.path) + '</span>';
-          const descDiv = document.createElement('div');
-          descDiv.className = 'file-desc';
-          descDiv.textContent = item.desc;
-          meta.appendChild(titleLine);
-          meta.appendChild(descDiv);
-          left.appendChild(cb);
-          left.appendChild(meta);
-          const actions = document.createElement('div');
-          actions.className = 'file-actions';
-          const toggleBtn = document.createElement('button');
-          toggleBtn.type = 'button';
-          toggleBtn.className = 'prompt-toggle-btn';
-          toggleBtn.textContent = 'Prompt anzeigen';
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'copy-btn';
-          copyBtn.textContent = 'Prompt kopieren';
-          copyBtn.addEventListener('click', function () {
-            copyTextWithFeedback(item.prompt, copyBtn);
-          });
-          actions.appendChild(toggleBtn);
-          actions.appendChild(copyBtn);
-          header.appendChild(left);
-          header.appendChild(actions);
-          const drawer = document.createElement('div');
-          drawer.className = 'file-prompt-drawer';
-          const pText = document.createElement('div');
-          pText.className = 'file-prompt-text';
-          pText.textContent = item.prompt;
-          drawer.appendChild(pText);
-          toggleBtn.addEventListener('click', function () {
-            const open = drawer.classList.toggle('open');
-            toggleBtn.textContent = open ? 'Prompt ausblenden' : 'Prompt anzeigen';
-          });
-          card.appendChild(header);
-          card.appendChild(drawer);
-          listContainer.appendChild(card);
+
+          groupEl.appendChild(groupHeader);
+          groupEl.appendChild(phaseListEl);
+          listContainer.appendChild(groupEl);
         });
+
         document.getElementById('reset-checklist-btn').onclick = function () {
           completedSteps.clear();
           saveSteps();
@@ -1942,6 +2308,51 @@ Für Studierende und Berufstätige
         };
         updateProgress();
       }
+
+      // 7. WERKBANK RENDERN
+      function renderWorkbench(data) {
+        const wb = data.workbench;
+        const container = document.getElementById('werkbank-dynamic-container');
+        const stepsHtml = wb.steps.map(function (st) {
+          const lis = st.items.map(function (li) { return '<li>' + li + '</li>'; }).join('');
+          const linkPills = st.links.map(function (lnk) {
+            return '<a class="ext-link-pill" href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lnk.label) + ' &nearr;</a>';
+          }).join('');
+          return `
+            <div class="workbench-step-card">
+              <div class="workbench-step-top">
+                <div>
+                  <span class="time-pill">${escapeHtml(st.stepLabel)}</span>
+                  <h3>${escapeHtml(st.title)}</h3>
+                </div>
+              </div>
+              <p class="section-lead" style="margin-bottom: 10px;">${st.desc}</p>
+              <ul class="clean-list">${lis}</ul>
+              <div class="workbench-links">${linkPills}</div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <h2>${escapeHtml(wb.heading)}</h2>
+          <p class="section-lead">${escapeHtml(wb.lead)}</p>
+          <div class="info-box">
+            <strong>Aktive Plattform-Auswahl:</strong> Diese Werkbank passt sich automatisch an den oben gewählten Button (<strong>Android (Kotlin)</strong> oder <strong>Apple / iPhone (SwiftUI)</strong>) an.
+          </div>
+          <div class="workbench-step-list">${stepsHtml}</div>
+          <div class="phase-nav-footer">
+            <button type="button" class="step-btn" data-goto="baucheckliste">&larr; Zur Bau-Checkliste</button>
+            <button type="button" class="step-btn" data-goto="appstore">Weiter zu APP-Store &rarr;</button>
+          </div>
+        `;
+
+        container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target'));
+          });
+        });
+      }
+
       function applyPlatform(platform) {
         currentPlatform = platform;
         safeSetItem('fokuszone-platform', platform);
@@ -1964,26 +2375,29 @@ Für Studierende und Berufstätige
         document.getElementById('tree-box-title').textContent = data.treeTitle;
         document.getElementById('strukturbaum-text').textContent = data.treeText;
         document.getElementById('tree-goto-checklist-btn').innerHTML =
-          'Zur chronologischen Bau-Checkliste &amp; Datei-Prompts (' + data.files.length + ' Schritte) &rarr;';
+          'Zur phasenbasierten Bau-Checkliste &amp; Datei-Prompts (' + data.files.length + ' Schritte) &rarr;';
         const tbody = document.getElementById('tree-layers-tbody');
         tbody.innerHTML = data.layersRows.map(function (row) {
           return '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + row[2] + '</td></tr>';
         }).join('');
         document.getElementById('checklist-lead').textContent = data.checklistLead;
         renderChecklist(data);
+        renderWorkbench(data);
         const storeContainer = document.getElementById('appstore-dynamic-container');
         storeContainer.innerHTML = data.appStoreHtml + buildScreenshotGalleryHtml();
         bindDynamicCopyButtons(storeContainer);
         initScreenshotGallery(storeContainer);
         renderPhases(data);
       }
+
       btnAndroid.addEventListener('click', function () {
         if (currentPlatform !== 'android') applyPlatform('android');
       });
       btnIos.addEventListener('click', function () {
         if (currentPlatform !== 'ios') applyPlatform('ios');
       });
-      // 5. TAB-NAVIGATION
+
+      // 8. TAB-NAVIGATION
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
       function activateTab(tabId, scrollTargetId) {
@@ -2006,6 +2420,7 @@ Für Studierende und Berufstätige
           }
         });
       }
+
       tabButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           activateTab(btn.getAttribute('data-tab'));
@@ -2016,8 +2431,10 @@ Für Studierende und Berufstätige
           activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target'));
         });
       });
+
       bindDynamicCopyButtons(document);
       applyPlatform(currentPlatform);
+
       const initialTabId = window.location.hash.indexOf('#tab-') === 0
         ? window.location.hash.slice(5)
         : '';
