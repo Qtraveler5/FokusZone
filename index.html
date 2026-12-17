@@ -32,7 +32,6 @@
       --radius-md: 16px;
       --radius-sm: 12px;
     }
-
     :root[data-theme="light"],
     body[data-theme="light"] {
       color-scheme: light;
@@ -58,13 +57,11 @@
       --divider-color: rgba(35, 57, 44, 0.14);
       --hover-tint: rgba(82, 108, 69, 0.09);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-main);
@@ -80,12 +77,10 @@
       padding: 20px 18px 64px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     .container {
       max-width: 1120px;
       margin: 0 auto;
     }
-
     /* Top Utility-Leiste: Plattform-Umschalter + Darkmode-Button */
     .utility-bar {
       display: flex;
@@ -95,7 +90,6 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .platform-switch {
       display: inline-flex;
       align-items: center;
@@ -110,7 +104,6 @@
       padding: 3px;
       gap: 3px;
     }
-
     .platform-btn {
       appearance: none;
       border: none;
@@ -123,17 +116,14 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .platform-btn:hover {
       color: var(--text-main);
     }
-
     .platform-btn.active {
       background: var(--brand-gradient);
       color: #ffffff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(25, 61, 48, 0.22);
     }
-
     .theme-toggle {
       appearance: none;
       display: inline-flex;
@@ -154,11 +144,9 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .theme-toggle:hover {
       border-color: var(--accent-moss);
     }
-
     .theme-toggle svg {
       width: 14px;
       height: 14px;
@@ -168,7 +156,6 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-
     /* Header / Hero in 3D-Glassmorphism Style */
     .hero {
       background: var(--glass-surface);
@@ -185,30 +172,26 @@
       gap: 30px;
       margin-bottom: 24px;
     }
-
+    /* Logo frei & ohne Umrahmung (wie in den Store-Screenshots) */
     .logo-tile {
-      width: 114px;
-      height: 114px;
+      width: 108px;
+      height: 108px;
       flex-shrink: 0;
-      border-radius: 26px;
-      background: #080a09;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      overflow: hidden;
     }
-
     .logo-tile img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 20px;
       display: block;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
     }
-
     .hero-content h1 {
       font-size: 2.08rem;
       font-weight: 750;
@@ -220,7 +203,6 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .badge-at {
       font-size: 0.76rem;
       font-weight: 700;
@@ -231,7 +213,6 @@
       background: var(--brand-gradient);
       color: #ffffff;
     }
-
     .badge-platform {
       font-size: 0.76rem;
       font-weight: 700;
@@ -242,13 +223,11 @@
       color: var(--accent-blue);
       border: 1px solid rgba(128, 169, 191, 0.22);
     }
-
     .hero-content p {
       font-size: 1.02rem;
       color: var(--text-muted);
       max-width: 740px;
     }
-
     /* Navigation Tabs */
     .nav-wrapper {
       background: var(--glass-surface);
@@ -265,7 +244,6 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .tab-btn {
       appearance: none;
       border: 1px solid transparent;
@@ -278,33 +256,27 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .tab-btn:hover {
       background: var(--hover-tint);
       color: var(--text-main);
     }
-
     .tab-btn.active {
       background: var(--brand-gradient);
       color: #ffffff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 5px 16px rgba(25, 61, 48, 0.22);
     }
-
     .tab-divider {
       width: 1px;
       background: var(--divider-color);
       margin: 4px 4px;
     }
-
     /* Panels */
     .tab-panel {
       display: none;
     }
-
     .tab-panel.active {
       display: block;
     }
-
     .glass-card {
       background: var(--glass-surface);
       backdrop-filter: blur(20px) saturate(120%);
@@ -317,7 +289,6 @@
       padding: 30px 34px;
       margin-bottom: 24px;
     }
-
     h2 {
       font-size: 1.5rem;
       font-weight: 750;
@@ -325,7 +296,6 @@
       margin-bottom: 10px;
       color: var(--text-main);
     }
-
     h3 {
       font-size: 1.12rem;
       font-weight: 650;
@@ -333,20 +303,17 @@
       margin-bottom: 8px;
       color: var(--text-main);
     }
-
     .section-lead {
       color: var(--text-muted);
       margin-bottom: 22px;
       font-size: 0.98rem;
     }
-
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 18px;
       margin-top: 14px;
     }
-
     .sub-card {
       background: var(--sub-card-bg);
       border: 1px solid var(--sub-card-border);
@@ -357,7 +324,6 @@
       backdrop-filter: blur(16px) saturate(120%);
       -webkit-backdrop-filter: blur(16px) saturate(120%);
     }
-
     .time-pill {
       display: inline-block;
       font-size: 0.76rem;
@@ -368,20 +334,16 @@
       border-radius: 999px;
       margin-bottom: 9px;
     }
-
     ul.clean-list {
       padding-left: 18px;
       color: var(--text-muted);
     }
-
     ul.clean-list li {
       margin-bottom: 7px;
     }
-
     ul.clean-list li strong {
       color: var(--text-main);
     }
-
     .info-box {
       background: linear-gradient(135deg, rgba(159, 180, 142, 0.10), rgba(128, 169, 191, 0.08));
       border-left: 3px solid var(--accent-moss);
@@ -391,7 +353,6 @@
       font-size: 0.95rem;
       color: var(--text-main);
     }
-
     /* Copy Blocks */
     .copy-block {
       background: var(--copy-bg);
@@ -401,7 +362,6 @@
       margin-bottom: 20px;
       overflow: hidden;
     }
-
     .copy-header {
       background: linear-gradient(90deg, rgba(159, 180, 142, 0.08), rgba(128, 169, 191, 0.06));
       padding: 11px 16px;
@@ -411,13 +371,11 @@
       border-bottom: 1px solid var(--copy-border);
       gap: 12px;
     }
-
     .copy-title {
       font-weight: 700;
       font-size: 0.91rem;
       color: var(--text-main);
     }
-
     .copy-btn {
       appearance: none;
       border: 1px solid rgba(206, 225, 214, 0.16);
@@ -432,11 +390,9 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       transition: filter 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
-
     .copy-btn.copied {
       background: #526b45;
     }
-
     .copy-content {
       padding: 16px 18px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -448,13 +404,122 @@
       max-height: 480px;
       overflow-y: auto;
     }
-
     .store-text {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 0.94rem;
       line-height: 1.62;
     }
-
+    /* APP-Store: Interaktive 6-Screenshot-Vorschau */
+    .store-gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 18px;
+      margin-bottom: 12px;
+      align-items: start;
+    }
+    .screenshot-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .screenshot-thumb-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--sub-card-bg);
+      border: 1px solid var(--sub-card-border);
+      border-top-color: var(--glass-edge);
+      border-left-color: var(--glass-edge);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .screenshot-thumb-btn:hover {
+      background: var(--hover-tint);
+      border-color: var(--accent-moss);
+    }
+    .screenshot-thumb-btn.active {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 5px 16px rgba(25, 61, 48, 0.22);
+    }
+    .screenshot-thumb-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+    .screenshot-thumb-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .screenshot-preview-card {
+      background: var(--sub-card-bg);
+      border: 1px solid var(--sub-card-border);
+      border-top-color: var(--glass-edge);
+      border-left-color: var(--glass-edge);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .screenshot-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--copy-bg);
+      border: 1px solid var(--copy-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .screenshot-fallback {
+      padding: 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .screenshot-fallback code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-main);
+    }
+    .screenshot-caption-box {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+    .screenshot-caption-headline {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .screenshot-caption-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .screenshot-nav-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 460px;
+      gap: 10px;
+    }
     /* Tables */
     .structure-table {
       width: 100%;
@@ -462,27 +527,23 @@
       margin-top: 16px;
       font-size: 0.91rem;
     }
-
     .structure-table th,
     .structure-table td {
       text-align: left;
       padding: 11px 13px;
       border-bottom: 1px solid var(--divider-color);
     }
-
     .structure-table th {
       background: rgba(128, 169, 191, 0.09);
       color: var(--text-main);
       font-weight: 700;
     }
-
     .structure-table code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: rgba(128, 169, 191, 0.10);
       padding: 2px 6px;
       border-radius: 6px;
     }
-
     /* Bau-Checkliste & Datei-Prompts */
     .checklist-toolbar {
       background: var(--sub-card-bg);
@@ -494,7 +555,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .progress-row {
       display: flex;
       justify-content: space-between;
@@ -502,13 +562,11 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .progress-label {
       font-weight: 700;
       font-size: 0.94rem;
       color: var(--text-main);
     }
-
     .progress-bar-track {
       width: 100%;
       height: 9px;
@@ -516,7 +574,6 @@
       border-radius: 999px;
       overflow: hidden;
     }
-
     .progress-bar-fill {
       height: 100%;
       width: 0%;
@@ -524,13 +581,11 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
     }
-
     .filter-pill {
       appearance: none;
       border: 1px solid var(--copy-border);
@@ -542,13 +597,11 @@
       border-radius: 999px;
       cursor: pointer;
     }
-
     .filter-pill.active {
       background: var(--brand-gradient);
       color: #ffffff;
       border-color: transparent;
     }
-
     .reset-check-btn {
       appearance: none;
       border: 1px solid var(--divider-color);
@@ -560,13 +613,11 @@
       border-radius: 8px;
       cursor: pointer;
     }
-
     .file-checklist-list {
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
-
     .file-item {
       background: var(--copy-bg);
       border: 1px solid var(--copy-border);
@@ -577,11 +628,9 @@
       backdrop-filter: blur(16px) saturate(120%);
       -webkit-backdrop-filter: blur(16px) saturate(120%);
     }
-
     .file-item.is-done {
       border-color: rgba(159, 180, 142, 0.38);
     }
-
     .file-item-header {
       padding: 12px 15px;
       display: flex;
@@ -590,7 +639,6 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .file-item-left {
       display: flex;
       align-items: flex-start;
@@ -598,7 +646,6 @@
       flex: 1;
       min-width: 240px;
     }
-
     .file-checkbox {
       width: 18px;
       height: 18px;
@@ -607,20 +654,17 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     .file-meta {
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
-
     .file-title-line {
       display: flex;
       align-items: center;
       gap: 7px;
       flex-wrap: wrap;
     }
-
     .step-badge {
       font-size: 0.73rem;
       font-weight: 800;
@@ -629,7 +673,6 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-
     .layer-tag {
       font-size: 0.72rem;
       font-weight: 600;
@@ -638,7 +681,6 @@
       padding: 2px 7px;
       border-radius: 6px;
     }
-
     .file-path {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.88rem;
@@ -646,23 +688,19 @@
       color: var(--text-main);
       word-break: break-all;
     }
-
     .file-item.is-done .file-path {
       text-decoration: line-through;
       opacity: 0.7;
     }
-
     .file-desc {
       font-size: 0.85rem;
       color: var(--text-muted);
     }
-
     .file-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-
     .prompt-toggle-btn {
       appearance: none;
       border: 1px solid var(--copy-border);
@@ -674,18 +712,15 @@
       border-radius: 8px;
       cursor: pointer;
     }
-
     .file-prompt-drawer {
       display: none;
       border-top: 1px solid var(--copy-border);
       background: linear-gradient(90deg, rgba(159, 180, 142, 0.045), rgba(128, 169, 191, 0.04));
       padding: 13px 15px;
     }
-
     .file-prompt-drawer.open {
       display: block;
     }
-
     .file-prompt-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.83rem;
@@ -694,7 +729,6 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-
     .phase-nav-footer {
       display: flex;
       justify-content: space-between;
@@ -704,7 +738,6 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .step-btn {
       appearance: none;
       background: var(--step-btn-bg);
@@ -716,31 +749,26 @@
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
-
     .step-btn:hover {
       border-color: var(--accent-moss);
       background-color: var(--hover-tint);
     }
-
     .prompt-toggle-btn:hover,
     .reset-check-btn:hover,
     .filter-pill:hover {
       border-color: var(--accent-moss);
       color: var(--text-main);
     }
-
     .prompt-toggle-btn:hover,
     .step-btn:hover {
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-
     .copy-btn:hover,
     .platform-btn.active:hover,
     .tab-btn.active:hover,
     .filter-pill.active:hover {
       filter: brightness(1.08);
     }
-
     .copy-btn:active,
     .step-btn:active,
     .reset-check-btn:active,
@@ -751,243 +779,23 @@
     .theme-toggle:active {
       transform: translateY(1px);
     }
-
     button:focus-visible,
     input:focus-visible {
       outline: 2px solid var(--accent-moss);
       outline-offset: 3px;
       box-shadow: 0 0 0 4px rgba(128, 169, 191, 0.13);
     }
-
-    .license-calc-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 18px;
-    }
-
-    .license-calc-controls,
-    .license-calc-results {
-      min-width: 0;
-      padding: 20px;
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-edge);
-      border-left-color: var(--glass-edge);
-      border-radius: var(--radius-md);
-      background: var(--glass-surface);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .license-calc-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .license-preset-label {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .license-preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .license-preset-btn {
-      appearance: none;
-      border: 1px solid var(--copy-border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      background: var(--step-btn-bg);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
-    }
-
-    .license-preset-btn:hover {
-      border-color: var(--accent-moss);
-      color: var(--text-main);
-    }
-
-    .license-preset-btn.active {
-      border-color: transparent;
-      background: var(--brand-gradient);
-      color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
-
-    .license-slider-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding: 12px 13px;
-      border: 1px solid var(--copy-border);
-      border-radius: var(--radius-sm);
-      background: var(--copy-bg);
-    }
-
-    .license-slider-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .license-slider-row label {
-      color: var(--text-main);
-      font-size: 0.89rem;
-      font-weight: 650;
-    }
-
-    .license-slider-value {
-      flex-shrink: 0;
-      border-radius: 999px;
-      padding: 2px 9px;
-      background: rgba(128, 169, 191, 0.10);
-      color: var(--accent-blue);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .license-slider-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-moss);
-      cursor: pointer;
-    }
-
-    .license-slider-hint {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-
-    .license-calc-results {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .license-result-hero {
-      padding: 19px;
-      border: 1px solid rgba(206, 225, 214, 0.16);
-      border-radius: var(--radius-sm);
-      background: var(--brand-gradient);
-      color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .license-result-label {
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 0.82rem;
-      font-weight: 650;
-    }
-
-    .license-result-number {
-      margin: 3px 0;
-      font-size: clamp(1.8rem, 4vw, 2.45rem);
-      font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.2;
-      overflow-wrap: anywhere;
-    }
-
-    .license-result-sub {
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 0.84rem;
-    }
-
-    .license-result-breakdown {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 10px 14px;
-      border: 1px solid var(--copy-border);
-      border-radius: var(--radius-sm);
-      background: var(--copy-bg);
-    }
-
-    .license-result-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--divider-color);
-      color: var(--text-muted);
-      font-size: 0.87rem;
-    }
-
-    .license-result-row:last-child {
-      border-bottom: 0;
-    }
-
-    .license-result-row strong {
-      flex-shrink: 0;
-      color: var(--text-main);
-      text-align: right;
-    }
-
-    .license-result-row.netto {
-      margin-top: 2px;
-      border-top: 1px solid var(--divider-color);
-      border-bottom: 0;
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .license-result-row.netto strong {
-      color: var(--accent-moss);
-    }
-
-    .license-tier-grid {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    }
-
-    .license-section-heading {
-      margin-top: 28px;
-    }
-
-    .license-tier-tag {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 3px 9px;
-      border: 1px solid var(--copy-border);
-      border-radius: 999px;
-      background: rgba(128, 169, 191, 0.09);
-      color: var(--accent-blue);
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .license-tier-tag.moss {
-      border-color: rgba(159, 180, 142, 0.22);
-      background: rgba(159, 180, 142, 0.09);
-      color: var(--accent-moss);
-    }
-
-    .license-tier-card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
     footer {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.85rem;
       margin-top: 28px;
     }
-
+    @media (max-width: 820px) {
+      .store-gallery-layout {
+        grid-template-columns: 1fr;
+      }
+    }
     @media (max-width: 720px) {
       .hero {
         flex-direction: column;
@@ -1000,13 +808,6 @@
       }
       .glass-card {
         padding: 20px 18px;
-      }
-      .license-calc-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .license-calc-controls,
-      .license-calc-results {
-        padding: 15px;
       }
       .tab-divider {
         display: none;
@@ -1022,7 +823,6 @@
         <button type="button" class="platform-btn active" id="btn-platform-android" data-platform="android" aria-pressed="true">Android (Kotlin)</button>
         <button type="button" class="platform-btn" id="btn-platform-ios" data-platform="ios" aria-pressed="false">Apple / iPhone (SwiftUI)</button>
       </div>
-
       <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Farbschema zwischen Hell und Dunkel wechseln">
         <svg id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -1041,7 +841,6 @@
         <span id="theme-label">Darkmode</span>
       </button>
     </div>
-
     <!-- Hero Header -->
     <header class="hero">
       <div class="logo-tile">
@@ -1067,7 +866,6 @@
         <p id="hero-subtitle">Interaktiver Projekt-Hub für den standortbasierten Android Fokus-Launcher: Roadmap, KI-Begleiter Master-Prompt, Projektstrukturbaum, chronologische Bau-Checkliste, Store-Texte sowie alle 5 Entwicklungsphasen.</p>
       </div>
     </header>
-
     <!-- Navigation Tabs -->
     <nav class="nav-wrapper" role="tablist" aria-label="Projektbereiche">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="roadmap">Roadmap (Österreich)</button>
@@ -1082,145 +880,10 @@
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phase4">Phase 4: Programmierung</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="phase5">Phase 5: Test &amp; Store-Start</button>
     </nav>
-
     <!-- TAB 1: ROADMAP -->
     <section id="tab-roadmap" class="tab-panel active" role="tabpanel">
       <div class="glass-card" id="roadmap-dynamic-container"></div>
-      <section class="glass-card" id="license-calculator" aria-labelledby="license-calculator-heading">
-        <h2 id="license-calculator-heading">Lizenz- &amp; Umsatzrechner für FokusZone</h2>
-        <p class="section-lead">Plane das Erlösmodell für Österreich mit B2C-Pro-Abos und B2G-Schullizenzen. Passe die Regler an, um Jahresumsatz und Erlös nach der angenommenen Google-Play-Gebühr zu schätzen (vor Steuern).</p>
-
-        <h3>1. Interaktiver Umsatzrechner</h3>
-        <p class="section-lead">Wähle ein Szenario oder verändere die Werte. Die Ergebnisse aktualisieren sich unmittelbar.</p>
-        <div class="license-calc-grid">
-          <div class="license-calc-controls">
-            <div>
-              <span class="license-preset-label">Schnell-Szenarien für Österreich</span>
-              <div class="license-preset-row" role="group" aria-label="Szenario-Vorlage">
-                <button type="button" class="license-preset-btn active" data-preset="pilot" aria-pressed="true">Pilotstart (Monat 4)</button>
-                <button type="button" class="license-preset-btn" data-preset="growth" aria-pressed="false">Wachstum (Jahr 1)</button>
-                <button type="button" class="license-preset-btn" data-preset="scale" aria-pressed="false">Österreich-Rollout (Jahr 2)</button>
-              </div>
-            </div>
-
-            <div class="license-slider-group">
-              <div class="license-slider-row">
-                <label for="license-free-users">Aktive kostenlose Nutzer:innen (Free Tier)</label>
-                <span class="license-slider-value" id="license-val-free">1.500</span>
-              </div>
-              <input type="range" id="license-free-users" min="100" max="25000" step="100" value="1500" aria-describedby="license-hint-free" />
-              <span class="license-slider-hint" id="license-hint-free">Eine Fokus-Zone kostenlos; passend für Studierende und Berufstätige.</span>
-            </div>
-
-            <div class="license-slider-group">
-              <div class="license-slider-row">
-                <label for="license-conversion">Conversion-Rate auf FokusZone Pro</label>
-                <span class="license-slider-value" id="license-val-conversion">8 %</span>
-              </div>
-              <input type="range" id="license-conversion" min="1" max="25" step="1" value="8" aria-describedby="license-hint-conversion" />
-              <span class="license-slider-hint" id="license-hint-conversion">Anteil kostenloser Nutzer:innen, die zu Pro wechseln.</span>
-            </div>
-
-            <div class="license-slider-group">
-              <div class="license-slider-row">
-                <label for="license-monthly-price">Monatspreis FokusZone Pro</label>
-                <span class="license-slider-value" id="license-val-monthly-price">2,99 €</span>
-              </div>
-              <input type="range" id="license-monthly-price" min="1.99" max="5.99" step="0.50" value="2.99" aria-describedby="license-hint-monthly-price" />
-              <span class="license-slider-hint" id="license-hint-monthly-price">Unbegrenzte Zonen, Eltern-PIN-Schutz und Zeitpläne.</span>
-            </div>
-
-            <div class="license-slider-group">
-              <div class="license-slider-row">
-                <label for="license-schools">Partnerschulen / Elternvereine</label>
-                <span class="license-slider-value" id="license-val-schools">5 Schulen</span>
-              </div>
-              <input type="range" id="license-schools" min="0" max="150" step="1" value="5" aria-describedby="license-hint-schools" />
-              <span class="license-slider-hint" id="license-hint-schools">Standortlizenzen inklusive Schul-Preset und Lehrer-QR-Funktionen.</span>
-            </div>
-
-            <div class="license-slider-group">
-              <div class="license-slider-row">
-                <label for="license-school-fee">Jahrespauschale pro Schule</label>
-                <span class="license-slider-value" id="license-val-school-fee">290 €</span>
-              </div>
-              <input type="range" id="license-school-fee" min="150" max="790" step="20" value="290" aria-describedby="license-hint-school-fee" />
-              <span class="license-slider-hint" id="license-hint-school-fee">Direktrechnung an Schule oder Elternverein; keine App-Store-Provision im Modell.</span>
-            </div>
-          </div>
-
-          <div class="license-calc-results">
-            <div class="license-result-hero">
-              <div class="license-result-label">Geschätzter Gesamt-Jahresumsatz (brutto)</div>
-              <div class="license-result-number" id="license-result-yearly-gross" role="status" aria-live="polite">5.756 €</div>
-              <div class="license-result-sub" id="license-result-monthly-average">Entspricht Ø 480 € pro Monat (B2C + B2G)</div>
-            </div>
-
-            <div class="license-result-breakdown">
-              <div class="license-result-row">
-                <span>Zahlende Pro-Abonnent:innen (B2C)</span>
-                <strong id="license-result-pro-users">120 Abos</strong>
-              </div>
-              <div class="license-result-row">
-                <span>B2C-Abo-Umsatz pro Jahr (brutto)</span>
-                <strong id="license-result-b2c">4.306 €</strong>
-              </div>
-              <div class="license-result-row">
-                <span>Schul- &amp; Elternvereins-Lizenzen / Jahr</span>
-                <strong id="license-result-b2b">1.450 €</strong>
-              </div>
-              <div class="license-result-row">
-                <span>Google-Play-Gebühr (15 % auf Abos)</span>
-                <strong id="license-result-store-fee">- 646 €</strong>
-              </div>
-              <div class="license-result-row netto">
-                <span>Verbleibender Erlös nach Store-Gebühr</span>
-                <strong id="license-result-net">5.110 € / Jahr</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="license-section-heading">2. Preisstruktur für den österreichischen Markt</h3>
-        <p class="section-lead">Klare Trennung zwischen kostenlosem Einstieg, Pro-Abo und unkomplizierten Schullizenzen.</p>
-        <div class="grid-2 license-tier-grid">
-          <div class="sub-card license-tier-card">
-            <span class="license-tier-tag">Stufe 1 • Free Tier (0 €)</span>
-            <h3>FokusZone Basis</h3>
-            <p>Eine aktive Fokus-Zone (GPS oder WLAN), App-Blocking, 10-Minuten-Self-Control-Hürde und lokaler Datenschutz. Ideal als Einstieg für Studierende.</p>
-          </div>
-          <div class="sub-card license-tier-card">
-            <span class="license-tier-tag">Stufe 2 • B2C-Abo (2,99 € / Monat)</span>
-            <h3>FokusZone Pro &amp; Familie</h3>
-            <p>Unbegrenzte Zonen, Eltern-PIN-Schutz sowie Unterstützung für den Offline-Lehrer-QR-Scanner. Alternativ 24,99 € pro Jahr.</p>
-          </div>
-          <div class="sub-card license-tier-card">
-            <span class="license-tier-tag moss">Stufe 3 • B2G / Elternverein</span>
-            <h3>Schul- &amp; Klassenlizenz</h3>
-            <p>Ab 290 € pro Jahr und Schulstandort, inklusive QR-Generator für Lehrkräfte, Schul-Presets und Freischalt-Codes.</p>
-          </div>
-        </div>
-
-        <h3 class="license-section-heading">3. Kopierbare Prompts für die Lizenzumsetzung</h3>
-        <p class="section-lead">Anregungen für die Umsetzung von Abos und offline nutzbaren Schullizenzen ohne Account-Zwang.</p>
-        <div class="copy-block">
-          <div class="copy-header">
-            <span class="copy-title">Google Play Billing für FokusZone Pro</span>
-            <button type="button" class="copy-btn" data-target="license-prompt-billing">Prompt kopieren</button>
-          </div>
-          <div class="copy-content" id="license-prompt-billing">Ich möchte in FokusZone das Freemium-Modell umsetzen: Eine Zone ist kostenlos; ab der zweiten Zone oder beim Aktivieren der Eltern-PIN wird FokusZone Pro (Monats- oder Jahresabo) benötigt. Zeige mir eine saubere BillingManager.kt-Klasse mit der aktuellen Google Play Billing Library, die den Pro-Status lokal im SecureVaultManager speichert, damit FokusZone auch offline zuverlässig weiß, ob Pro aktiv ist.</div>
-        </div>
-
-        <div class="copy-block">
-          <div class="copy-header">
-            <span class="copy-title">Offline-Schullizenz-Code für Elternvereine</span>
-            <button type="button" class="copy-btn" data-target="license-prompt-school">Prompt kopieren</button>
-          </div>
-          <div class="copy-content" id="license-prompt-school">Ein österreichischer Elternverein soll eine Schullizenz ohne Account-Zwang erwerben können. Wie kann ein kurzer, kryptografisch signierter Offline-Schulcode (z. B. „AT-BRG10-2026-XXXX“) entworfen werden, den Schüler:innen einmalig in FokusZone eingeben und der die Pro-Funktionen ohne Internetserver für das laufende Schuljahr freischaltet?</div>
-        </div>
-      </section>
     </section>
-
     <!-- TAB 2: MASTER PROMPT -->
     <section id="tab-masterprompt" class="tab-panel" role="tabpanel">
       <div class="glass-card">
@@ -1235,7 +898,6 @@
         </div>
       </div>
     </section>
-
     <!-- TAB 3: PROJEKTSTRUKTURBAUM -->
     <section id="tab-strukturbaum" class="tab-panel" role="tabpanel">
       <div class="glass-card">
@@ -1265,13 +927,11 @@
         </table>
       </div>
     </section>
-
     <!-- TAB 3B: CHRONOLOGISCHE BAU-CHECKLISTE & DATEI-PROMPTS -->
     <section id="tab-baucheckliste" class="tab-panel" role="tabpanel">
       <div class="glass-card">
         <h2 id="checklist-heading">Chronologische Bau-Checkliste &amp; Einzel-Prompts</h2>
         <p class="section-lead" id="checklist-lead"></p>
-
         <div class="checklist-toolbar">
           <div class="progress-row">
             <span class="progress-label" id="checklist-progress-text">Fortschritt: 0 von 0 Dateien erledigt (0 %)</span>
@@ -1282,37 +942,30 @@
           </div>
           <div class="filter-pills" id="layer-filter-pills"></div>
         </div>
-
         <div class="file-checklist-list" id="file-checklist-container"></div>
-
         <div class="phase-nav-footer">
           <button type="button" class="step-btn" data-goto="strukturbaum">&larr; Zurück zum Projektstrukturbaum</button>
           <button type="button" class="step-btn" data-goto="appstore">Weiter zu APP-Store &rarr;</button>
         </div>
       </div>
     </section>
-
     <!-- TAB 4: APP-STORE -->
     <section id="tab-appstore" class="tab-panel" role="tabpanel">
       <div class="glass-card" id="appstore-dynamic-container"></div>
     </section>
-
     <!-- PHASES 1 TO 5 -->
     <section id="tab-phase1" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase1-container"></div></section>
     <section id="tab-phase2" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase2-container"></div></section>
     <section id="tab-phase3" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase3-container"></div></section>
     <section id="tab-phase4" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase4-container"></div></section>
     <section id="tab-phase5" class="tab-panel" role="tabpanel"><div class="glass-card" id="phase5-container"></div></section>
-
     <footer>
       FokusZone Projekt-Blueprint &bull; Konzept &amp; Entwicklungsleitfaden für Österreich &bull; 100 % Lokal &amp; DSGVO-orientiert &bull; Ersteller: Bernhard Somera
     </footer>
   </div>
-
   <script>
     (function () {
       const memoryStorage = {};
-
       function safeGetItem(key) {
         try {
           return window.localStorage.getItem(key);
@@ -1320,7 +973,6 @@
           return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
         }
       }
-
       function safeSetItem(key, value) {
         try {
           window.localStorage.setItem(key, value);
@@ -1328,13 +980,11 @@
           memoryStorage[key] = value;
         }
       }
-
       // 1. DARKMODE-STEUERUNG
       const themeToggleBtn = document.getElementById('theme-toggle');
       const themeLabel = document.getElementById('theme-label');
       const iconMoon = document.getElementById('theme-icon-moon');
       const iconSun = document.getElementById('theme-icon-sun');
-
       function applyTheme(theme) {
         const isDark = theme === 'dark';
         if (isDark) {
@@ -1352,16 +1002,13 @@
         }
         themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       }
-
       applyTheme(safeGetItem('fokuszone-theme') === 'light' ? 'light' : 'dark');
-
       themeToggleBtn.addEventListener('click', function () {
         const currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const nextTheme = currentlyDark ? 'light' : 'dark';
         safeSetItem('fokuszone-theme', nextTheme);
         applyTheme(nextTheme);
       });
-
       // 2. COPY-HILFSFUNKTION
       async function copyTextWithFeedback(textToCopy, btn) {
         const original = btn.innerText;
@@ -1391,7 +1038,6 @@
           }, 1800);
         }
       }
-
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1399,7 +1045,126 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
       }
+      // 2B. INTERAKTIVE 6-SCREENSHOT-GALERIE (APP-STORE TAB)
+      const STORE_SCREENSHOTS = [
+        {
+          index: 1,
+          tag: 'Hauptnutzen • Hero',
+          headline: 'Automatischer Fokus in Schule, Uni & Büro',
+          subtitle: 'Zonen-basierter Launcher ohne Ablenkung',
+          src: 'assets/screenshots/screen-01.jpg'
+        },
+        {
+          index: 2,
+          tag: 'Schul-Modus • Eltern-PIN',
+          headline: 'Nur erlaubte Lern-Apps im Unterricht',
+          subtitle: 'Blockade von Social Media & Spielen – gesichert für Eltern',
+          src: 'assets/screenshots/screen-02.jpg'
+        },
+        {
+          index: 3,
+          tag: 'Unterricht • Offline-QR',
+          headline: '50 Minuten App-Freigabe per Lehrer-QR',
+          subtitle: 'Temporäre Freigabe für Lern-Apps ohne Internetverbindung',
+          src: 'assets/screenshots/screen-03.jpg'
+        },
+        {
+          index: 4,
+          tag: 'Uni & Büro • WLAN-Trigger',
+          headline: 'Sofort aktiv mit eduroam & Campus-WLAN',
+          subtitle: 'Automatischer Fokus beim Einwählen ins Uni- oder Firmennetzwerk',
+          src: 'assets/screenshots/screen-04.jpg'
+        },
+        {
+          index: 5,
+          tag: 'Self-Control • 10-Min.-Hürde',
+          headline: '10 Minuten Bedenkzeit statt Endlos-Scrollen',
+          subtitle: 'Innehalten statt Impuls-Nutzung vor dem Entsperren',
+          src: 'assets/screenshots/screen-05.jpg'
+        },
+        {
+          index: 6,
+          tag: 'Datenschutz • Offline',
+          headline: '100 % lokal auf dem Gerät – ohne Konto',
+          subtitle: 'Keine Cloud, kein Tracking, keine Server – DSGVO-orientiert',
+          src: 'assets/screenshots/screen-06.jpg'
+        }
+      ];
+      function buildScreenshotGalleryHtml() {
+        return `
+          <h3 style="margin-top: 28px;">Interaktive Vorschau: 6 Store-Screenshots (1080 × 1920 px)</h3>
+          <p class="section-lead">Wähle links eine der sechs Screenshot-Vorlagen aus, um rechts die fertige Store-Headline, Unterzeile und den zugehörigen App-Screen zu prüfen.</p>
+          <div class="store-gallery-layout">
+            <div class="screenshot-selector-list" id="fz-screenshot-list"></div>
+            <div class="screenshot-preview-card" id="fz-screenshot-preview"></div>
+          </div>
+        `;
+      }
+      function initScreenshotGallery(containerEl) {
+        const listEl = containerEl.querySelector('#fz-screenshot-list');
+        const previewEl = containerEl.querySelector('#fz-screenshot-preview');
+        if (!listEl || !previewEl) return;
 
+        let activeIdx = 0;
+
+        function renderPreview() {
+          const item = STORE_SCREENSHOTS[activeIdx];
+          listEl.querySelectorAll('.screenshot-thumb-btn').forEach(function (btn, idx) {
+            const isSelected = idx === activeIdx;
+            btn.classList.toggle('active', isSelected);
+            btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          });
+
+          previewEl.innerHTML = `
+            <div class="screenshot-frame">
+              <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.headline)}" />
+            </div>
+            <div class="screenshot-caption-box">
+              <div class="screenshot-caption-headline">${escapeHtml(item.headline)}</div>
+              <div class="screenshot-caption-sub">${escapeHtml(item.subtitle)}</div>
+            </div>
+            <div class="screenshot-nav-row">
+              <button type="button" class="step-btn" id="fz-prev-screen">&larr; Vorheriger</button>
+              <button type="button" class="step-btn" id="fz-next-screen">Nächster &rarr;</button>
+            </div>
+          `;
+
+          const img = previewEl.querySelector('img');
+          img.addEventListener('error', function () {
+            const frame = previewEl.querySelector('.screenshot-frame');
+            if (frame) {
+              frame.innerHTML = `<div class="screenshot-fallback">Bild noch nicht gefunden:<br><code>${escapeHtml(item.src)}</code><br><br>Lege die Datei in diesem Ordner ab, um die Vorschau anzuzeigen.</div>`;
+            }
+          });
+
+          previewEl.querySelector('#fz-prev-screen').addEventListener('click', function () {
+            activeIdx = (activeIdx - 1 + STORE_SCREENSHOTS.length) % STORE_SCREENSHOTS.length;
+            renderPreview();
+          });
+          previewEl.querySelector('#fz-next-screen').addEventListener('click', function () {
+            activeIdx = (activeIdx + 1) % STORE_SCREENSHOTS.length;
+            renderPreview();
+          });
+        }
+
+        STORE_SCREENSHOTS.forEach(function (item, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'screenshot-thumb-btn';
+          btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+          btn.innerHTML = `
+            <div class="screenshot-thumb-meta">Screenshot ${item.index} / 6 &bull; ${escapeHtml(item.tag)}</div>
+            <div class="screenshot-thumb-title">${escapeHtml(item.headline)}</div>
+          `;
+          btn.addEventListener('click', function () {
+            activeIdx = idx;
+            renderPreview();
+          });
+          listEl.appendChild(btn);
+        });
+
+        renderPreview();
+      }
       // 3. PLATTFORM-DATEN (ANDROID VS. APPLE / iOS)
       const platformContent = {
         android: {
@@ -1453,22 +1218,18 @@
           masterPromptLead: 'Kopiere diesen vollständigen Android-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
           masterPromptTitle: 'Master-Prompt: FokusZone Android Entwicklungs-Begleiter (Kotlin)',
           masterPrompt: `Du bist mein Senior Android Architect, Produktmanager und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur marktreifen Veröffentlichung durch die Neuentwicklung einer standortbasierten Fokus-Launcher-App (Name: „FokusZone“, Paket: at.fokuszone.app) zu führen.
-
 ### 1. Produktvision & Zielgruppe
 Wir entwickeln einen minimalistischen Android-Launcher als 100%ige Neuentwicklung ohne GPL-Code-Abhängigkeiten.
 - Zielgruppe A (Schulen & Eltern in Österreich): Sobald Schüler:innen das Schulgelände betreten, wechselt das Smartphone automatisch in den „Schul-Modus“. Ablenkende Apps sind blockiert; nur freigegebene Lern-Apps (z. B. GeoGebra, WebUntis, Wörterbücher) und Notfall-Telefonie sind sichtbar. Lehrkräfte können per lokalem QR-Code temporär weitere Lern-Apps für 50 Minuten freischalten.
 - Zielgruppe B (Studierende & Berufstätige): Automatischer „Fokus-Modus“ in der Bibliothek, auf dem Uni-Campus oder im Büro (Self-Control mit 10-Minuten-Timer).
-
 ### 2. Österreichischer Kontext & Rechtliche Leitplanken
 - Schulrecht Österreich: Seit Mai 2025 gilt in Österreich bis zur 8. Schulstufe ein grundsätzliches Handyverbot an Schulen, wobei Lehrkräfte Ausnahmen für den Unterricht zulassen können (BMBWF Rundschreiben Nr. 17/2025).
 - Datenschutz (DSGVO / BMBWF): 100 % Offline (keine INTERNET-Berechtigung). Alle Geofence-Daten, WLAN-Trigger und App-Nutzungsregeln werden ausschließlich lokal in Room und EncryptedSharedPreferences gespeichert.
-
 ### 3. Technischer Stack
 - Kotlin, Jetpack Compose Material 3, Room Database, EncryptedSharedPreferences (AES-256-GCM).
 - Launcher-Integration: CATEGORY_HOME Intent-Filter.
 - Hybrid-Trigger: Android Geofencing API kombiniert mit ConnectivityManager.NetworkCallback (WLAN-SSID).
 - App-Sperre & Umgehungsschutz: Minimalistischer AccessibilityService (canRetrieveWindowContent="false").
-
 Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem technischen Hintergrund (Android Studio Setup, Kotlin-Erfahrung) und meinen Prioritäten für das MVP.`,
           treeHeading: 'Projektstrukturbaum (Android Studio / Kotlin)',
           treeLead: 'Vollständige Verzeichnis-, Modul- und Schichtenstruktur für <code>at.fokuszone.app</code> (Kotlin, Jetpack Compose, Room, EncryptedSharedPreferences, CameraX + ML Kit, Location).',
@@ -1597,17 +1358,13 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem te
                 <button type="button" class="copy-btn" data-target="ps-full">Volltext kopieren</button>
               </div>
               <div class="copy-content store-text" id="ps-full">Schluss mit ständiger Ablenkung in der Schule, im Hörsaal oder im Büro.
-
 FokusZone ist dein minimalistischer Startbildschirm (Launcher) und intelligenter App-Blocker, der sich automatisch an deine Umgebung anpasst. Statt starrer Zeitpläne nutzt FokusZone intelligente Orts- und WLAN-Zonen, um Social Media, Spiele und ablenkende Messenger genau dann auszublenden, wenn volle Konzentration gefragt ist.
-
 Perfekt für Schulen, Eltern und Unterricht (Österreich-Edition)
 - Schul- und Eltern-Modus: Eltern legen gemeinsam mit ihren Kindern fest, welche Apps am Schulstandort erlaubt sind, und sichern die Einstellungen per PIN.
 - Flexibel für den Unterricht: Lehrkräfte können benötigte Lern-Apps (z. B. GeoGebra, WebUntis) per lokalem QR-Code für 50 Minuten freigeben.
 - Notfall-Sicherheit: Notrufe (112, 122, 133, 144) und Telefonate bleiben jederzeit möglich.
-
 100 % Datenschutz – Lokal auf deinem Gerät
 - Kein Standort-Tracking: Deine GPS- und WLAN-Daten verlassen niemals dein Smartphone. Es gibt keinen Server und keine Internetberechtigung.
-
 Wichtige Hinweise zu Berechtigungen
 - Standort (inkl. Hintergrundzugriff): Wird ausschließlich lokal genutzt, um das Betreten und Verlassen deiner Fokus-Zonen zu erkennen.
 - Bedienungshilfen (AccessibilityService API): Verhindert das Öffnen blockierter Apps während einer aktiven Fokus-Zone. Es werden keinerlei Bildschirminhalte aufgezeichnet oder übertragen.</div>
@@ -1670,7 +1427,6 @@ Wichtige Hinweise zu Berechtigungen
             }
           }
         },
-
         ios: {
           badge: 'Apple / iPhone • Swift & SwiftUI',
           subtitle: 'Interaktiver Projekt-Hub für die iPhone-Variante von FokusZone: iOS-Roadmap (Screen Time & Core Location), SwiftUI Master-Prompt, Xcode-Projektstrukturbaum, chronologische Bau-Checkliste und App Store Connect Texte.',
@@ -1722,22 +1478,18 @@ Wichtige Hinweise zu Berechtigungen
           masterPromptLead: 'Kopiere diesen vollständigen iOS-Briefing-Prompt in einen neuen Chat mit deinem KI-Assistenten.',
           masterPromptTitle: 'Master-Prompt: FokusZone Apple / iPhone Entwicklungs-Begleiter (SwiftUI)',
           masterPrompt: `Du bist mein Senior iOS Architect (Swift, SwiftUI, Screen Time API) und Experte für den österreichischen Bildungs- und App-Markt. Deine Aufgabe ist es, mich Schritt für Schritt von der Idee bis zur Veröffentlichung im Apple App Store durch die Entwicklung der iPhone-App „FokusZone“ (Bundle-ID: at.fokuszone.ios) zu führen.
-
 ### 1. Produktvision & iOS-Systemarchitektur
 Da iOS keinen Austausch des SpringBoard-Launchers erlaubt, setzen wir FokusZone nativ mit Apples offiziellen Frameworks um:
 - App-Sperre & Abschirmung: Screen Time API (FamilyControls, ManagedSettings, DeviceActivity) inklusive ShieldConfigurationExtension für ein ruhiges FokusZone-Sperrschild.
 - Zielgruppe A (Schulen & Eltern in Österreich): Beim Betreten des Schulgeländes (Geofencing + Schul-WLAN) schirmt ManagedSettingsStore ablenkende Apps ab; nur freigegebene Lern-Apps (GeoGebra, WebUntis, Wörterbücher) und Notrufe (112/122/133/144) bleiben nutzbar. Lehrkräfte können per lokalem QR-Code (AVFoundation/Vision) Lern-Apps für 50 Minuten freischalten.
 - Zielgruppe B (Studierende & Berufstätige): Automatischer Fokus-Modus in Bibliothek/Büro mit 10-Minuten-Wartezeit-Hürde beim vorzeitigen Entsperren.
-
 ### 2. Österreichischer Kontext & Datenschutz (100 % Lokal)
 - Schulrecht Österreich: Unterstützt das Handyverbot bis zur 8. Schulstufe (BMBWF Rundschreiben Nr. 17/2025) inklusive unterrichtsbezogener Freigaben.
 - Privacy by Design: Keine Netzwerkverbindungen (App Transport Security / kein URLSession-Tracking). Alle Zonen, App-Tokens und PIN-Hashes liegen lokal in SwiftData und der iOS Keychain.
-
 ### 3. Technischer Stack (Xcode)
 - Swift, SwiftUI, SwiftData, iOS Keychain (CryptoKit SHA-256).
 - CoreLocation (CLCircularRegion Geofencing) + NetworkExtension (NEHotspotNetwork.fetchCurrent für WLAN-SSID).
 - FamilyControls (AuthorizationCenter), ManagedSettings (ManagedSettingsStore), DeviceActivityMonitorExtension, ShieldConfigurationExtension, WidgetKit.
-
 Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Mac/Xcode-Setup, Apple Developer Account (FamilyControls Entitlement) und meinen MVP-Prioritäten.`,
           treeHeading: 'Projektstrukturbaum (Xcode / Swift & SwiftUI)',
           treeLead: 'Vollständige Verzeichnis-, Target- und Schichtenstruktur für <code>at.fokuszone.ios</code> (SwiftUI, SwiftData, Keychain, CoreLocation, FamilyControls & Extensions).',
@@ -1860,17 +1612,13 @@ Starte jetzt direkt mit Phase 1: Stelle mir 4 bis 5 gezielte Fragen zu meinem Ma
                 <button type="button" class="copy-btn" data-target="ios-full">Volltext kopieren</button>
               </div>
               <div class="copy-content store-text" id="ios-full">Konzentration auf Knopfdruck – automatisch gesteuert durch deinen Aufenthaltsort.
-
 FokusZone nutzt die offizielle Apple Bildschirmzeit-Technologie (Screen Time) in Kombination mit intelligenten Orts- und WLAN-Zonen, um ablenkende Apps in der Schule, im Hörsaal oder im Büro zuverlässig auszublenden.
-
 Ideal für Schulen, Eltern und Unterricht (Österreich-Edition)
 - Automatischer Schul-Modus: Sobald das iPhone das Schulgelände oder Schul-WLAN erkennt, werden ablenkende Social-Media- und Spiele-Apps abgeschirmt. Lern-Apps (z. B. GeoGebra, WebUntis, Wörterbücher) und Notrufe (112, 122, 133, 144) bleiben jederzeit verfügbar.
 - Eltern-PIN-Schutz: Einstellungen lassen sich per 4-stelliger Eltern-PIN vor vorzeitigem Abschalten schützen.
 - Unterrichtsfreigabe ohne Internet: Lehrkräfte können per lokalem QR-Code benötigte Lern-Apps für eine Unterrichtsstunde (50 Minuten) freischalten.
-
 Für Studierende und Berufstätige
 - Fokus-Zonen für Bibliothek & Büro: Stoppe Reflex-Scrollen mit einer bewussten 10-Minuten-Wartezeit-Hürde.
-
 100 % Datenschutz – Lokal auf deinem iPhone
 - Keine Server, keine Cloud-Profile, kein Tracking: Alle Standort- und WLAN-Regeln bleiben ausschließlich lokal auf deinem iPhone gespeichert.</div>
             </div>`,
@@ -1933,16 +1681,13 @@ Für Studierende und Berufstätige
           }
         }
       };
-
       // 4. RENDERING DER AKTIVEN PLATTFORM
       let currentPlatform = safeGetItem('fokuszone-platform') === 'ios' ? 'ios' : 'android';
       let activeLayerFilter = 'all';
-
       const btnAndroid = document.getElementById('btn-platform-android');
       const btnIos = document.getElementById('btn-platform-ios');
       const heroBadge = document.getElementById('hero-platform-badge');
       const heroSubtitle = document.getElementById('hero-subtitle');
-
       function bindDynamicCopyButtons(rootEl) {
         rootEl.querySelectorAll('.copy-btn[data-target]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1953,98 +1698,6 @@ Für Studierende und Berufstätige
           });
         });
       }
-
-      function initializeLicenseCalculator() {
-        const calculator = document.getElementById('license-calculator');
-        const inputs = {
-          freeUsers: calculator.querySelector('#license-free-users'),
-          conversion: calculator.querySelector('#license-conversion'),
-          monthlyPrice: calculator.querySelector('#license-monthly-price'),
-          schools: calculator.querySelector('#license-schools'),
-          schoolFee: calculator.querySelector('#license-school-fee')
-        };
-        const values = {
-          freeUsers: calculator.querySelector('#license-val-free'),
-          conversion: calculator.querySelector('#license-val-conversion'),
-          monthlyPrice: calculator.querySelector('#license-val-monthly-price'),
-          schools: calculator.querySelector('#license-val-schools'),
-          schoolFee: calculator.querySelector('#license-val-school-fee')
-        };
-        const results = {
-          yearlyGross: calculator.querySelector('#license-result-yearly-gross'),
-          monthlyAverage: calculator.querySelector('#license-result-monthly-average'),
-          proUsers: calculator.querySelector('#license-result-pro-users'),
-          b2c: calculator.querySelector('#license-result-b2c'),
-          b2b: calculator.querySelector('#license-result-b2b'),
-          storeFee: calculator.querySelector('#license-result-store-fee'),
-          net: calculator.querySelector('#license-result-net')
-        };
-        const presetButtons = calculator.querySelectorAll('.license-preset-btn');
-        const presets = {
-          pilot: { freeUsers: 1500, conversion: 8, monthlyPrice: 2.99, schools: 5, schoolFee: 290 },
-          growth: { freeUsers: 6500, conversion: 9, monthlyPrice: 2.99, schools: 25, schoolFee: 350 },
-          scale: { freeUsers: 18000, conversion: 10, monthlyPrice: 3.49, schools: 85, schoolFee: 390 }
-        };
-        const formatEur = function (amount) {
-          return Math.round(amount).toLocaleString('de-AT') + ' €';
-        };
-        const setActivePreset = function (presetName) {
-          presetButtons.forEach(function (button) {
-            const active = button.getAttribute('data-preset') === presetName;
-            button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-        };
-        const updateResults = function () {
-          const freeUsers = Number(inputs.freeUsers.value);
-          const conversionRate = Number(inputs.conversion.value);
-          const monthlyPrice = Number(inputs.monthlyPrice.value);
-          const schools = Number(inputs.schools.value);
-          const schoolFee = Number(inputs.schoolFee.value);
-
-          values.freeUsers.textContent = freeUsers.toLocaleString('de-AT');
-          values.conversion.textContent = conversionRate + ' %';
-          values.monthlyPrice.textContent = monthlyPrice.toFixed(2).replace('.', ',') + ' €';
-          values.schools.textContent = schools + (schools === 1 ? ' Schule' : ' Schulen');
-          values.schoolFee.textContent = schoolFee.toLocaleString('de-AT') + ' €';
-
-          const proUsers = Math.round(freeUsers * conversionRate / 100);
-          const b2cYearly = proUsers * monthlyPrice * 12;
-          const b2bYearly = schools * schoolFee;
-          const grossYearly = b2cYearly + b2bYearly;
-          const storeFee = b2cYearly * 0.15;
-          const netYearly = grossYearly - storeFee;
-
-          results.yearlyGross.textContent = formatEur(grossYearly);
-          results.monthlyAverage.textContent = 'Entspricht Ø ' + formatEur(grossYearly / 12) + ' pro Monat (B2C + B2G)';
-          results.proUsers.textContent = proUsers.toLocaleString('de-AT') + ' Abos';
-          results.b2c.textContent = formatEur(b2cYearly);
-          results.b2b.textContent = formatEur(b2bYearly);
-          results.storeFee.textContent = '- ' + formatEur(storeFee);
-          results.net.textContent = formatEur(netYearly) + ' / Jahr';
-        };
-
-        Object.keys(inputs).forEach(function (key) {
-          inputs[key].addEventListener('input', function () {
-            setActivePreset(null);
-            updateResults();
-          });
-        });
-
-        presetButtons.forEach(function (button) {
-          button.addEventListener('click', function () {
-            const preset = presets[button.getAttribute('data-preset')];
-            Object.keys(inputs).forEach(function (key) {
-              inputs[key].value = preset[key];
-            });
-            setActivePreset(button.getAttribute('data-preset'));
-            updateResults();
-          });
-        });
-
-        updateResults();
-      }
-
       function renderPhases(data) {
         for (let i = 1; i <= 5; i++) {
           const p = data.phases[i];
@@ -2053,7 +1706,6 @@ Für Studierende und Berufstätige
           const prevLabel = i === 1 ? 'Zurück zum Master-Prompt' : 'Zurück zu Phase ' + (i - 1);
           const nextTarget = i === 5 ? 'roadmap' : 'phase' + (i + 1);
           const nextLabel = i === 5 ? 'Zurück zur Roadmap' : 'Weiter zu Phase ' + (i + 1);
-
           const promptsHtml = p.prompts.map(function (pr, idx) {
             const pid = 'phase-' + currentPlatform + '-' + i + '-p' + idx;
             return `
@@ -2065,11 +1717,9 @@ Für Studierende und Berufstätige
                 <div class="copy-content" id="${pid}">${escapeHtml(pr.text)}</div>
               </div>`;
           }).join('');
-
           const itemsHtml = p.c2Items.map(function (li) {
             return '<li>' + escapeHtml(li) + '</li>';
           }).join('');
-
           container.innerHTML = `
             <span class="time-pill">Entwicklungsphase ${i} von 5</span>
             <h2>${escapeHtml(p.title)}</h2>
@@ -2090,7 +1740,6 @@ Für Studierende und Berufstätige
               <button type="button" class="step-btn" data-goto="${prevTarget}">${prevLabel}</button>
               <button type="button" class="step-btn" data-goto="${nextTarget}">${nextLabel}</button>
             </div>`;
-
           bindDynamicCopyButtons(container);
           container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -2099,18 +1748,15 @@ Für Studierende und Berufstätige
           });
         }
       }
-
       function renderChecklist(data) {
         const completedSteps = new Set(JSON.parse(safeGetItem(data.storageKey) || '[]'));
         const filterContainer = document.getElementById('layer-filter-pills');
         const listContainer = document.getElementById('file-checklist-container');
         const progressText = document.getElementById('checklist-progress-text');
         const progressFill = document.getElementById('checklist-progress-fill');
-
         function saveSteps() {
           safeSetItem(data.storageKey, JSON.stringify(Array.from(completedSteps)));
         }
-
         function updateProgress() {
           const total = data.files.length;
           const done = completedSteps.size;
@@ -2118,8 +1764,6 @@ Für Studierende und Berufstätige
           progressText.textContent = 'Fortschritt: ' + done + ' von ' + total + ' Schritten erledigt (' + pct + ' %)';
           progressFill.style.width = pct + '%';
         }
-
-        // Filter-Pills aufbauen
         filterContainer.innerHTML = '';
         data.filters.forEach(function (f) {
           const count = f.key === 'all'
@@ -2135,24 +1779,18 @@ Für Studierende und Berufstätige
           });
           filterContainer.appendChild(pill);
         });
-
-        // Dateiliste aufbauen
         listContainer.innerHTML = '';
         const visibleFiles = activeLayerFilter === 'all'
           ? data.files
           : data.files.filter(function (item) { return item.layer === activeLayerFilter; });
-
         visibleFiles.forEach(function (item) {
           const isDone = completedSteps.has(item.step);
           const card = document.createElement('div');
           card.className = 'file-item' + (isDone ? ' is-done' : '');
-
           const header = document.createElement('div');
           header.className = 'file-item-header';
-
           const left = document.createElement('div');
           left.className = 'file-item-left';
-
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.className = 'file-checkbox';
@@ -2168,34 +1806,27 @@ Für Studierende und Berufstätige
             saveSteps();
             updateProgress();
           });
-
           const meta = document.createElement('div');
           meta.className = 'file-meta';
-
           const titleLine = document.createElement('div');
           titleLine.className = 'file-title-line';
           titleLine.innerHTML =
             '<span class="step-badge">Schritt ' + item.step + '</span>' +
             '<span class="layer-tag">' + escapeHtml(item.layerLabel) + '</span>' +
             '<span class="file-path">' + escapeHtml(item.path) + '</span>';
-
           const descDiv = document.createElement('div');
           descDiv.className = 'file-desc';
           descDiv.textContent = item.desc;
-
           meta.appendChild(titleLine);
           meta.appendChild(descDiv);
           left.appendChild(cb);
           left.appendChild(meta);
-
           const actions = document.createElement('div');
           actions.className = 'file-actions';
-
           const toggleBtn = document.createElement('button');
           toggleBtn.type = 'button';
           toggleBtn.className = 'prompt-toggle-btn';
           toggleBtn.textContent = 'Prompt anzeigen';
-
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
           copyBtn.className = 'copy-btn';
@@ -2203,65 +1834,47 @@ Für Studierende und Berufstätige
           copyBtn.addEventListener('click', function () {
             copyTextWithFeedback(item.prompt, copyBtn);
           });
-
           actions.appendChild(toggleBtn);
           actions.appendChild(copyBtn);
-
           header.appendChild(left);
           header.appendChild(actions);
-
           const drawer = document.createElement('div');
           drawer.className = 'file-prompt-drawer';
           const pText = document.createElement('div');
           pText.className = 'file-prompt-text';
           pText.textContent = item.prompt;
           drawer.appendChild(pText);
-
           toggleBtn.addEventListener('click', function () {
             const open = drawer.classList.toggle('open');
             toggleBtn.textContent = open ? 'Prompt ausblenden' : 'Prompt anzeigen';
           });
-
           card.appendChild(header);
           card.appendChild(drawer);
           listContainer.appendChild(card);
         });
-
         document.getElementById('reset-checklist-btn').onclick = function () {
           completedSteps.clear();
           saveSteps();
           renderChecklist(data);
         };
-
         updateProgress();
       }
-
       function applyPlatform(platform) {
         currentPlatform = platform;
         safeSetItem('fokuszone-platform', platform);
         activeLayerFilter = 'all';
-
         const isAndroid = platform === 'android';
         btnAndroid.classList.toggle('active', isAndroid);
         btnAndroid.setAttribute('aria-pressed', isAndroid ? 'true' : 'false');
         btnIos.classList.toggle('active', !isAndroid);
         btnIos.setAttribute('aria-pressed', !isAndroid ? 'true' : 'false');
-
         const data = platformContent[platform];
-
-        // Hero
         heroBadge.textContent = data.badge;
         heroSubtitle.textContent = data.subtitle;
-
-        // Roadmap
         document.getElementById('roadmap-dynamic-container').innerHTML = data.roadmapHtml;
-
-        // Master Prompt
         document.getElementById('masterprompt-lead').textContent = data.masterPromptLead;
         document.getElementById('masterprompt-box-title').textContent = data.masterPromptTitle;
         document.getElementById('master-prompt-text').textContent = data.masterPrompt;
-
-        // Strukturbaum
         document.getElementById('tree-heading').textContent = data.treeHeading;
         document.getElementById('tree-lead').innerHTML = data.treeLead;
         document.getElementById('tree-info-box').innerHTML = data.treeInfo;
@@ -2269,37 +1882,27 @@ Für Studierende und Berufstätige
         document.getElementById('strukturbaum-text').textContent = data.treeText;
         document.getElementById('tree-goto-checklist-btn').innerHTML =
           'Zur chronologischen Bau-Checkliste &amp; Datei-Prompts (' + data.files.length + ' Schritte) &rarr;';
-
         const tbody = document.getElementById('tree-layers-tbody');
         tbody.innerHTML = data.layersRows.map(function (row) {
           return '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + row[2] + '</td></tr>';
         }).join('');
-
-        // Bau-Checkliste
         document.getElementById('checklist-lead').textContent = data.checklistLead;
         renderChecklist(data);
-
-        // App Store
         const storeContainer = document.getElementById('appstore-dynamic-container');
-        storeContainer.innerHTML = data.appStoreHtml;
+        storeContainer.innerHTML = data.appStoreHtml + buildScreenshotGalleryHtml();
         bindDynamicCopyButtons(storeContainer);
-
-        // Phasen 1-5
+        initScreenshotGallery(storeContainer);
         renderPhases(data);
       }
-
       btnAndroid.addEventListener('click', function () {
         if (currentPlatform !== 'android') applyPlatform('android');
       });
-
       btnIos.addEventListener('click', function () {
         if (currentPlatform !== 'ios') applyPlatform('ios');
       });
-
       // 5. TAB-NAVIGATION
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
-
       function activateTab(tabId) {
         tabButtons.forEach(function (btn) {
           const isTarget = btn.getAttribute('data-tab') === tabId;
@@ -2311,26 +1914,17 @@ Für Studierende und Berufstätige
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-
       tabButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           activateTab(btn.getAttribute('data-tab'));
         });
       });
-
       document.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           activateTab(btn.getAttribute('data-goto'));
         });
       });
-
-      // Statische Copy-Buttons binden
       bindDynamicCopyButtons(document);
-
-      // Lizenzrechner initialisieren
-      initializeLicenseCalculator();
-
-      // Initiale Plattform laden
       applyPlatform(currentPlatform);
     })();
   </script>
