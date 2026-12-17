@@ -1948,6 +1948,12 @@ Für Studierende und Berufstätige
       });
       bindDynamicCopyButtons(document);
       applyPlatform(currentPlatform);
+      const initialTabId = window.location.hash.indexOf('#tab-') === 0
+        ? window.location.hash.slice(5)
+        : '';
+      if (initialTabId && document.getElementById('tab-' + initialTabId)) {
+        activateTab(initialTabId);
+      }
     })();
   </script>
 </body>
