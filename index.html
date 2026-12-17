@@ -879,7 +879,7 @@
       </div>
     </header>
     <!-- Navigation Tabs -->
-    <nav class="nav-wrapper" role="tablist" aria-label="Projektbereiche">
+    <nav class="nav-wrapper" id="project-navigation" role="tablist" aria-label="Projektbereiche">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="roadmap">Roadmap (Österreich)</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="masterprompt">KI-Begleiter Master-Prompt</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="strukturbaum">Projektstrukturbaum (Basis)</button>
@@ -1751,13 +1751,13 @@ Für Studierende und Berufstätige
             <h3 style="margin-top: 22px;">Kopierbare Prompts für deinen KI-Assistenten</h3>
             ${promptsHtml}
             <div class="phase-nav-footer">
-              <button type="button" class="step-btn" data-goto="${prevTarget}">${prevLabel}</button>
+              <button type="button" class="step-btn" data-goto="${prevTarget}" data-scroll-target="${i === 1 ? 'project-navigation' : ''}">${prevLabel}</button>
               <button type="button" class="step-btn" data-goto="${nextTarget}">${nextLabel}</button>
             </div>`;
           bindDynamicCopyButtons(container);
           container.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-              activateTab(btn.getAttribute('data-goto'));
+              activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target'));
             });
           });
         }
@@ -1917,7 +1917,7 @@ Für Studierende und Berufstätige
       // 5. TAB-NAVIGATION
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
-      function activateTab(tabId) {
+      function activateTab(tabId, scrollTargetId) {
         tabButtons.forEach(function (btn) {
           const isTarget = btn.getAttribute('data-tab') === tabId;
           btn.classList.toggle('active', isTarget);
@@ -1929,8 +1929,9 @@ Für Studierende und Berufstätige
         window.requestAnimationFrame(function () {
           const panel = document.getElementById('tab-' + tabId);
           const heading = panel ? panel.querySelector('h2, h3') : null;
-          if (heading) {
-            heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const scrollTarget = scrollTargetId ? document.getElementById(scrollTargetId) : heading;
+          if (scrollTarget) {
+            scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
           } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
@@ -1943,7 +1944,7 @@ Für Studierende und Berufstätige
       });
       document.querySelectorAll('.step-btn[data-goto]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activateTab(btn.getAttribute('data-goto'));
+          activateTab(btn.getAttribute('data-goto'), btn.getAttribute('data-scroll-target'));
         });
       });
       bindDynamicCopyButtons(document);
